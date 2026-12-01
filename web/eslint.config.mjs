@@ -13,6 +13,12 @@ const eslintConfig = defineConfig([
     'build/**',
     'next-env.d.ts',
   ]),
+  {
+    // Les scénarios de bout en bout sont des scripts Node autonomes, lancés
+    // hors du bundle Next : ils utilisent CommonJS à dessein.
+    files: ['tests/e2e/**/*.cjs'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
 ]);
 
 export default eslintConfig;

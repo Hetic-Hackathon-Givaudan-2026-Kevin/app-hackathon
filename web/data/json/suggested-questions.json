@@ -7,43 +7,19 @@
     "blocker": "Le périmètre de la gamme fonctionnelle n'est pas défini.",
     "questions": [
       {
-        "question": "Quel bénéfice fonctionnel souhaitez-vous mettre en avant pour cette nouvelle gamme ?",
-        "why": "Le bénéfice visé oriente le choix des arômes et des ingrédients.",
+        "question": "Pour cette nouvelle gamme de boissons fonctionnelles, quel bénéfice voulez-vous mettre en avant en priorité (énergie, détente, immunité…) ?",
+        "why": "Le dernier échange confirme l'intérêt, mais pas le bénéfice visé : c'est la base du brief pour les équipes de création.",
         "info_sought": "Besoin réel"
       },
       {
-        "question": "Avez-vous déjà fixé des contraintes de formulation, de goût ou de budget ?",
-        "why": "Identifier ce qui limite les options avant de proposer quoi que ce soit.",
-        "info_sought": "Contraintes techniques"
+        "question": "Quel budget prévisionnel avez-vous prévu pour ce lancement ?",
+        "why": "Le budget n'a pas été évoqué lors du rendez-vous du 05/11 ; sans lui, impossible de choisir entre une solution existante et un développement spécifique.",
+        "info_sought": "Contraintes budgétaires"
       },
       {
-        "question": "À quelle échéance souhaitez-vous mettre cette gamme sur le marché ?",
-        "why": "Évaluer l'urgence et la place du projet dans les priorités du client.",
-        "info_sought": "Calendrier"
-      }
-    ]
-  },
-  {
-    "id": "q-opp-1b",
-    "client_id": "1",
-    "opportunity_id": "opp-1b",
-    "objective": "Vérifier l'intérêt du client pour une extension de sa gamme aromatique et identifier les références à compléter.",
-    "blocker": "L'intérêt pour une extension de gamme n'est qu'une hypothèse.",
-    "questions": [
-      {
-        "question": "Comment voyez-vous évoluer votre gamme aromatique dans les prochains mois ?",
-        "why": "Vérifier que l'extension correspond à une intention réelle du client.",
+        "question": "Souhaitez-vous que vos prochains produits reprennent les profils naturels de vos thés glacés, ou partir sur une nouvelle signature aromatique ?",
+        "why": "L'extension de gamme est une hypothèse tirée de l'historique : la question vérifie l'intérêt sans l'affirmer.",
         "info_sought": "Objectifs du client"
-      },
-      {
-        "question": "Parmi vos références actuelles, lesquelles fonctionnent le mieux et lesquelles vous semblent à compléter ?",
-        "why": "Repérer le manque réel de la gamme.",
-        "info_sought": "Besoin réel"
-      },
-      {
-        "question": "Qui participerait à la décision d'élargir la gamme chez vous ?",
-        "why": "Identifier les décideurs à associer dès le départ.",
-        "info_sought": "Critères de décision"
       }
     ]
   },
@@ -55,67 +31,19 @@
     "blocker": "Le périmètre de la formulation végétale n'est pas défini.",
     "questions": [
       {
-        "question": "Quels produits souhaiteriez-vous lancer ou convertir en version végétale en premier ?",
-        "why": "Délimiter le périmètre du projet.",
-        "info_sought": "Besoin réel"
-      },
-      {
-        "question": "Quelles qualités du produit actuel ne doivent surtout pas changer (goût, texture, étiquetage) ?",
-        "why": "Connaître les lignes rouges de la formulation.",
+        "question": "Pour la formulation végétale, quels critères de goût et de texture sont non négociables pour vous ?",
+        "why": "Le besoin végétal est confirmé sur deux produits, mais la faisabilité dépend de ces critères.",
         "info_sought": "Contraintes techniques"
       },
       {
-        "question": "Avez-vous déjà testé des alternatives végétales, et qu'est-ce qui vous a freiné ?",
-        "why": "Comprendre ce qui a bloqué jusqu'ici.",
-        "info_sought": "Besoin réel"
-      }
-    ]
-  },
-  {
-    "id": "q-opp-2b",
-    "client_id": "2",
-    "opportunity_id": "opp-2b",
-    "objective": "Revenir sur le retour technique du projet précédent et savoir si le client souhaite traiter le point de texture.",
-    "blocker": "Le point de texture remonté n'a pas été suivi d'une décision.",
-    "questions": [
-      {
-        "question": "Sur le dernier projet, quel écart de texture vous a le plus gêné ?",
-        "why": "Préciser le problème réel derrière le retour technique.",
+        "question": "Sur la sauce crémeuse, qu'est-ce qui ne vous a pas convenu dans la texture lors du dernier essai ?",
+        "why": "Le retour technique du 22/10 existe, mais son contenu précis n'est pas documenté.",
         "info_sought": "Besoin réel"
       },
       {
-        "question": "Ce point a-t-il eu un effet sur vos tests consommateurs ou sur votre production ?",
-        "why": "Mesurer l'importance du sujet pour le client.",
-        "info_sought": "Contraintes techniques"
-      },
-      {
-        "question": "Souhaitez-vous le traiter dans un nouveau projet ou dans une évolution du produit actuel ?",
-        "why": "Définir le cadre dans lequel l'opportunité pourrait avancer.",
-        "info_sought": "Objectifs du client"
-      }
-    ]
-  },
-  {
-    "id": "q-opp-2c",
-    "client_id": "2",
-    "opportunity_id": "opp-2c",
-    "objective": "Chiffrer la contrainte budgétaire et identifier les marges d'optimisation de la formulation.",
-    "blocker": "Le niveau de contrainte budgétaire n'est pas précisé.",
-    "questions": [
-      {
-        "question": "Quel coût cible visez-vous pour cette formulation ?",
-        "why": "Chiffrer l'objectif d'optimisation.",
+        "question": "Quel coût cible devons-nous respecter pour la revue de votre formulation existante ?",
+        "why": "Une contrainte budgétaire a été communiquée le 09/10, sans montant : il faut un chiffre pour proposer une solution compatible.",
         "info_sought": "Contraintes budgétaires"
-      },
-      {
-        "question": "Quels éléments de la formulation actuelle pouvez-vous faire évoluer, et lesquels sont intouchables ?",
-        "why": "Délimiter la marge de manœuvre technique.",
-        "info_sought": "Contraintes techniques"
-      },
-      {
-        "question": "Si un gain de coût touche au goût ou à la texture, quel arbitrage préférez-vous ?",
-        "why": "Connaître la priorité du client entre coût et qualité.",
-        "info_sought": "Critères de décision"
       }
     ]
   },
@@ -127,18 +55,18 @@
     "blocker": "La demande du distributeur n'est pas confirmée.",
     "questions": [
       {
-        "question": "Quelles tendances de consommation observez-vous en ce moment dans vos rayons ?",
-        "why": "Vérifier que la tendance repérée correspond à ce que voit le distributeur.",
+        "question": "Quelles nouvelles saveurs vos clients en magasin vous demandent-ils le plus en ce moment ?",
+        "why": "L'opportunité repose sur une veille de marché, pas sur une demande du client : la question vérifie si le besoin existe vraiment.",
         "info_sought": "Besoin réel"
       },
       {
-        "question": "Envisagez-vous une nouvelle référence sous votre marque pour y répondre ?",
-        "why": "Passer de la tendance à une intention du client.",
-        "info_sought": "Objectifs du client"
+        "question": "Quel prix de vente visez-vous pour une nouvelle référence de votre marque distributeur ?",
+        "why": "Le prix cible a été demandé le 02/11, sans réponse : il conditionne le choix de l'arôme.",
+        "info_sought": "Contraintes budgétaires"
       },
       {
-        "question": "Comment se décide le référencement d'une nouvelle référence, et à quel moment de l'année ?",
-        "why": "Comprendre le processus de décision et le calendrier.",
+        "question": "Qui décide du lancement d'une nouvelle référence chez vous, et selon quels critères ?",
+        "why": "Aucune information sur le processus de décision du distributeur.",
         "info_sought": "Critères de décision"
       }
     ]
@@ -151,66 +79,18 @@
     "blocker": "Aucun objectif chiffré de réduction du sucre.",
     "questions": [
       {
-        "question": "Quel niveau de réduction du sucre visez-vous, et sur quelles références ?",
-        "why": "Obtenir un objectif chiffré pour cadrer la proposition.",
+        "question": "Quel taux de réduction du sucre visez-vous, et sur quelles boissons en priorité ?",
+        "why": "L'intention est confirmée depuis le 01/11, mais l'objectif chiffré reste à obtenir.",
         "info_sought": "Objectifs du client"
       },
       {
-        "question": "Quel écart de goût accepteriez-vous par rapport à la recette actuelle ?",
-        "why": "Connaître la tolérance du client sur le goût.",
-        "info_sought": "Contraintes techniques"
-      },
-      {
-        "question": "Cette réduction est-elle liée à une échéance (réglementation, engagement de la marque, lancement) ?",
-        "why": "Évaluer l'urgence du projet.",
-        "info_sought": "Calendrier"
-      }
-    ]
-  },
-  {
-    "id": "q-opp-4b",
-    "client_id": "4",
-    "opportunity_id": "opp-4b",
-    "objective": "Cadrer l'étude demandée sur la réduction du sel : niveau visé et produits concernés.",
-    "blocker": "Le niveau de réduction du sel attendu est inconnu.",
-    "questions": [
-      {
-        "question": "Quelle réduction de sel avez-vous en tête pour vos snacks ?",
-        "why": "Cadrer l'étude demandée avec un objectif chiffré.",
-        "info_sought": "Objectifs du client"
-      },
-      {
-        "question": "Quels produits seraient concernés en premier ?",
-        "why": "Prioriser le périmètre de l'étude.",
-        "info_sought": "Besoin réel"
-      },
-      {
-        "question": "Qui, côté produit, doit valider les tests de goût ?",
-        "why": "Identifier les décideurs et le critère de validation.",
+        "question": "Comment allez-vous valider que le goût reste acceptable après la réduction (tests consommateurs, panel interne) ?",
+        "why": "Le critère de réussite conditionne le niveau de complexité technique du projet.",
         "info_sought": "Critères de décision"
-      }
-    ]
-  },
-  {
-    "id": "q-opp-4c",
-    "client_id": "4",
-    "opportunity_id": "opp-4c",
-    "objective": "Vérifier si le client prévoit une édition saisonnière avant de proposer des saveurs.",
-    "blocker": "Aucune demande du client, uniquement une tendance de marché.",
-    "questions": [
-      {
-        "question": "Prévoyez-vous des éditions saisonnières pour vos boissons cette année ?",
-        "why": "Vérifier que le sujet existe réellement chez le client.",
-        "info_sought": "Objectifs du client"
       },
       {
-        "question": "Quelles saveurs ou ambiances avez-vous déjà explorées ?",
-        "why": "Éviter de proposer ce qui a déjà été essayé.",
-        "info_sought": "Besoin réel"
-      },
-      {
-        "question": "À quelle date devriez-vous valider une saveur pour tenir votre calendrier de lancement ?",
-        "why": "Estimer le temps disponible pour un éventuel projet.",
+        "question": "Pour vos snacks, quel niveau de réduction du sel attendez-vous, et pour quelle échéance ?",
+        "why": "La demande d'étude du 14/10 ne précise ni l'objectif ni le calendrier.",
         "info_sought": "Calendrier"
       }
     ]
@@ -223,19 +103,19 @@
     "blocker": "Intérêt exploratoire sans projet défini.",
     "questions": [
       {
-        "question": "Qu'est-ce qui vous pousse à regarder des alternatives végétales aujourd'hui ?",
-        "why": "Comprendre la motivation réelle derrière la question posée.",
-        "info_sought": "Objectifs du client"
-      },
-      {
-        "question": "Pour quel type de produit pensez-vous à une version végétale en premier ?",
-        "why": "Délimiter un premier périmètre.",
+        "question": "Si vous lanciez une première référence végétale, sur quel produit de votre gamme commenceriez-vous ?",
+        "why": "L'intérêt est exploratoire et aucun projet n'est défini : il faut un point de départ concret.",
         "info_sought": "Besoin réel"
       },
       {
-        "question": "Que faudrait-il pour que cette réflexion devienne un projet (budget, validation interne, calendrier) ?",
-        "why": "Identifier ce qui bloque le passage à l'action.",
-        "info_sought": "Critères de décision"
+        "question": "Qu'est-ce qui vous retient aujourd'hui de lancer un projet végétal (goût, texture, coût, demande des consommateurs) ?",
+        "why": "Identifier le frein principal permet de savoir où Givaudan peut aider.",
+        "info_sought": "Contraintes techniques"
+      },
+      {
+        "question": "Votre retour sur l'échantillon d'arôme fruits rouges du yaourt à boire est-il positif, et que faudrait-il ajuster ?",
+        "why": "Un retour sur l'échantillon a eu lieu le 08/10, mais son contenu n'est pas documenté ; le projet en cours conditionne la relation.",
+        "info_sought": "Objectifs du client"
       }
     ]
   },
@@ -247,43 +127,43 @@
     "blocker": "Le seuil d'amertume acceptable n'est pas défini.",
     "questions": [
       {
-        "question": "À partir de quel niveau l'amertume devient-elle gênante lors de vos tests de goût ?",
-        "why": "Définir un critère mesurable de réussite.",
+        "question": "Quelles contraintes d'étiquetage devons-nous respecter pour masquer l'amertume de la boisson protéinée (arômes naturels uniquement, allergènes) ?",
+        "why": "Le besoin est confirmé sur une protéine de pois ; il manque les contraintes réglementaires de la formulation.",
         "info_sought": "Contraintes techniques"
       },
       {
-        "question": "Quelles contraintes de formulation (protéine utilisée, étiquetage, procédé) limitent les solutions de masquage ?",
-        "why": "Connaître les contraintes techniques avant de proposer des pistes.",
-        "info_sought": "Contraintes techniques"
-      },
-      {
-        "question": "Pour quand avez-vous besoin d'une solution validée ?",
-        "why": "Évaluer l'urgence du besoin.",
+        "question": "À quelle date souhaitez-vous disposer de la version reformulée de la boisson ?",
+        "why": "Aucun calendrier n'est connu pour cette opportunité à priorité haute.",
         "info_sought": "Calendrier"
+      },
+      {
+        "question": "Quels nouveaux profils de goût envisagez-vous pour élargir votre gamme de barres protéinées ?",
+        "why": "L'intérêt pour de nouveaux goûts est une hypothèse issue d'un suivi de projet : la question le vérifie.",
+        "info_sought": "Objectifs du client"
       }
     ]
   },
   {
-    "id": "q-opp-6b",
-    "client_id": "6",
-    "opportunity_id": "opp-6b",
-    "objective": "Savoir si l'extension de la gamme de barres est un projet réel et quels profils de goût sont visés.",
-    "blocker": "De nouveaux profils de goût ont été évoqués, sans projet.",
+    "id": "q-opp-7a",
+    "client_id": "7",
+    "opportunity_id": "opp-7a",
+    "objective": "Obtenir l'objectif de réduction et les marchés visés.",
+    "blocker": "Faisabilité de « Bouillon à teneur réduite en sel »",
     "questions": [
       {
-        "question": "Quels profils de goût souhaiteriez-vous ajouter à la gamme de barres ?",
-        "why": "Transformer une idée évoquée en besoin précis.",
-        "info_sought": "Besoin réel"
-      },
-      {
-        "question": "Visez-vous un nouveau public ou un nouveau moment de consommation ?",
-        "why": "Comprendre l'objectif commercial de l'extension.",
+        "question": "De combien voulez-vous réduire le sel de vos bouillons, et sur quels produits d'abord ?",
+        "why": "La demande du 03/11 ne chiffre pas l'objectif de réduction.",
         "info_sought": "Objectifs du client"
       },
       {
-        "question": "Cette extension figure-t-elle déjà dans votre feuille de route ?",
-        "why": "Savoir si le projet est planifié ou seulement envisagé.",
-        "info_sought": "Calendrier"
+        "question": "Comment jugerez-vous que le goût reste acceptable après la réduction ?",
+        "why": "Le critère de réussite fixe la difficulté technique du projet.",
+        "info_sought": "Critères de décision"
+      },
+      {
+        "question": "La restauration fait-elle partie de vos cibles pour les mélanges d'épices ?",
+        "why": "Cette piste vient d'un salon et n'est pas confirmée.",
+        "info_sought": "Besoin réel"
       }
     ]
   },
@@ -295,43 +175,19 @@
     "blocker": "L'objectif de durée du parfum n'est pas précisé.",
     "questions": [
       {
-        "question": "Combien de temps le parfum doit-il rester perceptible sur ces produits ?",
-        "why": "Fixer une cible mesurable de performance.",
+        "question": "Quand souhaitez-vous lancer votre gamme de thés sans sucre, et avec combien de références ?",
+        "why": "L'annonce du 29/10 ne donne ni date ni nombre de produits.",
+        "info_sought": "Calendrier"
+      },
+      {
+        "question": "Quels édulcorants ou quelles contraintes de formulation avez-vous déjà retenus ?",
+        "why": "Le masquage du goût dépend de l'édulcorant choisi.",
         "info_sought": "Contraintes techniques"
       },
       {
-        "question": "Quels produits de soin sont concernés en priorité ?",
-        "why": "Délimiter le périmètre du besoin.",
+        "question": "Pour quels formats envisagez-vous de décliner le thé au yuzu ?",
+        "why": "Le retour sur l'échantillon est positif, mais la suite n'est pas définie.",
         "info_sought": "Besoin réel"
-      },
-      {
-        "question": "Comment mesurez-vous la performance du parfum chez vous (test consommateur, panel interne) ?",
-        "why": "Connaître le critère qui fera valider la proposition.",
-        "info_sought": "Critères de décision"
-      }
-    ]
-  },
-  {
-    "id": "q-opp-8b",
-    "client_id": "8",
-    "opportunity_id": "opp-8b",
-    "objective": "Vérifier si les ingrédients naturels font partie de la stratégie du client et à quel niveau d'exigence.",
-    "blocker": "L'intérêt du client pour les ingrédients naturels n'est pas exprimé.",
-    "questions": [
-      {
-        "question": "Les ingrédients d'origine naturelle font-ils partie de la stratégie de vos prochaines gammes ?",
-        "why": "Vérifier que le sujet est réel chez le client.",
-        "info_sought": "Objectifs du client"
-      },
-      {
-        "question": "Quelle part d'origine naturelle ou quelles certifications attendez-vous ?",
-        "why": "Connaître le niveau d'exigence attendu.",
-        "info_sought": "Contraintes techniques"
-      },
-      {
-        "question": "Quel surcoût êtes-vous prêt à accepter pour un parfum d'origine naturelle ?",
-        "why": "Identifier la contrainte budgétaire avant d'aller plus loin.",
-        "info_sought": "Contraintes budgétaires"
       }
     ]
   },
@@ -343,19 +199,43 @@
     "blocker": "Un intérêt mentionné en passant, jamais confirmé.",
     "questions": [
       {
-        "question": "Vous avez évoqué un intérêt pour de nouvelles saveurs : est-ce un sujet actif pour vos boissons sans sucre ?",
-        "why": "Confirmer ou écarter un signal faible.",
-        "info_sought": "Objectifs du client"
-      },
-      {
-        "question": "Quelles saveurs vos consommateurs réclament-ils, ou lesquelles testez-vous déjà ?",
-        "why": "Cerner le besoin réel.",
+        "question": "Quels ingrédients voulez-vous exclure de vos assaisonnements ?",
+        "why": "La demande « clean label » du 24/10 ne précise pas la liste.",
         "info_sought": "Besoin réel"
       },
       {
-        "question": "Dans quel calendrier une nouvelle saveur pourrait-elle être lancée ?",
-        "why": "Évaluer l'urgence et la possibilité d'un projet.",
-        "info_sought": "Calendrier"
+        "question": "Quel prix de revient maximal visez-vous pour ces assaisonnements ?",
+        "why": "Le prix de revient est absent des données.",
+        "info_sought": "Contraintes budgétaires"
+      },
+      {
+        "question": "Vers quels pays pensez-vous exporter, et avec quelles saveurs ?",
+        "why": "L'export a été évoqué, sans pays ni calendrier.",
+        "info_sought": "Objectifs du client"
+      }
+    ]
+  },
+  {
+    "id": "q-opp-10a",
+    "client_id": "10",
+    "opportunity_id": "opp-10a",
+    "objective": "Identifier le décideur et le volume visé.",
+    "blocker": "Faisabilité de « Poudre protéinée végétale »",
+    "questions": [
+      {
+        "question": "Qui décidera du choix du fournisseur d'arômes pour cette poudre ?",
+        "why": "Le décideur côté client n'est pas connu.",
+        "info_sought": "Critères de décision"
+      },
+      {
+        "question": "Quelles protéines utilisez-vous, et à quelle dose par portion ?",
+        "why": "L'amertume dépend du type et de la dose de protéine.",
+        "info_sought": "Contraintes techniques"
+      },
+      {
+        "question": "Une boisson prête à boire fait-elle partie de vos projets ?",
+        "why": "Cette piste vient seulement de la veille de marché.",
+        "info_sought": "Objectifs du client"
       }
     ]
   },
@@ -367,43 +247,19 @@
     "blocker": "Le calendrier et le budget de la négociation sont flous.",
     "questions": [
       {
-        "question": "Où en êtes-vous de la décision sur cette nouvelle fragrance, et que reste-t-il à valider ?",
-        "why": "Situer précisément la négociation et lever le point de blocage.",
-        "info_sought": "Critères de décision"
-      },
-      {
-        "question": "Quelle enveloppe budgétaire est prévue pour ce projet ?",
-        "why": "Clarifier la contrainte budgétaire avant la proposition finale.",
-        "info_sought": "Contraintes budgétaires"
-      },
-      {
-        "question": "Quelle date de lancement visez-vous, et à quelle échéance devez-vous choisir la fragrance ?",
-        "why": "Calibrer le planning de développement.",
-        "info_sought": "Calendrier"
-      }
-    ]
-  },
-  {
-    "id": "q-opp-11b",
-    "client_id": "11",
-    "opportunity_id": "opp-11b",
-    "objective": "Savoir si une déclinaison en produits de soin est envisagée et à quel moment en parler.",
-    "blocker": "Une déclinaison en soin a été évoquée, sans projet.",
-    "questions": [
-      {
-        "question": "Quels produits de soin imaginez-vous porter ce parfum ?",
-        "why": "Transformer l'idée en périmètre concret.",
-        "info_sought": "Besoin réel"
-      },
-      {
-        "question": "Comment cette déclinaison s'articulerait-elle avec le lancement du parfum ?",
-        "why": "Comprendre l'objectif de la déclinaison.",
+        "question": "Quelle part du cacao de votre biscuit fourré souhaitez-vous remplacer ?",
+        "why": "La question du 21/10 ne chiffre pas l'objectif.",
         "info_sought": "Objectifs du client"
       },
       {
-        "question": "Faut-il en parler dès maintenant dans la négociation ou après le premier lancement ?",
-        "why": "Choisir le bon moment pour aborder le sujet.",
+        "question": "Comment vous préparez-vous aux nouvelles règles sur l'origine du cacao ?",
+        "why": "Le règlement européen s'applique fin 2026 et peut accélérer le projet.",
         "info_sought": "Calendrier"
+      },
+      {
+        "question": "Les colorants de vos bonbons posent-ils un problème à vos distributeurs ?",
+        "why": "Ce point n'a été évoqué qu'une fois, sans détail.",
+        "info_sought": "Besoin réel"
       }
     ]
   },
@@ -415,67 +271,211 @@
     "blocker": "Les exigences de certification du client sont inconnues.",
     "questions": [
       {
-        "question": "Quelles certifications ou quels labels vos parfums doivent-ils respecter ?",
-        "why": "Connaître le niveau d'exigence avant de proposer quoi que ce soit.",
+        "question": "Qu'est-ce qui vous a déplu dans le dernier échantillon de nuggets ?",
+        "why": "Le retour du 27/10 est mitigé, sans détail.",
+        "info_sought": "Besoin réel"
+      },
+      {
+        "question": "Comment testez-vous le goût de vos produits avant de valider un arôme ?",
+        "why": "La méthode de validation conditionne les prochains essais.",
+        "info_sought": "Critères de décision"
+      },
+      {
+        "question": "Travaillez-vous sur un projet pour la restauration rapide ?",
+        "why": "Cette piste vient d'une rumeur de marché.",
+        "info_sought": "Objectifs du client"
+      }
+    ]
+  },
+  {
+    "id": "q-opp-13a",
+    "client_id": "13",
+    "opportunity_id": "opp-13a",
+    "objective": "Obtenir les conditions de stockage et la durée de vie visée.",
+    "blocker": "Faisabilité de « Stabilité du goût de la boisson mangue »",
+    "questions": [
+      {
+        "question": "Dans quelles conditions et combien de temps la boisson est-elle stockée ?",
+        "why": "Le problème du 18/10 dépend de la température et de la durée.",
         "info_sought": "Contraintes techniques"
       },
       {
-        "question": "Quels projets en cours ou à venir seraient concernés ?",
-        "why": "Délimiter le périmètre du besoin.",
-        "info_sought": "Besoin réel"
-      },
-      {
-        "question": "Qui valide les exigences de certification côté marque ?",
-        "why": "Identifier le décideur.",
-        "info_sought": "Critères de décision"
-      }
-    ]
-  },
-  {
-    "id": "q-client-7",
-    "client_id": "7",
-    "opportunity_id": null,
-    "objective": "Explorer de nouveaux besoins sur un compte pour lequel aucune opportunité n'est identifiée.",
-    "blocker": "Aucun signal d'évolution du besoin, le compte est calme.",
-    "questions": [
-      {
-        "question": "Comment se passent vos deux projets en cours, et qu'est-ce qui pourrait être amélioré ?",
-        "why": "Repérer un besoin non exprimé à partir de l'expérience actuelle.",
-        "info_sought": "Besoin réel"
-      },
-      {
-        "question": "Quels lancements prévoyez-vous dans les 12 prochains mois en soin et en hygiène ?",
-        "why": "Détecter de nouveaux projets à venir.",
+        "question": "Quelle durée de conservation votre boisson doit-elle atteindre ?",
+        "why": "La durée visée n'apparaît pas dans les données.",
         "info_sought": "Objectifs du client"
       },
       {
-        "question": "Y a-t-il des sujets sur lesquels vous aimeriez être accompagné davantage ?",
-        "why": "Ouvrir la discussion sur des besoins que le client n'a pas encore formulés.",
+        "question": "Prévoyez-vous des éditions limitées pour les fêtes ?",
+        "why": "Cette idée vient de la veille, pas du client.",
         "info_sought": "Besoin réel"
       }
     ]
   },
   {
-    "id": "q-client-10",
-    "client_id": "10",
-    "opportunity_id": null,
-    "objective": "Explorer de nouveaux besoins sur un compte pour lequel aucune opportunité n'est identifiée.",
-    "blocker": "Aucun signal d'évolution du besoin, le compte est calme.",
+    "id": "q-opp-14a",
+    "client_id": "14",
+    "opportunity_id": "opp-14a",
+    "objective": "Obtenir le budget et la date du choix final.",
+    "blocker": "",
     "questions": [
       {
-        "question": "Comment se déroule le projet de biscuit fourré, et que retenez-vous de la collaboration jusqu'ici ?",
-        "why": "Mesurer la satisfaction et repérer des pistes d'amélioration.",
+        "question": "Quel budget et quelle date de décision prévoyez-vous pour ce parfum ?",
+        "why": "Le brief du 04/11 ne donne ni budget ni date de choix.",
+        "info_sought": "Contraintes budgétaires"
+      },
+      {
+        "question": "Combien de maisons de parfum consultez-vous pour ce brief ?",
+        "why": "Le nombre de concurrents change nos chances et l'effort à fournir.",
+        "info_sought": "Critères de décision"
+      },
+      {
+        "question": "Avez-vous déjà listé les produits dont l'étiquette doit changer pour les allergènes ?",
+        "why": "La règle européenne concerne aussi les produits déjà en rayon d'ici 2028.",
+        "info_sought": "Calendrier"
+      }
+    ]
+  },
+  {
+    "id": "q-opp-15a",
+    "client_id": "15",
+    "opportunity_id": "opp-15a",
+    "objective": "Obtenir les seuils visés et les marchés de vente.",
+    "blocker": "Faisabilité de « Parfums pour peaux sensibles »",
+    "questions": [
+      {
+        "question": "Quels seuils d'allergènes visez-vous, et pour quels pays de vente ?",
+        "why": "La demande du 30/10 ne précise ni seuils ni marchés.",
+        "info_sought": "Contraintes techniques"
+      },
+      {
+        "question": "Vos produits seront-ils vendus en Europe, où l'étiquetage des allergènes a changé ?",
+        "why": "La règle européenne de 2026 change la formulation possible.",
         "info_sought": "Besoin réel"
       },
       {
-        "question": "Quels autres produits ou saveurs prévoyez-vous de développer prochainement ?",
-        "why": "Détecter de nouveaux projets à venir.",
+        "question": "Un actif apaisant d'origine naturelle vous intéresserait-il pour vos soins ?",
+        "why": "Cette piste vient de la veille, pas du client.",
+        "info_sought": "Objectifs du client"
+      }
+    ]
+  },
+  {
+    "id": "q-opp-16a",
+    "client_id": "16",
+    "opportunity_id": "opp-16a",
+    "objective": "Obtenir la liste des produits concernés.",
+    "blocker": "Faisabilité de « Parfums sans microplastiques »",
+    "questions": [
+      {
+        "question": "Quels produits de votre gamme utilisent aujourd'hui des parfums encapsulés ?",
+        "why": "Le client n'a pas encore listé les produits concernés.",
+        "info_sought": "Besoin réel"
+      },
+      {
+        "question": "À quelle date voulez-vous que les nouvelles formules soient prêtes ?",
+        "why": "Les périodes de transition européennes fixent un délai à ne pas dépasser.",
+        "info_sought": "Calendrier"
+      },
+      {
+        "question": "Prévoyez-vous une gamme écologique, et avec quels engagements ?",
+        "why": "Le projet a été évoqué le 22/10 sans détail.",
+        "info_sought": "Objectifs du client"
+      }
+    ]
+  },
+  {
+    "id": "q-opp-17a",
+    "client_id": "17",
+    "opportunity_id": "opp-17a",
+    "objective": "Comprendre les causes de la baisse des ventes.",
+    "blocker": "",
+    "questions": [
+      {
+        "question": "Selon vous, pourquoi les ventes de vos gels douche baissent-elles ?",
+        "why": "La cause de la baisse signalée le 16/10 n'est pas connue.",
+        "info_sought": "Besoin réel"
+      },
+      {
+        "question": "Quel coût maximal par kilo de parfum pouvez-vous accepter ?",
+        "why": "Le prix est une contrainte forte, mais il n'est pas chiffré.",
+        "info_sought": "Contraintes budgétaires"
+      },
+      {
+        "question": "Quel âge a le public que vous voulez attirer ?",
+        "why": "La cible « jeune » n'est pas définie précisément.",
+        "info_sought": "Objectifs du client"
+      }
+    ]
+  },
+  {
+    "id": "q-opp-18a",
+    "client_id": "18",
+    "opportunity_id": "opp-18a",
+    "objective": "Préciser l'âge de la cible et les saveurs exclues.",
+    "blocker": "",
+    "questions": [
+      {
+        "question": "Pour quel âge d'enfants concevez-vous ce dentifrice ?",
+        "why": "La demande du 02/11 ne précise pas la tranche d'âge.",
         "info_sought": "Objectifs du client"
       },
       {
-        "question": "Qui décide des nouveaux projets côté arômes, et sur quel calendrier ?",
-        "why": "Identifier les décideurs et le rythme de décision.",
+        "question": "Quelles saveurs ou quels ingrédients voulez-vous exclure pour les enfants ?",
+        "why": "Les exclusions changent fortement les pistes possibles.",
+        "info_sought": "Contraintes techniques"
+      },
+      {
+        "question": "Vos consommateurs adultes trouvent-ils encore la menthe trop forte ?",
+        "why": "Ce retour date de juin et n'a pas été confirmé.",
+        "info_sought": "Besoin réel"
+      }
+    ]
+  },
+  {
+    "id": "q-opp-19a",
+    "client_id": "19",
+    "opportunity_id": "opp-19a",
+    "objective": "Obtenir le nombre de parfums et la date de sortie.",
+    "blocker": "Faisabilité de « Collection oud en édition limitée »",
+    "questions": [
+      {
+        "question": "Combien de parfums comptera la collection, et pour quelle date de sortie ?",
+        "why": "L'échange du 26/10 ne donne ni nombre ni date.",
+        "info_sought": "Calendrier"
+      },
+      {
+        "question": "Quel budget prévoyez-vous pour la création de cette collection ?",
+        "why": "Les volumes et le budget sont inconnus.",
+        "info_sought": "Contraintes budgétaires"
+      },
+      {
+        "question": "Les parfums d'intérieur font-ils partie de vos projets ?",
+        "why": "Cette piste vient seulement de la veille de marché.",
+        "info_sought": "Objectifs du client"
+      }
+    ]
+  },
+  {
+    "id": "q-opp-20a",
+    "client_id": "20",
+    "opportunity_id": "opp-20a",
+    "objective": "Obtenir les résultats des tests de tenue du client.",
+    "blocker": "Faisabilité de « Meilleure tenue du parfum »",
+    "questions": [
+      {
+        "question": "Comment mesurez-vous aujourd'hui la tenue du parfum sur le linge ?",
+        "why": "Sans méthode commune, on ne pourra pas prouver une amélioration.",
         "info_sought": "Critères de décision"
+      },
+      {
+        "question": "Combien de jours le parfum doit-il tenir sur le linge sec ?",
+        "why": "L'objectif de tenue n'est pas chiffré.",
+        "info_sought": "Objectifs du client"
+      },
+      {
+        "question": "Vendez-vous vos lessives dans l'Union européenne ?",
+        "why": "Si oui, la restriction des microplastiques touche les parfums encapsulés.",
+        "info_sought": "Besoin réel"
       }
     ]
   }

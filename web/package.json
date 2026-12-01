@@ -1,15 +1,25 @@
 {
   "name": "web",
   "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format": "prettier --write . '!db/data'",
-    "format:check": "prettier --check . '!db/data'",
-    "check:data": "node scripts/check-data.mjs"
+    "format": "prettier --write . ",
+    "format:check": "prettier --check .",
+    "check:data": "node scripts/check-data.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e:securite": "node tests/e2e/securite.cjs",
+    "verify": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run check:data && pnpm run build",
+    "test:e2e:integration": "node tests/e2e/integration.cjs",
+    "data:import": "node scripts/import-fiches.mjs && node scripts/check-data.mjs"
   },
   "dependencies": {
     "jspdf": "^4.2.1",
@@ -17,7 +27,8 @@
     "motion": "^14.13.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -27,7 +38,9 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prettier": "^3.9.10",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }

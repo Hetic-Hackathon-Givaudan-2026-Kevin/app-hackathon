@@ -108,57 +108,255 @@
     "evidence_type": "hypothese"
   },
   {
+    "id": "sig-7a",
+    "opportunity_id": "opp-7a",
+    "description": "Demande d'étude sur un bouillon moins salé.",
+    "source_type": "demande_client",
+    "source_date": "2026-11-03",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-7b",
+    "opportunity_id": "opp-7b",
+    "description": "Intérêt possible pour la restauration évoqué en salon professionnel.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-20",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
     "id": "sig-8a",
     "opportunity_id": "opp-8a",
-    "description": "Demande de performance accrue du parfum sur un projet.",
-    "source_type": "demande_client",
-    "source_date": "2026-10-24",
-    "confidence": "moyenne",
+    "description": "Le client a annoncé une gamme sans sucre lors du dernier échange.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-29",
+    "confidence": "haute",
     "evidence_type": "fait"
   },
   {
     "id": "sig-8b",
     "opportunity_id": "opp-8b",
-    "description": "Intérêt général du marché pour les ingrédients naturels.",
-    "source_type": "veille_marche",
+    "description": "Retour positif sur l'échantillon de thé au yuzu.",
+    "source_type": "projet",
     "source_date": "2026-10-02",
-    "confidence": "faible",
-    "evidence_type": "hypothese"
+    "confidence": "moyenne",
+    "evidence_type": "fait"
   },
   {
     "id": "sig-9a",
     "opportunity_id": "opp-9a",
-    "description": "Intérêt pour des saveurs inédites mentionné en passant.",
+    "description": "Demande d'assaisonnements « clean label ».",
+    "source_type": "demande_client",
+    "source_date": "2026-10-24",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-9b",
+    "opportunity_id": "opp-9b",
+    "description": "Le client a évoqué l'export vers des pays voisins.",
     "source_type": "compte_rendu",
-    "source_date": "2026-10-22",
+    "source_date": "2026-09-30",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-10a",
+    "opportunity_id": "opp-10a",
+    "description": "Premier échange sur une poudre protéinée végétale.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-11-06",
+    "confidence": "moyenne",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-10b",
+    "opportunity_id": "opp-10b",
+    "description": "Les boissons protéinées prêtes à boire progressent au Brésil selon la veille.",
+    "source_type": "veille_marche",
+    "source_date": "2026-08-15",
     "confidence": "faible",
     "evidence_type": "hypothese"
   },
   {
     "id": "sig-11a",
     "opportunity_id": "opp-11a",
-    "description": "Négociation en cours sur une nouvelle fragrance.",
-    "source_type": "compte_rendu",
-    "source_date": "2026-10-18",
+    "description": "Règlement (UE) 2023/1115 (déforestation) : obligations pour le cacao à partir du 30/12/2026 pour les grandes entreprises (source publique).",
+    "source_type": "veille_marche",
+    "source_date": "2026-01-20",
     "confidence": "haute",
     "evidence_type": "fait"
   },
   {
     "id": "sig-11b",
     "opportunity_id": "opp-11b",
-    "description": "Intérêt évoqué pour décliner un parfum en soin.",
+    "description": "Le client a mentionné des retours de distributeurs sur les colorants.",
     "source_type": "compte_rendu",
-    "source_date": "2026-10-03",
-    "confidence": "moyenne",
+    "source_date": "2026-09-12",
+    "confidence": "faible",
     "evidence_type": "hypothese"
   },
   {
     "id": "sig-12a",
     "opportunity_id": "opp-12a",
-    "description": "Positionnement végétal de la marque et projets en cours.",
-    "source_type": "historique",
-    "source_date": "2026-10-15",
+    "description": "Retour mitigé sur l'échantillon de nuggets végétaux.",
+    "source_type": "projet",
+    "source_date": "2026-10-27",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-12b",
+    "opportunity_id": "opp-12b",
+    "description": "Rumeur d'un appel d'offres d'une chaîne de restauration rapide.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-18",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-13a",
+    "opportunity_id": "opp-13a",
+    "description": "Problème de goût signalé après stockage.",
+    "source_type": "demande_client",
+    "source_date": "2026-10-18",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-13b",
+    "opportunity_id": "opp-13b",
+    "description": "Les éditions festives sont fréquentes sur ce marché selon la veille.",
+    "source_type": "veille_marche",
+    "source_date": "2026-08-30",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-14a",
+    "opportunity_id": "opp-14a",
+    "description": "Brief préliminaire reçu pour un parfum féminin.",
+    "source_type": "demande_client",
+    "source_date": "2026-11-04",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-14b",
+    "opportunity_id": "opp-14b",
+    "description": "Règlement (UE) 2023/1545 : étiquetage de plus de 80 allergènes de parfum, obligatoire pour les nouveaux produits depuis le 31/07/2026 (source publique).",
+    "source_type": "veille_marche",
+    "source_date": "2026-07-31",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-15a",
+    "opportunity_id": "opp-15a",
+    "description": "Demande de parfum à très faible teneur en allergènes.",
+    "source_type": "demande_client",
+    "source_date": "2026-10-30",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-15b",
+    "opportunity_id": "opp-15b",
+    "description": "Intérêt pour les actifs apaisants observé chez les marques coréennes.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-08",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-16a",
+    "opportunity_id": "opp-16a",
+    "description": "Règlement (UE) 2023/2055 : restriction des microplastiques ajoutés, avec des périodes de transition pour les détergents et les parfums encapsulés (source publique).",
+    "source_type": "veille_marche",
+    "source_date": "2023-10-17",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-16b",
+    "opportunity_id": "opp-16b",
+    "description": "Le client a évoqué un projet de gamme écologique.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-22",
     "confidence": "moyenne",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-17a",
+    "opportunity_id": "opp-17a",
+    "description": "Baisse des ventes de la gamme de gels douche signalée par le client.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-16",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-17b",
+    "opportunity_id": "opp-17b",
+    "description": "Les parfums gourmands et fruités plaisent aux jeunes consommateurs selon la veille.",
+    "source_type": "veille_marche",
+    "source_date": "2026-08-05",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-18a",
+    "opportunity_id": "opp-18a",
+    "description": "Demande de saveurs pour un dentifrice enfant.",
+    "source_type": "demande_client",
+    "source_date": "2026-11-02",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-18b",
+    "opportunity_id": "opp-18b",
+    "description": "Le client a évoqué des plaintes sur la menthe trop forte.",
+    "source_type": "historique",
+    "source_date": "2026-06-15",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-19a",
+    "opportunity_id": "opp-19a",
+    "description": "Intérêt exprimé pour une collection en édition limitée.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-26",
+    "confidence": "moyenne",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-19b",
+    "opportunity_id": "opp-19b",
+    "description": "Les parfums d'intérieur se développent dans la région selon la veille.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-10",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-20a",
+    "opportunity_id": "opp-20a",
+    "description": "Plainte de consommateurs sur la tenue du parfum.",
+    "source_type": "demande_client",
+    "source_date": "2026-10-19",
+    "confidence": "haute",
+    "evidence_type": "fait"
+  },
+  {
+    "id": "sig-20b",
+    "opportunity_id": "opp-20b",
+    "description": "Le client vend une partie de sa gamme dans l'Union européenne, d'après son site.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-02",
+    "confidence": "faible",
     "evidence_type": "hypothese"
   }
 ]

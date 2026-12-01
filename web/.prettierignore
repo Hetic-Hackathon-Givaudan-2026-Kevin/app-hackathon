@@ -1,0 +1,8 @@
+
+# Les fichiers livrés par l’équipe Data restent tels qu’ils ont été reçus :
+# ils sont la source, et leur empreinte doit rester vérifiable.
+data/source/
+
+# Fichiers de verrouillage : pnpm les réécrit à sa façon, Prettier à la
+# sienne. Les laisser hors du formatage évite un aller-retour sans fin.
+pnpm-lock.yaml
