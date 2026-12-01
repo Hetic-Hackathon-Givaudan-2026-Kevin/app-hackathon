@@ -1,0 +1,129 @@
+{
+  "titre": "Pertinence de la détection des opportunités par spécialité",
+  "date": "2026-11-30",
+  "source": "Data_intelligence PR #4, data/eval_detection",
+  "donnees": "fictives (24 clients, 4 spécialités)",
+  "global": {
+    "attendues": 36,
+    "detectees": 25,
+    "justes": 18,
+    "manquees": 18,
+    "en_trop": 7,
+    "precision": 0.72,
+    "rappel": 0.5,
+    "f1": 0.59,
+    "statut_juste": 18,
+    "pieges": 18,
+    "pieges_respectes": 11,
+    "clients_plantes": 0
+  },
+  "avant_correction": {
+    "precision": 0.682,
+    "rappel": 0.417,
+    "f1": 0.517,
+    "clients_plantes": 3
+  },
+  "par_specialite": [
+    {
+      "specialite": "Boissons",
+      "division": "Taste & Wellbeing",
+      "attendues": 9,
+      "detectees": 6,
+      "justes": 4,
+      "precision": 0.667,
+      "rappel": 0.444,
+      "f1": 0.533,
+      "pieges": 5,
+      "pieges_respectes": 3
+    },
+    {
+      "specialite": "Produits laitiers",
+      "division": "Taste & Wellbeing",
+      "attendues": 9,
+      "detectees": 6,
+      "justes": 5,
+      "precision": 0.833,
+      "rappel": 0.556,
+      "f1": 0.667,
+      "pieges": 4,
+      "pieges_respectes": 3
+    },
+    {
+      "specialite": "Plats préparés et sauces",
+      "division": "Taste & Wellbeing",
+      "attendues": 9,
+      "detectees": 6,
+      "justes": 4,
+      "precision": 0.667,
+      "rappel": 0.444,
+      "f1": 0.533,
+      "pieges": 4,
+      "pieges_respectes": 2
+    },
+    {
+      "specialite": "Hygiène et soins",
+      "division": "Fragrance & Beauty",
+      "attendues": 9,
+      "detectees": 7,
+      "justes": 5,
+      "precision": 0.714,
+      "rappel": 0.556,
+      "f1": 0.625,
+      "pieges": 5,
+      "pieges_respectes": 3
+    }
+  ],
+  "par_type_de_cas": [
+    {
+      "type_cas": "explicite",
+      "total": 14,
+      "ok": 14
+    },
+    {
+      "type_cas": "paraphrase",
+      "total": 9,
+      "ok": 1
+    },
+    {
+      "type_cas": "hypothese",
+      "total": 4,
+      "ok": 4
+    },
+    {
+      "type_cas": "deja_engage",
+      "total": 4,
+      "ok": 1
+    },
+    {
+      "type_cas": "negation",
+      "total": 4,
+      "ok": 0
+    },
+    {
+      "type_cas": "marche_seul",
+      "total": 4,
+      "ok": 4
+    },
+    {
+      "type_cas": "suivi_projet",
+      "total": 2,
+      "ok": 2
+    },
+    {
+      "type_cas": "vocabulaire_metier",
+      "total": 6,
+      "ok": 0
+    },
+    {
+      "type_cas": "double_signal",
+      "total": 6,
+      "ok": 3
+    },
+    {
+      "type_cas": "marque_distributeur",
+      "total": 1,
+      "ok": 0
+    }
+  ],
+  "lancement_global_plante": false
+}

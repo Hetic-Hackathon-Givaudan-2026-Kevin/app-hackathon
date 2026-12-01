@@ -212,160 +212,409 @@
   {
     "client_id": "7",
     "summary": {
-      "situation": "Client actif avec deux projets en cours et aucune nouvelle opportunité identifiée.",
-      "important_projects": ["Soin capillaire", "Gel douche"],
+      "situation": "Client actif avec deux projets sur les bouillons et une demande récente sur la réduction du sel.",
+      "important_projects": ["Bouillon de volaille", "Mélange d'épices tajine"],
       "expressed_needs": [
-        "Parfums frais pour des produits d'hygiène et de soin"
+        "Réduire le sel des bouillons sans perdre le goût",
+        "Profils d'épices adaptés au marché local"
       ],
-      "recent_signals": ["Aucun signal récent d'évolution du besoin"],
+      "recent_signals": ["Demande d'étude sur un bouillon moins salé"],
       "attention_points": [
-        "Aucune opportunité détectée : prévoir un échange pour explorer de nouveaux besoins"
+        "Niveau de réduction du sel non chiffré",
+        "Budget du projet épices à confirmer"
       ]
     },
     "history": [
       {
-        "date": "2026-10-25",
-        "event": "Point de suivi sur le projet de gel douche"
+        "date": "2026-11-03",
+        "event": "Demande d'étude sur un bouillon moins salé"
       },
       {
-        "date": "2026-08-17",
-        "event": "Lancement du projet de gel douche"
+        "date": "2026-09-20",
+        "event": "Rencontre sur un salon professionnel"
       },
       {
-        "date": "2026-05-04",
-        "event": "Lancement du projet de soin capillaire"
+        "date": "2026-07-01",
+        "event": "Lancement du projet de mélange d'épices"
       }
     ]
   },
   {
     "client_id": "8",
     "summary": {
-      "situation": "Client actif avec trois projets de parfumerie fonctionnelle.",
-      "important_projects": ["Déodorant", "Shampooing", "Savon liquide"],
+      "situation": "Client stratégique sur les thés prêts à boire, qui prépare une gamme sans sucre.",
+      "important_projects": [
+        "Thé vert au yuzu",
+        "Thé noir pêche",
+        "Thé oolong premium"
+      ],
       "expressed_needs": [
-        "Parfums frais et durables",
-        "Intérêt pour des ingrédients naturels"
+        "Thés prêts à boire sans sucre ajouté",
+        "Notes florales naturelles"
       ],
       "recent_signals": [
-        "Demande de performance accrue du parfum sur un projet"
+        "Annonce interne d'une gamme sans sucre",
+        "Retour positif sur un échantillon de thé au yuzu"
       ],
-      "attention_points": ["Objectif de durée de parfum à confirmer"]
+      "attention_points": [
+        "Calendrier de lancement de la gamme sans sucre inconnu"
+      ]
     },
     "history": [
       {
-        "date": "2026-10-24",
-        "event": "Demande de parfum longue durée sur un projet en cours"
+        "date": "2026-10-29",
+        "event": "Échange sur une future gamme sans sucre"
       },
       {
-        "date": "2026-09-28",
-        "event": "Lancement du projet de savon liquide"
+        "date": "2026-10-02",
+        "event": "Retour positif sur l'échantillon de thé au yuzu"
       },
       {
-        "date": "2026-07-06",
-        "event": "Lancement du projet de shampooing"
+        "date": "2026-09-05",
+        "event": "Lancement du projet de thé oolong"
       }
     ]
   },
   {
     "client_id": "9",
     "summary": {
-      "situation": "Client actif avec deux projets de boissons.",
-      "important_projects": ["Boisson gazeuse", "Boisson sans sucre"],
-      "expressed_needs": ["Profil de goût pour une boisson sans sucre"],
-      "recent_signals": [
-        "Intérêt pour des saveurs inédites, mentionné en passant"
+      "situation": "Client actif sur les chips et les biscuits apéritifs, intéressé par des saveurs régionales.",
+      "important_projects": ["Chips saveur chimichurri", "Biscuits apéritifs"],
+      "expressed_needs": [
+        "Saveurs régionales pour des chips",
+        "Assaisonnements sans exhausteur artificiel"
       ],
-      "attention_points": [
-        "Signal faible : à confirmer lors du prochain échange"
-      ]
+      "recent_signals": ["Demande d'assaisonnements « clean label »"],
+      "attention_points": ["Contraintes de prix de revient non connues"]
     },
     "history": [
       {
-        "date": "2026-10-22",
-        "event": "Échange sur le profil de goût de la boisson sans sucre"
+        "date": "2026-10-24",
+        "event": "Demande d'assaisonnements clean label"
       },
       {
-        "date": "2026-08-03",
-        "event": "Lancement du projet de boisson sans sucre"
+        "date": "2026-09-30",
+        "event": "Point projet sur les chips chimichurri"
       },
       {
-        "date": "2026-02-16",
-        "event": "Lancement du projet de boisson gazeuse"
+        "date": "2026-08-18",
+        "event": "Lancement du projet de biscuits apéritifs"
       }
     ]
   },
   {
     "client_id": "10",
     "summary": {
-      "situation": "Client actif avec un projet en cours et aucune nouvelle opportunité identifiée.",
-      "important_projects": ["Biscuit fourré"],
-      "expressed_needs": ["Arôme chocolat pour un biscuit fourré"],
-      "recent_signals": ["Aucun signal récent d'évolution du besoin"],
+      "situation": "Prospect sur les boissons protéinées, premier contact établi lors d'un salon.",
+      "important_projects": [],
+      "expressed_needs": ["Masquer l'amertume des protéines végétales"],
+      "recent_signals": ["Premier échange sur une poudre protéinée végétale"],
       "attention_points": [
-        "Aucune opportunité détectée : prévoir un échange pour explorer de nouveaux besoins"
+        "Aucun projet en cours",
+        "Décideur côté client inconnu"
       ]
     },
     "history": [
       {
-        "date": "2026-10-20",
-        "event": "Point de suivi sur le biscuit fourré"
+        "date": "2026-11-06",
+        "event": "Premier échange après le salon"
       },
       {
-        "date": "2026-06-22",
-        "event": "Lancement du projet de biscuit fourré"
+        "date": "2026-10-15",
+        "event": "Rencontre sur un salon nutrition"
       }
     ]
   },
   {
     "client_id": "11",
     "summary": {
-      "situation": "Client en négociation avec deux projets en cours et deux pistes de développement.",
-      "important_projects": ["Eau de toilette", "Crème pour les mains"],
+      "situation": "Client actif en confiserie, préoccupé par l'origine de son cacao.",
+      "important_projects": ["Biscuit fourré chocolat", "Bonbons aux fruits"],
       "expressed_needs": [
-        "Nouvelle fragrance pour une ligne de parfums",
-        "Déclinaison possible en produits de soin"
+        "Arômes chocolat avec moins de cacao",
+        "Traçabilité des ingrédients"
       ],
-      "recent_signals": ["Négociation en cours sur une nouvelle fragrance"],
-      "attention_points": [
-        "Calendrier et budget à clarifier pendant la négociation"
-      ]
+      "recent_signals": [
+        "Question sur l'origine du cacao et la réglementation européenne"
+      ],
+      "attention_points": ["Part de cacao à remplacer non connue"]
     },
     "history": [
       {
-        "date": "2026-10-18",
-        "event": "Point de négociation sur la nouvelle fragrance"
+        "date": "2026-10-21",
+        "event": "Question sur l'origine du cacao"
       },
       {
-        "date": "2026-09-30",
-        "event": "Lancement du projet de crème pour les mains"
+        "date": "2026-09-12",
+        "event": "Point projet sur les bonbons aux fruits"
       },
       {
-        "date": "2026-08-24",
-        "event": "Lancement du projet d'eau de toilette"
+        "date": "2026-06-03",
+        "event": "Lancement du projet de bonbons aux fruits"
       }
     ]
   },
   {
     "client_id": "12",
     "summary": {
-      "situation": "Client actif avec deux projets en cours, positionné sur le végétal.",
-      "important_projects": ["Soin visage", "Gel douche végétal"],
-      "expressed_needs": ["Parfums d'origine naturelle"],
-      "recent_signals": ["Positionnement végétal de la marque"],
-      "attention_points": ["Exigences de certification naturelle à vérifier"]
+      "situation": "Client actif sur les alternatives végétales à la viande, en forte croissance.",
+      "important_projects": ["Nuggets végétaux", "Burger végétal épicé"],
+      "expressed_needs": [
+        "Goût « grillé » pour des produits végétaux",
+        "Masquer le goût de légumineuse"
+      ],
+      "recent_signals": [
+        "Retour mitigé sur un échantillon de nuggets végétaux"
+      ],
+      "attention_points": ["Raisons du retour mitigé à comprendre"]
     },
     "history": [
       {
-        "date": "2026-10-15",
-        "event": "Point de suivi sur le gel douche végétal"
+        "date": "2026-10-27",
+        "event": "Retour mitigé sur l'échantillon de nuggets"
       },
       {
-        "date": "2026-08-10",
-        "event": "Lancement du projet de gel douche végétal"
+        "date": "2026-09-18",
+        "event": "Point commercial trimestriel"
       },
       {
-        "date": "2026-05-25",
-        "event": "Lancement du projet de soin visage"
+        "date": "2026-08-25",
+        "event": "Lancement du projet de burger épicé"
+      }
+    ]
+  },
+  {
+    "client_id": "13",
+    "summary": {
+      "situation": "Client actif sur les boissons lactées aromatisées et les desserts.",
+      "important_projects": ["Lassi à la mangue", "Dessert à la cardamome"],
+      "expressed_needs": [
+        "Arômes de fruits locaux (mangue, cardamome)",
+        "Stabilité du goût à température ambiante"
+      ],
+      "recent_signals": [
+        "Problème de goût après stockage sur une boisson à la mangue"
+      ],
+      "attention_points": ["Conditions de stockage exactes inconnues"]
+    },
+    "history": [
+      {
+        "date": "2026-10-18",
+        "event": "Signalement d'un problème de goût après stockage"
+      },
+      {
+        "date": "2026-07-14",
+        "event": "Lancement du projet de dessert à la cardamome"
+      },
+      {
+        "date": "2026-03-30",
+        "event": "Lancement du projet de lassi"
+      }
+    ]
+  },
+  {
+    "client_id": "14",
+    "summary": {
+      "situation": "Client stratégique en parfumerie fine, qui prépare un lancement pour l'automne 2027.",
+      "important_projects": ["Eau de parfum boisée", "Bougie parfumée"],
+      "expressed_needs": [
+        "Parfum boisé ambré pour un lancement 2027",
+        "Ingrédients d'origine naturelle tracés"
+      ],
+      "recent_signals": ["Brief préliminaire pour un parfum féminin"],
+      "attention_points": [
+        "Budget du brief non communiqué",
+        "Nombre de concurrents consultés inconnu"
+      ]
+    },
+    "history": [
+      {
+        "date": "2026-11-04",
+        "event": "Réception d'un brief préliminaire"
+      },
+      {
+        "date": "2026-09-15",
+        "event": "Lancement de l'eau de parfum boisée"
+      },
+      {
+        "date": "2026-05-06",
+        "event": "Lancement du projet de bougie"
+      }
+    ]
+  },
+  {
+    "client_id": "15",
+    "summary": {
+      "situation": "Client actif sur les soins du visage, qui veut des parfums très légers.",
+      "important_projects": ["Sérum hydratant", "Crème de nuit"],
+      "expressed_needs": [
+        "Parfums légers pour peaux sensibles",
+        "Actifs cosmétiques d'origine naturelle"
+      ],
+      "recent_signals": [
+        "Demande de parfum à très faible teneur en allergènes"
+      ],
+      "attention_points": ["Seuils d'allergènes visés non précisés"]
+    },
+    "history": [
+      {
+        "date": "2026-10-30",
+        "event": "Demande de parfum à faible teneur en allergènes"
+      },
+      {
+        "date": "2026-08-11",
+        "event": "Lancement du projet de crème de nuit"
+      },
+      {
+        "date": "2026-04-20",
+        "event": "Lancement du projet de sérum"
+      }
+    ]
+  },
+  {
+    "client_id": "16",
+    "summary": {
+      "situation": "Client actif sur les nettoyants ménagers, qui revoit ses formules pour l'environnement.",
+      "important_projects": [
+        "Nettoyant multi-usages",
+        "Désodorisant d'intérieur"
+      ],
+      "expressed_needs": [
+        "Parfums longue durée sans microplastiques",
+        "Formules plus respectueuses de l'environnement"
+      ],
+      "recent_signals": [
+        "Question sur la restriction européenne des microplastiques"
+      ],
+      "attention_points": ["Liste des produits concernés non communiquée"]
+    },
+    "history": [
+      {
+        "date": "2026-10-22",
+        "event": "Question sur la restriction des microplastiques"
+      },
+      {
+        "date": "2026-06-29",
+        "event": "Lancement du projet de désodorisant"
+      },
+      {
+        "date": "2026-03-02",
+        "event": "Lancement du projet de nettoyant"
+      }
+    ]
+  },
+  {
+    "client_id": "17",
+    "summary": {
+      "situation": "Client actif sur les shampoings et gels douche, avec une gamme jeune à relancer.",
+      "important_projects": [
+        "Shampoing à la noix de coco",
+        "Gel douche agrumes"
+      ],
+      "expressed_needs": [
+        "Parfums fruités pour un public jeune",
+        "Prix de parfum maîtrisé"
+      ],
+      "recent_signals": ["Baisse des ventes d'une gamme de gels douche"],
+      "attention_points": ["Causes de la baisse des ventes non identifiées"]
+    },
+    "history": [
+      {
+        "date": "2026-10-16",
+        "event": "Point sur la baisse des ventes des gels douche"
+      },
+      {
+        "date": "2026-07-20",
+        "event": "Lancement du projet de gel douche"
+      },
+      {
+        "date": "2026-02-09",
+        "event": "Lancement du projet de shampoing"
+      }
+    ]
+  },
+  {
+    "client_id": "18",
+    "summary": {
+      "situation": "Client actif sur les dentifrices, qui teste des saveurs moins mentholées.",
+      "important_projects": ["Dentifrice blancheur", "Bain de bouche"],
+      "expressed_needs": [
+        "Saveurs douces pour enfants",
+        "Fraîcheur sans menthe forte"
+      ],
+      "recent_signals": ["Demande de saveurs pour un dentifrice enfant"],
+      "attention_points": ["Âge de la cible enfant non précisé"]
+    },
+    "history": [
+      {
+        "date": "2026-11-02",
+        "event": "Demande de saveurs pour un dentifrice enfant"
+      },
+      {
+        "date": "2026-08-04",
+        "event": "Lancement du projet de bain de bouche"
+      },
+      {
+        "date": "2026-06-15",
+        "event": "Retour de consommateurs sur la menthe"
+      }
+    ]
+  },
+  {
+    "client_id": "19",
+    "summary": {
+      "situation": "Prospect en parfumerie orientale, rencontré lors d'un salon à Dubaï.",
+      "important_projects": [],
+      "expressed_needs": [
+        "Notes oud et rose de grande qualité",
+        "Collection en édition limitée"
+      ],
+      "recent_signals": ["Intérêt pour une collection en édition limitée"],
+      "attention_points": [
+        "Aucun projet en cours",
+        "Volumes et budget inconnus"
+      ]
+    },
+    "history": [
+      {
+        "date": "2026-10-26",
+        "event": "Échange après le salon de Dubaï"
+      },
+      {
+        "date": "2026-10-12",
+        "event": "Rencontre sur un salon de parfumerie"
+      }
+    ]
+  },
+  {
+    "client_id": "20",
+    "summary": {
+      "situation": "Client actif sur les lessives et adoucissants, qui veut des parfums plus durables.",
+      "important_projects": [
+        "Adoucissant fleur de coton",
+        "Lessive concentrée"
+      ],
+      "expressed_needs": [
+        "Parfum qui dure sur le linge sec",
+        "Lessive concentrée"
+      ],
+      "recent_signals": [
+        "Plainte de consommateurs sur un parfum qui ne tient pas"
+      ],
+      "attention_points": ["Méthode de mesure de la tenue non connue"]
+    },
+    "history": [
+      {
+        "date": "2026-10-19",
+        "event": "Remontée d'une plainte sur la tenue du parfum"
+      },
+      {
+        "date": "2026-06-08",
+        "event": "Lancement du projet de lessive concentrée"
+      },
+      {
+        "date": "2026-01-26",
+        "event": "Lancement du projet d'adoucissant"
       }
     ]
   }
