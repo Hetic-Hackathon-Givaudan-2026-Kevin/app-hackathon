@@ -1,11 +1,26 @@
 {
   "name": "app-hackathon",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+
+  // On construit depuis le Dockerfile voisin — Node 24 sur Debian trixie,
+  // avec le client psql et le miroir Debian français. Avant, ce fichier
+  // pointait une image Node 20 toute faite et ce Dockerfile ne servait à
+  // rien : le conteneur n'avait donc ni psql, ni la même version de Node que
+  // l'intégration continue.
+  "build": { "dockerfile": "Dockerfile" },
+
   "features": {
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
   },
+
   "forwardPorts": [3000],
-  "postCreateCommand": "npm ci",
+
+  // L'application vit dans `web/` : il n'y a pas de package.json à la racine.
+  // On entre dans le dossier plutôt que d'utiliser `--dir` : Corepack cherche
+  // le champ `packageManager` dans le répertoire courant, et lancé depuis la
+  // racine il ne le trouverait pas — il prendrait alors sa version par défaut
+  // de pnpm, qui refuserait ensuite de s'aligner sur celle du projet.
+  "postCreateCommand": "corepack enable && cd web && pnpm install --frozen-lockfile",
+
   "customizations": {
     "vscode": {
       "extensions": [
@@ -15,7 +30,9 @@
       ],
       "settings": {
         "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnSave": true
+        "editor.formatOnSave": true,
+        "eslint.workingDirectories": ["web"],
+        "tailwindCSS.experimental.configFile": "web/app/globals.css"
       }
     }
   }

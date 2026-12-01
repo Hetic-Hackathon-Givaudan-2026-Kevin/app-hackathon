@@ -1,10 +1,57 @@
-# `docker compose up --build` démarre toute la tranche, sans commande à la main.
-# Pour l'instant : le front Next.js seul. Les données sont des JSON fictifs
-# embarqués dans l'application ; l'IA du compte rendu est simulée (règles).
+# L'application en local, dans Docker.
+#
+#   docker compose up --build                          → développement, http://localhost:3000
+#   docker compose --profile prod up --build web-prod  → l'image de production, même port
+#
+# Nommer le service dans la seconde commande est volontaire : c'est ce qui
+# empêche les deux de démarrer ensemble et de se disputer le port 3000.
+#
+# Les données sont des JSON embarqués dans l'application ; aucun service de
+# base de données n'est nécessaire pour l'instant.
+
+name: app-hackathon
+
 services:
+  # Développement : le code vient de ta machine, les dépendances de l'image.
   web:
     build:
       context: ./web
+      target: dev
     ports:
       - '3000:3000'
+    volumes:
+      - ./web:/app
+      # Volumes anonymes : le montage ci-dessus masquerait sinon le
+      # `node_modules` installé dans l'image — celui de ta machine est compilé
+      # pour ton système, pas pour Alpine — et le cache de Next serait partagé
+      # entre deux environnements qui ne construisent pas pareil.
+      - /app/node_modules
+      - /app/.next
+    environment:
+      # Sans sondage, le rechargement à chaud ne voit pas les écritures d'un
+      # volume monté depuis Windows ou macOS.
+      WATCHPACK_POLLING: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    restart: unless-stopped
+
+  # Production : exactement ce qui tournerait sur un serveur.
+  web-prod:
+    profiles: ['prod']
+    build:
+      context: ./web
+      target: runner
+      args:
+        # Au moment de la **construction**, parce que les en-têtes de
+        # next.config.ts sont figés dans le manifeste pendant `next build` :
+        # passée à l'exécution, cette variable ne ferait rien. C'est le ou les
+        # domaines Salesforce autorisés à afficher GOR en iframe.
+        GOR_FRAME_ANCESTORS: ''
+    ports:
+      - '3000:3000'
+    environment:
+      # À l'**exécution**, celle-là : le portier la lit à chaque requête.
+      # Absente, le volet reste ouvert — c'est le mode démonstration.
+      # Présente, /embed exige un jeton signé par Salesforce.
+      # GOR_HOST_SECRET: '...'
+      NEXT_TELEMETRY_DISABLED: '1'
     restart: unless-stopped
