@@ -5,19 +5,29 @@ on:
   push:
     branches: [main, develop]
 
+# Le jeton n'a besoin que de lire le dépôt.
+permissions:
+  contents: read
+
 jobs:
   qualite:
     runs-on: ubuntu-latest
     # Même Node et même Debian que le dev container
     container: node:24-trixie
-    # ↓↓↓ LES 3 LIGNES À AJOUTER ↓↓↓
     defaults:
       run:
         working-directory: web
-    # ↑↑↑ FIN DE L'AJOUT ↑↑↑
     steps:
       - uses: actions/checkout@v7
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm run build
+
+      # Corepack lit `packageManager` dans web/package.json : la version de
+      # pnpm est donc celle du projet, pas celle de l'image.
+      - run: corepack enable
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run lint
+      - run: pnpm run format:check
+      - run: pnpm run test
+      - run: pnpm run check:data
+      - run: pnpm run build
