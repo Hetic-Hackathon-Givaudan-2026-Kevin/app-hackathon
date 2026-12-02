@@ -19,7 +19,7 @@ import { AnimatePresence, motion } from 'motion/react';
  * même quand React rend les étapes à côté.
  */
 
-const ACCENT = '#E6F03C';
+const ACCENT = '#FFFFFF';
 
 // Positions fixes, en degrés depuis le haut et en fraction du rayon. Elles
 // sont réparties pour que deux points ne se touchent jamais, et aucun n'est
@@ -51,7 +51,7 @@ export default function RadarScope({
       className="relative size-[88px] shrink-0 @5xl:size-[148px]"
     >
       {/* Le fond de l'écran : un disque à peine plus clair que le volet. */}
-      <div className="absolute inset-0 rounded-full bg-white/[0.04] ring-1 ring-white/15" />
+      <div className="glow-pink absolute inset-0 rounded-full shadow-[0_14px_30px_-12px_rgba(255,63,128,0.6)]" />
 
       {/* Les cercles de distance et la croix de visée. */}
       <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
@@ -63,7 +63,7 @@ export default function RadarScope({
             r={r}
             fill="none"
             stroke="white"
-            strokeOpacity={0.12}
+            strokeOpacity={0.45}
             strokeWidth={0.6}
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
@@ -76,7 +76,7 @@ export default function RadarScope({
           x2="50"
           y2="98"
           stroke="white"
-          strokeOpacity={0.08}
+          strokeOpacity={0.3}
           strokeWidth={0.5}
         />
         <line
@@ -85,7 +85,7 @@ export default function RadarScope({
           x2="98"
           y2="50"
           stroke="white"
-          strokeOpacity={0.08}
+          strokeOpacity={0.3}
           strokeWidth={0.5}
         />
       </svg>

@@ -45,18 +45,16 @@ export default function EmbedRail({ items }: { items: RailItem[] }) {
               type="button"
               onClick={() => openPreparation(item.id)}
               aria-current={active ? 'true' : undefined}
-              className={`group block w-full rounded-xl p-3 text-left transition-colors ${
+              className={`group block w-full rounded-[18px] p-3 text-left transition-colors ${
                 active
-                  ? 'bg-[#172033] text-white'
-                  : 'bg-[#f4f4f4] hover:bg-white'
+                  ? 'bg-white shadow-[0_0_0_1.5px_#172033,0_10px_24px_-12px_rgba(23,32,51,0.35)]'
+                  : 'bg-white/60 hover:bg-white'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p
-                    className={`flex items-center gap-1.5 truncate text-[12px] ${
-                      active ? 'text-white/60' : 'text-[#667085]'
-                    }`}
+                    className={`flex items-center gap-1.5 truncate text-[12px] ${'text-[#667085]'}`}
                   >
                     {item.priority && (
                       <span
@@ -76,36 +74,26 @@ export default function EmbedRail({ items }: { items: RailItem[] }) {
                 </div>
                 <ArrowRight
                   size={14}
-                  className={`mt-1 shrink-0 transition-transform group-hover:translate-x-0.5 ${
-                    active ? 'text-white/60' : 'text-[#667085]'
-                  }`}
+                  className={`mt-1 shrink-0 transition-transform group-hover:translate-x-0.5 ${'text-[#667085]'}`}
                 />
               </div>
 
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F03C] px-2 py-0.5 text-[11px] font-medium text-[#172033]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-lime px-2 py-0.5 text-[11px] font-medium text-[#172033]">
                   <Sparkles size={11} />
                   {item.questions} question
                   {item.questions > 1 ? 's' : ''}
                 </span>
                 {item.signals > 0 && (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] ${
-                      active
-                        ? 'bg-white/10 text-white/70'
-                        : 'bg-white text-[#667085]'
-                    }`}
+                    className={`rounded-full px-2 py-0.5 text-[11px] ${'bg-black/5 text-[#667085]'}`}
                   >
                     {item.signals} signal{item.signals > 1 ? 'aux' : ''}
                   </span>
                 )}
                 {item.meeting && (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] ${
-                      active
-                        ? 'bg-white/10 text-white/80'
-                        : 'bg-[#EFE9FC] text-[#6542C2]'
-                    }`}
+                    className={`rounded-full px-2 py-0.5 text-[11px] ${'bg-[#EFE9FC] text-[#6542C2]'}`}
                   >
                     RDV {item.meeting}
                   </span>

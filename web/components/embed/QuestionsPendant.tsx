@@ -44,7 +44,7 @@ export default function QuestionsPendant({
               type="button"
               onClick={() => onBascule(item.id)}
               aria-pressed={posee}
-              className={`flex w-full items-start gap-3 rounded-2xl text-left transition-colors ${
+              className={`flex w-full items-start gap-3 rounded-[24px] text-left transition-colors ${
                 dense ? 'p-2.5' : 'p-3.5'
               } ${posee ? 'bg-black/[0.03]' : 'bg-white hover:bg-[#fafbfc]'}`}
             >
@@ -52,9 +52,7 @@ export default function QuestionsPendant({
                 className={`grid shrink-0 place-items-center rounded-full font-semibold tabular-nums ${
                   dense ? 'size-6 text-[12px]' : 'size-7 text-[13px]'
                 } ${
-                  posee
-                    ? 'bg-[#172033] text-white'
-                    : 'bg-[#E6F03C] text-[#172033]'
+                  posee ? 'bg-[#172033] text-white' : 'bg-lime text-[#172033]'
                 }`}
               >
                 {posee ? (

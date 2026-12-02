@@ -136,7 +136,7 @@ export default function EmbedChrome() {
   const screen = SCREENS[state.vue];
 
   return (
-    <div className="@container flex min-h-0 flex-1 overflow-hidden bg-[#e2e2e2] text-[#172033]">
+    <div className="@container flex min-h-0 flex-1 overflow-hidden bg-canvas text-[#172033]">
       <AnimatePresence mode="wait">
         {!state.analysed ? (
           <Analysis key="analyse" counts={COUNTS} onDone={done} />
@@ -149,24 +149,15 @@ export default function EmbedChrome() {
             className="flex min-h-0 min-w-0 flex-1"
           >
             <aside className="hidden w-[320px] shrink-0 flex-col border-r border-black/5 @3xl:flex">
-              <div className="shrink-0 border-b border-black/5 px-3 py-3">
-                <p className="px-0.5 text-[13px] font-medium">
-                  {COUNTS.pistes} pistes détectées
-                </p>
-                <p className="mt-0.5 px-0.5 text-[11px] leading-snug text-[#667085]">
-                  {COUNTS.signaux} signaux sur {COUNTS.comptesConcernes}{' '}
-                  comptes. {COUNTS.declassees} sujets écartés faute de preuves.
-                </p>
-                <div className="mt-2.5">
-                  <EmbedNav counts={navCounts} variant="full" />
-                </div>
+              <div className="shrink-0 px-3 pt-3 pb-2">
+                <EmbedNav counts={navCounts} variant="full" />
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-1 pb-3">
                 <ViewList data={DATA} />
               </div>
 
-              <div className="shrink-0 border-t border-black/5 px-3 py-2">
+              <div className="shrink-0 px-3 py-2.5">
                 <button
                   type="button"
                   onClick={replayAnalysis}

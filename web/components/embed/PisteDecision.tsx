@@ -117,7 +117,7 @@ export default function PisteDecision({
   const retenus = state.selection[pisteId] ?? [];
 
   return (
-    <div ref={box} className="rounded-xl bg-[#f4f4f4] p-3">
+    <div ref={box} className="rounded-[18px] bg-white/70 p-3">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-[12px] font-medium text-[#667085]">
           Décision commerciale

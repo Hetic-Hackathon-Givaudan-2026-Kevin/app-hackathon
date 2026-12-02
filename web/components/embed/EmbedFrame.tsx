@@ -34,7 +34,7 @@ export default function EmbedFrame({
 }) {
   return (
     <>
-      <header className="shrink-0 border-b border-black/5 bg-[#f4f4f4] px-4 py-3 @5xl:px-6">
+      <header className="shrink-0 border-b border-black/5 bg-canvas px-4 py-3 @5xl:px-6">
         {back && (
           <button
             type="button"
@@ -60,9 +60,9 @@ export default function EmbedFrame({
                 key={pill.label}
                 className={`rounded-full px-2 py-0.5 text-[11px] ${
                   pill.tone === 'fort'
-                    ? 'bg-[#172033] font-medium text-white'
+                    ? 'bg-lime font-medium text-[#172033]'
                     : pill.tone === 'bon'
-                      ? 'bg-[#E6F03C] font-medium text-[#172033]'
+                      ? 'bg-white font-medium text-[#172033]'
                       : 'bg-white text-[#667085]'
                 }`}
               >

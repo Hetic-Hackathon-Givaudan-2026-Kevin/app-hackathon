@@ -52,9 +52,9 @@ export default function ConsoleShell() {
               : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          <Radar size={15} className={open ? 'text-[#E6F03C]' : undefined} />
+          <Radar size={15} className={open ? 'text-lime' : undefined} />
           GOR
-          <span className="rounded-full bg-[#E6F03C] px-1.5 text-[11px] font-semibold text-[#172033] tabular-nums">
+          <span className="rounded-full bg-lime px-1.5 text-[11px] font-semibold text-[#172033] tabular-nums">
             3
           </span>
         </button>

@@ -25,7 +25,7 @@ import type { PisteSummary } from '@/lib/embed';
  */
 
 const PERTINENCE_CLASS: Record<string, string> = {
-  elevee: 'bg-[#172033] text-white',
+  elevee: 'bg-lime text-[#172033]',
   moyenne: 'bg-black/5 text-[#172033]',
   faible: 'bg-black/5 text-[#667085]',
 };
@@ -54,84 +54,60 @@ export default function PisteCard({ piste }: { piste: PisteSummary }) {
       type="button"
       onClick={() => openPiste(piste.id)}
       aria-current={active ? 'true' : undefined}
-      className={`group block w-full rounded-xl p-3 text-left transition-colors ${
-        active ? 'bg-[#172033] text-white' : 'bg-[#f4f4f4] hover:bg-white'
+      className={`group block w-full rounded-[20px] p-3.5 text-left transition-all ${
+        active
+          ? 'bg-white shadow-[0_0_0_1.5px_#172033,0_10px_24px_-12px_rgba(23,32,51,0.35)]'
+          : 'bg-white/60 hover:bg-white'
       }`}
     >
-      <div className="flex items-start gap-2">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                active
-                  ? 'bg-white/15 text-white'
-                  : PERTINENCE_CLASS[piste.pertinence]
-              }`}
-            >
-              Pertinence {PERTINENCE_LABEL[piste.pertinence].toLowerCase()}
-            </span>
-            {statut !== 'nouveau' && (
-              <span
-                className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                  active ? 'bg-white/10 text-white/80' : STATUT_CLASS[statut]
-                }`}
-              >
-                {STATUT_LABEL[statut]}
-              </span>
-            )}
-            {statut === 'nouveau' && (
-              <span
-                className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                  active ? 'bg-white/10 text-white/80' : STATUT_CLASS.nouveau
-                }`}
-              >
-                Nouveau
-              </span>
-            )}
-          </div>
-
-          <p className="mt-1.5 text-[14px] leading-snug font-medium text-balance">
-            {piste.title}
-          </p>
-        </div>
-
+      <div className="flex items-center gap-1.5">
+        <span
+          className={`rounded-full px-2 py-0.5 text-[10.5px] font-medium ${PERTINENCE_CLASS[piste.pertinence]}`}
+        >
+          Pertinence {PERTINENCE_LABEL[piste.pertinence].toLowerCase()}
+        </span>
+        {statut === 'nouveau' ? (
+          <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#172033]">
+            <i className="size-[7px] rounded-full bg-lime shadow-[0_0_0_2.5px_rgba(230,240,60,0.35)]" />
+            Nouveau
+          </span>
+        ) : (
+          <span
+            className={`rounded-full px-2 py-0.5 text-[10.5px] font-medium ${STATUT_CLASS[statut]}`}
+          >
+            {STATUT_LABEL[statut]}
+          </span>
+        )}
         <ArrowRight
           size={14}
-          className={`mt-1 shrink-0 transition-transform group-hover:translate-x-0.5 ${
-            active ? 'text-white/60' : 'text-[#667085]'
-          }`}
+          className="ml-auto shrink-0 text-[#667085] transition-transform group-hover:translate-x-0.5"
         />
       </div>
 
-      <p
-        className={`mt-1 line-clamp-3 text-[12px] leading-relaxed ${
-          active ? 'text-white/60' : 'text-[#667085]'
-        }`}
-      >
+      <p className="mt-2 text-[15px] leading-snug tracking-[-0.01em] text-balance">
+        {piste.title}
+      </p>
+
+      <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#667085]">
         {piste.description}
       </p>
 
-      <div
-        className={`mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] ${
-          active ? 'text-white/60' : 'text-[#667085]'
-        }`}
-      >
-        <span className="inline-flex items-center gap-1 font-medium">
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#667085]">
+        <span className="inline-flex items-center gap-1 font-medium text-[#172033]">
           <Users size={11} />
-          {piste.clients} client{piste.clients > 1 ? 's' : ''} concerné
-          {piste.clients > 1 ? 's' : ''}
+          {piste.clients} client{piste.clients > 1 ? 's' : ''}
         </span>
         {/* « Preuves solides » ne dit rien à qui n'a pas lu le cahier des
             charges. On annonce ce que ça change pour le commercial, et
             l'explication complète reste accessible au survol. */}
         <span
           title={SOLIDITE[piste.solidity].quoiEnFaire}
-          className={active ? 'text-white/60' : SOLIDITY_CLASS[piste.solidity]}
+          className={SOLIDITY_CLASS[piste.solidity]}
         >
           {SOLIDITE[piste.solidity].court}
         </span>
         {piste.updatedAt && (
-          <span className="tabular-nums">Actualisé le {piste.updatedAt}</span>
+          <span className="tabular-nums">{piste.updatedAt}</span>
         )}
       </div>
     </button>

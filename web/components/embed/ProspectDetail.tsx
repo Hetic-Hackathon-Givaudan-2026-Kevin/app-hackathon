@@ -35,7 +35,7 @@ function Heading({
   return (
     <>
       <h2 className="flex items-center gap-2 text-[13px] font-medium @5xl:text-[14px]">
-        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#172033] text-[11px] font-semibold text-white tabular-nums">
+        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-lime text-[11px] font-semibold text-[#172033] tabular-nums">
           {step}
         </span>
         <Icon size={14} />
@@ -119,20 +119,20 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
             step={1}
             icon={Globe}
             title="Ce qui a été publié"
-            sousTitre="Rien que des annonces publiques d’entreprise. Chaque ligne s’ouvre sur sa source."
+            sousTitre="Annonces publiques, chacune avec sa source."
           />
           <ul className="mt-2 flex flex-col gap-2">
             {prospect.signals.map((signal) => (
               <li
                 key={signal.url + signal.what}
-                className="rounded-xl bg-white p-3.5"
+                className="rounded-[18px] bg-white p-3.5"
               >
                 <p className="text-[13px] leading-relaxed">{signal.what}</p>
                 <a
                   href={signal.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
                 >
                   <ExternalLink size={11} />
                   {signal.source}
@@ -150,9 +150,8 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
             step={2}
             icon={Target}
             title="Pourquoi c’est pour Givaudan"
-            sousTitre="Le lien entre ce qu’ils annoncent et ce que la maison sait faire."
           />
-          <p className="mt-2 rounded-xl bg-white p-3.5 text-[13px] leading-relaxed @5xl:text-[14px]">
+          <p className="mt-2 rounded-[18px] bg-white p-3.5 text-[13px] leading-relaxed @5xl:text-[14px]">
             {prospect.fit}
           </p>
 
@@ -173,7 +172,7 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
           )}
 
           {prospect.reserves.length > 0 && (
-            <div className="mt-2 rounded-xl bg-amber-50 p-3">
+            <div className="mt-2 rounded-[18px] bg-amber-50 p-3">
               <p className="flex items-center gap-1.5 text-[12px] font-medium text-amber-800">
                 <CircleAlert size={13} />À vérifier avant d’appeler
               </p>
@@ -196,11 +195,13 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
             step={3}
             icon={BadgeCheck}
             title="Vos arguments pour le convertir"
-            sousTitre="Les questions servent à comprendre, ceux-ci servent à convaincre. Chacun porte sa preuve et l’objection auquel il répond."
           />
           <ul className="mt-2 flex flex-col gap-2">
             {argumentaire.map((argument) => (
-              <li key={argument.titre} className="rounded-xl bg-white p-3.5">
+              <li
+                key={argument.titre}
+                className="rounded-[18px] bg-white p-3.5"
+              >
                 <p className="text-[14px] leading-snug font-medium @5xl:text-[15px]">
                   {argument.titre}
                 </p>
@@ -209,7 +210,7 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
                 </p>
 
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-full bg-[#E6F03C] px-2 py-0.5 text-[11px] font-medium text-[#172033]">
+                  <span className="rounded-full bg-lime px-2 py-0.5 text-[11px] font-medium text-[#172033]">
                     {PREUVE_LABEL[argument.preuve.nature]}
                   </span>
 
@@ -219,7 +220,7 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
                       href={argument.preuve.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
                     >
                       <ExternalLink size={11} />
                       {argument.preuve.source}
@@ -235,7 +236,7 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
                             .opportunityId,
                         )
                       }
-                      className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
+                      className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
                     >
                       <Building2 size={11} />
                       Voir ce dossier
@@ -247,7 +248,7 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
                 {(argument.preuve.nature === 'leur_annonce' ||
                   argument.preuve.nature === 'marche' ||
                   argument.preuve.nature === 'deja_fait') && (
-                  <p className="mt-2 border-l-2 border-[#E6F03C] pl-2.5 text-[12px] leading-relaxed text-[#667085]">
+                  <p className="mt-2 border-l-2 border-lime pl-2.5 text-[12px] leading-relaxed text-[#667085]">
                     {datesEnLettres(argument.preuve.texte)}
                   </p>
                 )}
@@ -272,17 +273,16 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
             step={4}
             icon={MessagesSquare}
             title="Les 3 questions du premier appel"
-            sousTitre="Un premier contact ne vend pas : il valide le signal, trouve qui décide, et obtient la suite."
           />
-          <p className="mt-2 rounded-xl bg-white p-3.5 text-[13px] leading-relaxed">
+          <p className="mt-2 rounded-[18px] bg-white p-3.5 text-[13px] leading-relaxed">
             <span className="font-medium">Objectif de l’appel.</span>{' '}
             {objectifDApproche(prospect)}
           </p>
           <ol className="mt-2 flex flex-col gap-2.5">
             {questions.map((item, index) => (
-              <li key={item.question} className="rounded-xl bg-white p-3.5">
+              <li key={item.question} className="rounded-[18px] bg-white p-3.5">
                 <div className="flex gap-3">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#E6F03C] text-[12px] font-semibold tabular-nums">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-lime text-[12px] font-semibold tabular-nums">
                     {index + 1}
                   </span>
                   <div className="min-w-0">
@@ -309,13 +309,8 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
         </section>
 
         <section>
-          <Heading
-            step={5}
-            icon={Compass}
-            title="Par où commencer"
-            sousTitre="Le moment et l’angle, pas un script."
-          />
-          <div className="mt-2 rounded-xl bg-white p-3.5">
+          <Heading step={5} icon={Compass} title="Par où commencer" />
+          <div className="mt-2 rounded-[18px] bg-white p-3.5">
             <p className="text-[13px] leading-relaxed">{prospect.entry}</p>
             <div className="mt-3">
               <CopyPreparation text={pressePapier} />

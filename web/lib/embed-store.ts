@@ -43,7 +43,7 @@ export const STATUT_LABEL: Record<Statut, string> = {
 };
 
 export const STATUT_CLASS: Record<Statut, string> = {
-  nouveau: 'bg-[#E6F03C] text-[#172033]',
+  nouveau: 'bg-lime text-[#172033]',
   consulte: 'bg-white text-[#667085]',
   pris_en_charge: 'bg-emerald-50 text-emerald-700',
   mis_de_cote: 'bg-amber-50 text-amber-700',

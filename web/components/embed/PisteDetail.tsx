@@ -38,7 +38,7 @@ const ORIGINS: Origin[] = ['historique', 'commercial', 'technique', 'marche'];
 
 /** Pertinence : trois niveaux qui doivent se distinguer sans être lus. */
 const PERTINENCE_CLASS: Record<string, string> = {
-  elevee: 'bg-[#172033] text-white',
+  elevee: 'bg-lime text-[#172033]',
   moyenne: 'bg-white text-[#667085]',
   faible: 'bg-white text-[#9aa3b2]',
 };
@@ -57,7 +57,7 @@ function Heading({
   return (
     <>
       <h2 className="flex items-center gap-2 text-[13px] font-medium @5xl:text-[14px]">
-        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#172033] text-[11px] font-semibold text-white tabular-nums">
+        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-lime text-[11px] font-semibold text-[#172033] tabular-nums">
           {step}
         </span>
         <Icon size={14} />
@@ -89,7 +89,7 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
   const constate = item.signal.evidence_type === 'fait';
 
   return (
-    <li className="rounded-xl bg-white p-3">
+    <li className="rounded-[18px] bg-white p-3">
       <p className="text-[13px] leading-relaxed">
         {datesEnLettres(item.signal.description)}
       </p>
@@ -97,7 +97,9 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
         <span
           title={nature.explication}
           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
-            constate ? 'bg-[#172033] text-white' : 'bg-[#f4f4f4] text-[#667085]'
+            constate
+              ? 'bg-[#4fb24c]/15 text-[#23702f]'
+              : 'bg-white/70 text-[#667085]'
           }`}
         >
           {constate ? (
@@ -107,18 +109,18 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
           )}
           {nature.court}
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085]">
           <Building2 size={11} />
           {item.clientName}
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085]">
           <Database size={11} />
           {SOURCE_LABEL[item.signal.source_type] ?? item.signal.source_type}
           {' · '}
           {dateLongue(item.signal.source_date)}
         </span>
         {item.signal.confidence && (
-          <span className="rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+          <span className="rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085]">
             {CONFIANCE[item.signal.confidence] ?? item.signal.confidence}
           </span>
         )}
@@ -176,13 +178,8 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
     >
       <div className="flex max-w-[760px] min-w-0 flex-col gap-5">
         <section>
-          <Heading
-            step={1}
-            icon={Radar}
-            title="Ce que GOR a observé"
-            sousTitre="Le sujet, et depuis quand il remonte."
-          />
-          <div className="mt-2 rounded-xl bg-white p-3.5">
+          <Heading step={1} icon={Radar} title="Ce que GOR a observé" />
+          <div className="mt-2 rounded-[18px] bg-white p-3.5">
             {/* La phrase qui porte le sujet était affichée à la même taille
                 que les métadonnées autour. C'est pourtant la seule chose que
                 le commercial doit lire s'il ne lit qu'une ligne. */}
@@ -203,12 +200,7 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
         </section>
 
         <section>
-          <Heading
-            step={2}
-            icon={Database}
-            title="Sur quoi il s’appuie"
-            sousTitre="Chaque élément avec son système d’origine, sa date et sa référence, pour que vous puissiez aller le vérifier."
-          />
+          <Heading step={2} icon={Database} title="Sur quoi il s’appuie" />
 
           <div className="mt-2 flex flex-col gap-3">
             {ORIGINS.map((origin) => {
@@ -247,17 +239,12 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
         </section>
 
         <section>
-          <Heading
-            step={3}
-            icon={Users}
-            title="Les clients concernés"
-            sousTitre="Uniquement vos comptes."
-          />
+          <Heading step={3} icon={Users} title="Les clients concernés" />
           <ul className="mt-2 flex flex-col gap-1.5">
             {piste.clients.map((client) => (
               <li
                 key={client.opportunityId}
-                className="rounded-xl bg-white p-3"
+                className="rounded-[18px] bg-white p-3"
               >
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="inline-flex items-center gap-1.5 text-[14px] font-medium">
@@ -267,7 +254,7 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
                   <span
                     className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
                       PERTINENCE_CLASS[client.pertinence] ??
-                      'bg-[#f4f4f4] text-[#667085]'
+                      'bg-white/70 text-[#667085]'
                     }`}
                   >
                     Pertinence{' '}
@@ -304,13 +291,12 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
               step={4}
               icon={CircleHelp}
               title="Ce qui reste à vérifier"
-              sousTitre="Le CRM ne répond pas à ces questions : elles se posent au client ou aux équipes techniques."
             />
             <ul className="mt-2 flex flex-col gap-1.5">
               {piste.toVerify.map((item) => (
                 <li
                   key={item}
-                  className="rounded-xl bg-white px-3 py-2.5 text-[13px] leading-relaxed"
+                  className="rounded-[18px] bg-white px-3 py-2.5 text-[13px] leading-relaxed"
                 >
                   {pointAVerifier(item)}
                 </li>
@@ -327,7 +313,7 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
             sousTitre="Prendre en charge produit une préparation par client retenu."
           />
           <div className="mt-2 flex flex-col gap-2">
-            <div className="rounded-xl bg-white p-3.5">
+            <div className="rounded-[18px] bg-white p-3.5">
               <p className="text-[13px] leading-relaxed">
                 <span className="font-medium">Pourquoi ça vaut le coup.</span>{' '}
                 {facts > 0
