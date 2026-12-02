@@ -6,9 +6,12 @@ import {
   CheckCheck,
   CircleHelp,
   Compass,
+  Play,
   Radar,
+  Smartphone,
   Target,
   TriangleAlert,
+  Video,
 } from 'lucide-react';
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import CopyPreparation from '@/components/embed/CopyPreparation';
@@ -20,59 +23,196 @@ import {
   ouvrirDebrief,
   useDebriefs,
 } from '@/lib/debrief-store';
-import { closeDetail, openDebrief, openPiste } from '@/lib/embed-store';
+import {
+  closeDetail,
+  openDebrief,
+  openPendant,
+  openPiste,
+} from '@/lib/embed-store';
+import { useMaintenant } from '@/lib/horloge';
 import { getPisteOfOpportunity } from '@/lib/pistes';
+import { estImminent, libelleQuand } from '@/lib/rendezvous';
+import type { Canal } from '@/lib/rendezvous';
+import {
+  definirQuand,
+  demarrer as demarrerRendezvous,
+  enCours,
+  rendezvousDe,
+  useRendezvous,
+} from '@/lib/rendezvous-store';
 
 /**
- * Le passage de l'avant à l'après.
+ * Le rendez-vous : quand il a lieu, comment, et ce qu'on en fait.
  *
- * C'est le moment le plus fragile du parcours : si le commercial range son
- * téléphone en sortant de réunion, le débrief n'aura jamais lieu. Le bouton
- * est donc le premier de la page, et il ouvre directement l'écran de débrief
- * — pas une notification pour plus tard.
+ * C'est la charnière de tout le parcours. Avant, GOR préparait des questions
+ * et attendait sagement que le commercial revienne dire que c'était passé.
+ * Maintenant il l'accompagne pendant l'échange, et ce bloc est la porte
+ * d'entrée : une heure, un canal, un bouton.
  *
- * Dans un vrai Salesforce, GOR n'aurait même pas à demander : l'événement a
- * une date, elle est passée, l'outil le sait. Ici on l'affiche.
+ * Trois décisions s'y lisent.
+ *
+ * **L'heure est facultative.** Un commercial qui n'a pas envie de la saisir
+ * garde exactement l'outil d'avant. Une date obligatoire deviendrait un péage,
+ * et un péage se contourne en n'utilisant pas l'outil.
+ *
+ * **Le canal se demande au démarrage, pas à la saisie.** C'est maintenant
+ * qu'il sait s'il a décroché son téléphone ou ouvert Teams. Et comme le choix
+ * du canal *est* le bouton de démarrage, il n'y a pas d'étape en plus : un
+ * clic, et l'écran adapté s'ouvre.
+ *
+ * **Le chemin d'avant reste ouvert.** « Rendez-vous passé » est toujours là,
+ * discrètement, pour celui qui n'a pas utilisé le mode pendant — en démo comme
+ * en vrai, on ne doit jamais se retrouver coincé.
  */
-function ApresRendezVous({
+function LeRendezVous({
   preparationId,
   questions,
+  prevu,
 }: {
   preparationId: string;
   questions: number;
+  /** La date annoncée par le CRM, déjà mise en forme, s'il y en a une. */
+  prevu: string | null;
 }) {
-  const etat = useDebriefs();
-  const debrief = debriefDe(etat, preparationId);
+  const debriefs = useDebriefs();
+  const debrief = debriefDe(debriefs, preparationId);
+  const etatRdv = useRendezvous();
+  const rdv = rendezvousDe(etatRdv, preparationId);
 
-  if (!debrief) {
-    return (
-      <button
-        type="button"
-        onClick={() => {
-          ouvrirDebrief(preparationId);
-          openDebrief(preparationId);
-        }}
-        className="inline-flex items-center gap-1.5 rounded-full bg-[#172033] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#0f1726]"
-      >
-        <CheckCheck size={13} />
-        Rendez-vous passé
-      </button>
-    );
-  }
+  // Zéro tant que l'heure n'est pas connue — c'est-à-dire au rendu serveur et
+  // au premier rendu client. On n'affiche alors aucun libellé de temps, ce qui
+  // évite que le serveur et le navigateur annoncent deux minutes différentes.
+  const maintenant = useMaintenant();
 
-  const { traitees, total } = avancement(debrief, questions);
+  const demarre = (canal: Canal) => {
+    demarrerRendezvous(preparationId, canal);
+    openPendant(preparationId);
+  };
+
+  const quand = rdv?.quand ?? '';
+  const imminent = Boolean(
+    maintenant && quand && estImminent(quand, maintenant),
+  );
 
   return (
-    <button
-      type="button"
-      onClick={() => openDebrief(preparationId)}
-      className="inline-flex items-center gap-1.5 rounded-full bg-[#172033] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#0f1726]"
+    <section
+      className={`mb-3 rounded-2xl p-3.5 transition-colors ${
+        imminent ? 'bg-[#172033] text-white' : 'bg-white'
+      }`}
     >
-      <CheckCheck size={13} />
-      {traitees === total
-        ? 'Voir le débrief'
-        : `Reprendre le débrief · ${traitees}/${total}`}
-    </button>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <h2 className="flex items-center gap-1.5 text-[12px] font-medium">
+          <CalendarClock size={13} />
+          Le rendez-vous
+        </h2>
+
+        <label className="flex items-center gap-2 text-[12px]">
+          <span className="sr-only">Date et heure du rendez-vous</span>
+          <input
+            type="datetime-local"
+            value={quand}
+            onChange={(evenement) =>
+              definirQuand(preparationId, evenement.target.value)
+            }
+            className={`rounded-lg px-2 py-1 text-[12px] outline-none ${
+              imminent
+                ? 'bg-white/10 text-white [color-scheme:dark]'
+                : 'bg-[#f4f4f4] text-[#172033]'
+            }`}
+          />
+        </label>
+
+        {maintenant > 0 && quand && (
+          <span
+            className={`text-[12px] font-medium ${imminent ? '' : 'text-[#667085]'}`}
+          >
+            {libelleQuand(quand, maintenant)}
+          </span>
+        )}
+
+        {!quand && prevu && (
+          <span
+            className={`text-[12px] ${imminent ? 'text-white/70' : 'text-[#9aa3b2]'}`}
+          >
+            Le CRM annonce le {prevu}
+          </span>
+        )}
+      </div>
+
+      {debrief ? (
+        <div className="mt-2.5">
+          <button
+            type="button"
+            onClick={() => openDebrief(preparationId)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#172033] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#0f1726]"
+          >
+            <CheckCheck size={13} />
+            {avancement(debrief, questions).traitees === questions
+              ? 'Voir le débrief'
+              : `Reprendre le débrief · ${avancement(debrief, questions).traitees}/${questions}`}
+          </button>
+        </div>
+      ) : enCours(rdv) ? (
+        <div className="mt-2.5">
+          <button
+            type="button"
+            onClick={() => openPendant(preparationId)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F03C] px-3 py-1.5 text-[12px] font-medium text-[#172033] transition-opacity hover:opacity-90"
+          >
+            <Play size={12} fill="currentColor" />
+            Reprendre le rendez-vous · {rdv?.posees.length ?? 0}/{questions}
+          </button>
+        </div>
+      ) : (
+        <div className="mt-2.5">
+          <p
+            className={`text-[12px] ${imminent ? 'text-white/70' : 'text-[#667085]'}`}
+          >
+            Vos {questions} questions sous les yeux pendant l’échange :
+          </p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => demarre('telephone')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors ${
+                imminent
+                  ? 'bg-[#E6F03C] text-[#172033] hover:opacity-90'
+                  : 'bg-[#172033] text-white hover:bg-[#0f1726]'
+              }`}
+            >
+              <Smartphone size={13} />
+              Au téléphone
+            </button>
+            <button
+              type="button"
+              onClick={() => demarre('visio')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors ${
+                imminent
+                  ? 'bg-[#E6F03C] text-[#172033] hover:opacity-90'
+                  : 'bg-[#172033] text-white hover:bg-[#0f1726]'
+              }`}
+            >
+              <Video size={13} />
+              En visio
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                ouvrirDebrief(preparationId);
+                openDebrief(preparationId);
+              }}
+              className={`rounded-full px-2.5 py-1.5 text-[12px] transition-colors ${
+                imminent
+                  ? 'text-white/70 hover:bg-white/10 hover:text-white'
+                  : 'text-[#667085] hover:bg-black/5 hover:text-[#172033]'
+              }`}
+            >
+              Rendez-vous passé
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -167,17 +307,13 @@ export default function PreparationDetail({
           : []
       }
     >
+      <LeRendezVous
+        preparationId={opportunityId}
+        questions={context.questions.length}
+        prevu={context.plannedMeeting?.date ?? null}
+      />
+
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
-        {context.plannedMeeting && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFE9FC] px-3 py-1 text-[12px] text-[#6542C2]">
-            <CalendarClock size={13} />
-            Rendez-vous le {context.plannedMeeting.date}
-          </span>
-        )}
-        <ApresRendezVous
-          preparationId={opportunityId}
-          questions={context.questions.length}
-        />
         <CopyPreparation text={plain} />
         {piste && (
           <button

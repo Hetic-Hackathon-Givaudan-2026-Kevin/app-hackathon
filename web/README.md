@@ -89,20 +89,34 @@ dépôt.
 
 ```
 app/
-  page.tsx            la console CRM simulée : où GOR s'affiche
-  embed/              le volet servi dans le CRM, protégé par le portier
-  integration/        l'ancienne adresse de la console, qui redirige
+  page.tsx              la console CRM simulée : où GOR s'affiche
+  integration/          l'ancienne adresse de la console, qui redirige
+  api/transcription/    le seul appel réseau du volet (voir openapi.yaml)
 
 components/
-  host/               le décor CRM et le volet GOR
-  embed/              l'intérieur du volet : analyse, pistes, préparations
+  host/                 le décor CRM et le volet GOR
+  embed/                l'intérieur du volet, un écran par fichier :
+                        Analysis, ListScreen, PisteDetail,
+                        PreparationDetail, PendantScreen, DebriefScreen
 
 lib/
-  pistes.ts           le modèle de piste : un sujet, plusieurs clients
-  embed.ts            ce que le volet affiche, composé une fois
-  embed-store.ts      statuts, sélection et navigation du volet
-  crm.ts copilot.ts   lecture des données normalisées
+  pistes.ts             le modèle de piste : un sujet, plusieurs clients
+  embed.ts              ce que le volet affiche, composé une fois
+  embed-store.ts        statuts, sélection et navigation du volet
+  crm.ts copilot.ts     lecture des données normalisées
+  rendezvous.ts         le temps restant, en fonctions pures
+  rendezvous-store.ts   le rendez-vous : heure, canal, questions posées
+  debrief-store.ts      le compte rendu d'après rendez-vous
+  debrief-pdf.ts        le document transmis
+  use-recorder.ts       l'enregistrement, tous navigateurs
+  use-pip.ts            la fenêtre flottante de la visio
+  server/transcription.ts   le seul fichier qui sait que Groq existe
 ```
+
+Trois magasins, trois moments, et ils ne se tiennent pas la main :
+`embed-store` sait où l'on est, `rendezvous-store` ce qui se passe pendant
+l'échange, `debrief-store` ce qui s'est dit après. Le seul lien va du
+rendez-vous vers le débrief, à la fin, dans un seul sens.
 
 ## Les données
 
@@ -182,6 +196,45 @@ Chaque colonne défile pour son compte, avec `overscroll-contain` : arrivé en
 bas d'une liste, la molette s'arrête là au lieu de faire glisser le CRM
 derrière. Pendant la superposition, le défilement de l'hôte est en plus gelé,
 puis restauré exactement comme il était.
+
+### Pendant le rendez-vous
+
+Entre la préparation et le débrief, GOR n'existait pas. C'est pourtant là que
+tout se joue : trois questions préparées dont une est oubliée, c'est un
+commercial documenté, pas aidé.
+
+Dans la préparation, un bloc porte l'heure du rendez-vous — **facultative**, et
+sans elle tout fonctionne comme avant — puis deux boutons qui sont à la fois le
+choix du canal et le démarrage : **Au téléphone** ou **En visio**. À l'approche
+de l'heure, le bloc passe en sombre : c'est le seul moment où il réclame
+l'attention.
+
+Au téléphone, les questions prennent tout le volet, en grand, et l'écran reste
+allumé (`lib/use-wake-lock.ts` — un téléphone posé sur la table s'éteint en
+trente secondes sinon). En visio, elles partent dans une fenêtre flottante
+maintenue au-dessus de Teams ou Zoom par le système : il n'y a rien à faire
+« pour Teams », l'API Document Picture-in-Picture s'en charge.
+
+Trois choses à savoir si vous touchez à cette partie :
+
+- **La fenêtre flottante exige un geste pour s'ouvrir**, et ce geste ne survit
+  pas à un changement d'écran. D'où le bouton explicite plutôt qu'une ouverture
+  dans un effet, qui serait refusée une fois sur deux.
+- **C'est un autre document.** Il n'hérite d'aucun style : `lib/use-pip.ts`
+  recopie les feuilles de style et la classe de police posée par `next/font`,
+  sinon les questions s'affichent en Times New Roman. Et le rendu passe par une
+  **racine React à part** plutôt qu'un portail, pour ne pas dépendre de la
+  façon dont React route les événements entre deux documents. Les deux
+  affichages restent d'accord parce qu'ils lisent le même magasin.
+- **Safari ne l'implémente pas** (Chrome, Edge et Opera depuis 2023, Firefox
+  depuis la 151). Il y a donc toujours un repli dans le volet, et un bouton
+  pour y basculer volontairement.
+
+Terminer le rendez-vous ouvre le débrief, et les questions non marquées y
+arrivent déjà déclarées « non posée ». C'est le seul endroit où le rendez-vous
+écrit dans le débrief, et ça ne va que dans un sens. Voir
+`docs/adr/0007-mode-pendant.md`, qui dit aussi pourquoi compter les doigts sur
+un pavé tactile n'est pas réalisable.
 
 ### Le débrief d'après rendez-vous
 

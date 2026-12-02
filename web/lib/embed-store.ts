@@ -67,6 +67,8 @@ interface State {
   /** Le débrief ouvert, ou `null`. Un débrief porte le même identifiant que
    *  sa préparation : un rendez-vous, un débrief. */
   debrief: string | null;
+  /** Le rendez-vous en cours, ou `null`. Même identifiant, toujours. */
+  pendant: string | null;
 }
 
 const KEY = 'gor:etat';
@@ -78,6 +80,7 @@ const EMPTY: State = {
   piste: null,
   preparation: null,
   debrief: null,
+  pendant: null,
 };
 
 let state: State = EMPTY;
@@ -167,7 +170,14 @@ export function replayAnalysis() {
  * pas sur une fiche de piste en cliquant « Mes préparations ».
  */
 export function goTo(vue: Vue) {
-  write({ ...state, vue, piste: null, preparation: null, debrief: null });
+  write({
+    ...state,
+    vue,
+    piste: null,
+    preparation: null,
+    debrief: null,
+    pendant: null,
+  });
 }
 
 export function openPiste(id: string) {
@@ -177,6 +187,7 @@ export function openPiste(id: string) {
     piste: id,
     preparation: null,
     debrief: null,
+    pendant: null,
   });
 }
 
@@ -187,6 +198,7 @@ export function openPreparation(id: string) {
     piste: null,
     preparation: id,
     debrief: null,
+    pendant: null,
   });
 }
 
@@ -198,12 +210,37 @@ export function openDebrief(id: string) {
     piste: null,
     preparation: null,
     debrief: id,
+    pendant: null,
+  });
+}
+
+/**
+ * L'écran du rendez-vous en cours.
+ *
+ * Il prend tout le volet : pendant un échange, rien d'autre n'a de raison
+ * d'être affiché. C'est aussi pour ça qu'il est un état de navigation et pas
+ * une surcouche — en sortir ramène exactement là où on était.
+ */
+export function openPendant(id: string) {
+  write({
+    ...state,
+    vue: 'preparations',
+    piste: null,
+    preparation: null,
+    debrief: null,
+    pendant: id,
   });
 }
 
 /** Revenir à la liste de la vue courante. */
 export function closeDetail() {
-  write({ ...state, piste: null, preparation: null, debrief: null });
+  write({
+    ...state,
+    piste: null,
+    preparation: null,
+    debrief: null,
+    pendant: null,
+  });
 }
 
 /** Pour la démonstration : tout remettre à zéro et rejouer l'analyse. */

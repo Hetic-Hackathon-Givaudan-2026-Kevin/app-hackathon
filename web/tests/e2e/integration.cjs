@@ -24,6 +24,33 @@ const a = (condition, message) => {
     })
   ).newPage();
 
+  // La fenêtre flottante n'existe pas dans un navigateur sans affichage : le
+  // mode visio ne serait jamais exercé en intégration continue. On remplace
+  // l'API par une vraie fenêtre ouverte avec `window.open`, qui est ce qui
+  // ressemble le plus à une fenêtre flottante : un autre document, de premier
+  // niveau, avec son propre `close()`. Ce qui peut casser est ainsi vérifié
+  // pour de bon — la recopie des styles, une racine React hors du document
+  // principal, et surtout le fait qu'un clic là-bas mette à jour le volet
+  // resté derrière. Seule l'ouverture elle-même reste non testable ici.
+  await page.addInitScript(() => {
+    window.documentPictureInPicture = {
+      get window() {
+        return window.__pip ?? null;
+      },
+      requestWindow: (options) => {
+        const creee = window.open(
+          '',
+          '_blank',
+          `width=${options?.width ?? 400},height=${options?.height ?? 500}`,
+        );
+        window.__pip = creee;
+        return creee
+          ? Promise.resolve(creee)
+          : Promise.reject(new Error('fenêtre refusée'));
+      },
+    };
+  });
+
   const accueil = await page.goto(B + '/', { waitUntil: 'networkidle' });
 
   // Le piège qui a coûté une soirée : `microphone=()` dans la politique de
@@ -215,7 +242,10 @@ const a = (condition, message) => {
     'aucun client coché d_avance : la génération reste bloquée',
   );
 
+  // Deux clients : la seconde préparation sert à exercer le mode pendant sans
+  // perturber le parcours du débrief, qui doit rester vérifiable seul.
   await boxes.first().check();
+  await boxes.nth(1).check();
   await panel.locator('button:has-text("Générer")').click();
   await panel.locator('button:has-text("Voir mes préparations")').waitFor();
   a(true, 'la préparation est générée');
@@ -331,6 +361,145 @@ const a = (condition, message) => {
     (await panel.locator('textarea').nth(2).inputValue()) === '',
     'l_enregistrement annulé ne laisse rien derrière lui',
   );
+  // --- pendant le rendez-vous ----------------------------------------------
+  // Sur la seconde préparation, pour que le parcours du débrief seul reste
+  // vérifiable de son côté.
+  await panel
+    .locator('nav button:has-text("Mes préparations")')
+    .first()
+    .click();
+  await page.waitForTimeout(300);
+  await aside.locator('ul > li button').nth(1).click();
+  await panel.locator('text=Objectif de l’échange').first().waitFor();
+
+  a(
+    (await panel.locator('text=Le rendez-vous').count()) === 1,
+    'pendant : la préparation porte le bloc du rendez-vous',
+  );
+
+  const quand = panel.locator('input[type="datetime-local"]').first();
+  a((await quand.count()) === 1, 'pendant : l_heure du rendez-vous se saisit');
+
+  const dans15 = new Date(Date.now() + 15 * 60_000);
+  const deux = (valeur) => String(valeur).padStart(2, '0');
+  await quand.fill(
+    `${dans15.getFullYear()}-${deux(dans15.getMonth() + 1)}-${deux(
+      dans15.getDate(),
+    )}T${deux(dans15.getHours())}:${deux(dans15.getMinutes())}`,
+  );
+  await page.waitForTimeout(300);
+  a(
+    (await panel.locator('text=/Dans 1[45] minutes/').count()) === 1,
+    'pendant : le temps restant est affiché, pas la date brute',
+  );
+
+  // Visio : la fenêtre flottante.
+  await panel.locator('button:has-text("En visio")').click();
+  await panel.locator('button:has-text("Ouvrir la fenêtre")').waitFor();
+  a(
+    (await panel.locator('text=/partagez votre écran entier/').count()) === 1,
+    'pendant : la mise en garde sur le partage d_écran est dite avant d_ouvrir',
+  );
+
+  const [flottante] = await Promise.all([
+    page.waitForEvent('popup', { timeout: 10_000 }),
+    panel.locator('button:has-text("Ouvrir la fenêtre")').click(),
+  ]);
+  await flottante.locator('button[aria-pressed]').first().waitFor();
+  a(
+    (await flottante.locator('button[aria-pressed]').count()) === 3,
+    'pendant : les trois questions sont dans la fenêtre flottante',
+  );
+  a(
+    (await flottante.locator('text=Terminer le rendez-vous').count()) === 1,
+    'pendant : la fenêtre flottante permet de terminer sans revenir au volet',
+  );
+  // Les styles de la page doivent avoir suivi : sans ça, les questions
+  // s'afficheraient en Times New Roman sur fond blanc.
+  a(
+    (await flottante.locator('head style').count()) >= 1,
+    'pendant : l_apparence de GOR est recopiée dans la fenêtre flottante',
+  );
+
+  // Le point qui ne pardonne pas : un clic dans l_autre document doit arriver
+  // jusqu_au magasin, et le volet resté derrière doit le voir.
+  await flottante.locator('button[aria-pressed]').first().click();
+  await page.waitForTimeout(300);
+  a(
+    (await flottante.locator('button[aria-pressed="true"]').count()) === 1,
+    'pendant : la question cliquée est barrée dans la fenêtre',
+  );
+  a(
+    (await panel.locator('text=/posé 1 sur 3/').count()) === 1,
+    'pendant : le volet derrière compte la question posée dans la fenêtre',
+  );
+
+  await panel.locator('button:has-text("Fermer la fenêtre")').click();
+  await page.waitForTimeout(400);
+  a(flottante.isClosed(), 'pendant : fermer la fenêtre la ferme vraiment');
+  a(
+    (await panel.locator('button:has-text("Ouvrir la fenêtre")').count()) === 1,
+    'pendant : on peut la rouvrir après l_avoir fermée',
+  );
+
+  // Le repli, pour Safari ou pour qui préfère tout garder dans le volet.
+  await panel.locator('text=Afficher les questions ici à la place').click();
+  await page.waitForTimeout(300);
+  const dansVolet = panel.locator('ol > li button[aria-pressed]');
+  a(
+    (await dansVolet.count()) === 3,
+    'pendant : le repli affiche les questions dans le volet',
+  );
+  a(
+    (await panel.locator('button[aria-pressed="true"]').count()) === 1,
+    'pendant : ce qui a été marqué dans la fenêtre l_est resté',
+  );
+
+  await dansVolet.nth(1).click();
+  await page.waitForTimeout(300);
+  a(
+    (await panel.locator('text=2 sur 3').count()) >= 1,
+    'pendant : marquer une question dans le volet met à jour le compteur',
+  );
+
+  // Le même geste annule : une erreur de clic ne doit pas être définitive.
+  await dansVolet.nth(1).click();
+  await page.waitForTimeout(300);
+  a(
+    (await panel.locator('text=1 sur 3').count()) >= 1,
+    'pendant : le même geste défait le marquage',
+  );
+  await dansVolet.nth(1).click();
+  await page.waitForTimeout(300);
+
+  // La reprise : on quitte, on revient, rien n_est perdu.
+  await panel.locator('button:has-text("Revoir la préparation")').click();
+  await panel.locator('text=Objectif de l’échange').first().waitFor();
+  a(
+    (await panel
+      .locator('button:has-text("Reprendre le rendez-vous · 2/3")')
+      .count()) === 1,
+    'pendant : la préparation propose de reprendre le rendez-vous en cours',
+  );
+  await panel.locator('button:has-text("Reprendre le rendez-vous")').click();
+  await page.waitForTimeout(300);
+
+  // La fin : le débrief s_ouvre, et ce qui n_a pas été posé y est déjà déclaré.
+  await panel
+    .locator('button:has-text("Terminer le rendez-vous")')
+    .first()
+    .click();
+  await panel.locator('text=Votre impression').waitFor({ timeout: 8000 });
+  a(true, 'pendant : terminer ouvre directement le débrief');
+  a(
+    (await panel.locator('text=Question non posée').count()) === 1,
+    'pendant : la question non marquée arrive déjà déclarée non posée',
+  );
+  a(
+    (await panel.locator('textarea').count()) === 3,
+    'pendant : les deux questions posées attendent leur réponse',
+  );
+
   // --- le CRM n_a jamais bougé --------------------------------------------
   // C'est tout l'intérêt d'avoir retiré l'iframe : la navigation du volet est
   // un état, pas une URL, donc la page du commercial reste chargée derrière.

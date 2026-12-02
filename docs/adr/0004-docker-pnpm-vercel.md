@@ -1,6 +1,7 @@
 # 4. Une image Docker autonome, un seul gestionnaire de paquets, un déploiement Vercel
 
-Statut : acceptée
+Statut : acceptée — sauf le paragraphe sur `GOR_FRAME_ANCESTORS` et
+`GOR_HOST_SECRET`, caduc depuis l'ADR 5 qui a retiré l'iframe.
 Date : 2026-12-01
 Décideurs : l'équipe Tech
 

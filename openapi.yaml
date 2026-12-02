@@ -1,85 +1,137 @@
-openapi: 3.0.3
-info:
-  title: Givaudan Sales AI Challenge API
-  description: API back-end FastAPI pour le support des ventes et l'analyse de formulations/ingrédients Givaudan.
-  version: "1.0.0"
-servers:
-  - url: http://localhost:8000/api/v1
-    description: Serveur de développement local (Docker)
-paths:
-  /health:
-    get:
-      summary: Vérification de l'état du service
-      responses:
-        "200":
-          description: Le service est opérationnel
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  status:
-                    type: string
-                    example: ok
+# L'API réellement servie par GOR, et rien d'autre.
+#
+# Ce fichier décrivait une API FastAPI sur le port 8000 qui n'a jamais existé
+# dans ce dépôt. Il décrit maintenant ce que l'application sert vraiment : une
+# seule route, celle de la transcription.
+#
+# Pourquoi une seule. Les données du copilote — clients, opportunités, signaux,
+# questions suggérées — sont des JSON embarqués dans l'application et lus à la
+# construction. Il n'y a donc rien à aller chercher au moment de l'affichage.
+# Le seul appel réseau du volet est celui qui ne peut pas être fait depuis le
+# navigateur, parce qu'il exige une clé d'API : la transcription.
+#
+# Le jour où une base de données arrive, les routes qui liront ces données
+# viendront ici. Les décrire d'avance reviendrait à documenter une intention,
+# pas un contrat.
 
-  /sales/analyze:
+openapi: 3.0.3
+
+info:
+  title: Givaudan Opportunity Radar
+  description: >
+    Copilote commercial intégré au CRM. Les données métier sont embarquées
+    dans l'application ; cette API ne couvre que la transcription vocale du
+    débrief d'après rendez-vous, qui a besoin d'un secret côté serveur.
+  version: "2.0.0"
+
+servers:
+  - url: /
+    description: L'application elle-même, quel que soit l'hébergement.
+
+paths:
+  /api/transcription:
     post:
-      summary: Analyse une opportunité de vente ou une requête client via l'IA
+      summary: Transcrire un vocal de débrief
+      description: >
+        Reçoit un enregistrement de trente secondes au maximum et renvoie son
+        texte. L'audio n'est écrit nulle part : il est lu, transcrit, oublié.
+
+
+        Aucune erreur de cette route n'est bloquante pour le commercial. Le
+        clavier reste le socle du débrief, la dictée n'en est qu'un raccourci —
+        chaque réponse d'erreur porte donc un message qui dit quoi faire, pas
+        ce qui a cassé.
       requestBody:
         required: true
         content:
-          application/json:
+          multipart/form-data:
             schema:
               type: object
-              required:
-                - client_id
-                - query
+              required: [audio]
               properties:
-                client_id:
+                audio:
                   type: string
-                  example: "CL-98421"
-                query:
-                  type: string
-                  example: "Recommander un profil olfactif boisé et frais pour un nouveau parfum d'intérieur."
+                  format: binary
+                  description: >
+                    Le format n'est pas imposé : on envoie ce que le navigateur
+                    a produit, `audio/webm;codecs=opus` sur Chrome et Firefox,
+                    `audio/mp4` sur Safari. Limité à 600 ko, ce qui couvre
+                    largement trente secondes de parole.
+                indice:
+                  type: array
+                  items:
+                    type: string
+                  description: >
+                    Mots soufflés au modèle pour qu'il ne les écorche pas : nom
+                    du client, secteur. Six au maximum, au-delà ils sont
+                    ignorés.
       responses:
         "200":
-          description: Résultat de l'analyse et suggestions générées
+          description: Le texte transcrit.
           content:
             application/json:
               schema:
                 type: object
+                required: [texte]
                 properties:
-                  recommendation_id:
+                  texte:
                     type: string
-                    example: "REC-7732"
-                  ingredients:
-                    type: array
-                    items:
-                      type: string
-                    example: ["Cèdre de Virginie", "Bergamote d'Italie"]
-                  confidence_score:
-                    type: number
-                    example: 0.94
-
-  /products:
-    get:
-      summary: Liste le catalogue des ingrédients et produits disponibles
-      responses:
-        "200":
-          description: Liste récupérée avec succès
+                    example: Le client vise moins de 10 ppm, Europe et Japon.
+        "400":
+          description: Aucun enregistrement dans la requête, ou silence total.
           content:
             application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: string
-                      example: "ING-012"
-                    name:
-                      type: string
-                      example: "Mandarine Verte"
-                    category:
-                      type: string
-                      example: "Agrume"
+              schema: { $ref: "#/components/schemas/Echec" }
+        "413":
+          description: Enregistrement trop volumineux.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Echec" }
+        "415":
+          description: Format audio non pris en charge, ou envoi illisible.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Echec" }
+        "429":
+          description: Quota de transcription atteint.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Echec" }
+        "501":
+          description: >
+            La dictée n'est pas configurée sur ce serveur — `GROQ_API_KEY`
+            absente. Volontairement distinct d'un 502 : le serveur va bien,
+            c'est la fonctionnalité qui n'est pas branchée.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Echec" }
+        "502":
+          description: Clé refusée, ou service de transcription injoignable.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Echec" }
+
+components:
+  schemas:
+    Echec:
+      type: object
+      required: [raison, message]
+      properties:
+        raison:
+          type: string
+          description: Le code machine, pour les journaux et les tests.
+          enum:
+            - vide
+            - type_refuse
+            - trop_gros
+            - quota
+            - non_configure
+            - cle_invalide
+            - indisponible
+        message:
+          type: string
+          description: >
+            La phrase montrée au commercial. Elle dit toujours quoi faire.
+          example: >
+            La transcription est indisponible. Écrivez votre réponse, rien
+            n'est perdu.
