@@ -67,12 +67,12 @@ export default function ListScreen({
 
       {summary ? (
         <div className="hidden min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 @3xl:block @5xl:p-10">
-          <PanelSummary summary={summary} />
+          <PanelSummary summary={summary} summaries={data.summaries} />
         </div>
       ) : (
         <div className="hidden min-h-0 flex-1 place-items-center p-8 @3xl:grid">
           <div className="max-w-[340px] text-center">
-            <span className="inline-grid size-10 place-items-center rounded-full bg-[#E6F03C]">
+            <span className="inline-grid size-10 place-items-center rounded-full bg-lime">
               <Icon size={18} />
             </span>
             <p className="mt-3 text-[15px] font-medium">{invitation.title}</p>

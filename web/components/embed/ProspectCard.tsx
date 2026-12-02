@@ -27,28 +27,24 @@ export default function ProspectCard({
     <button
       type="button"
       onClick={() => openProspect(prospect.id)}
-      className={`group block w-full rounded-xl p-3 text-left transition-colors ${
-        active ? 'bg-[#172033] text-white' : 'bg-[#f4f4f4] hover:bg-white'
+      className={`group block w-full rounded-[18px] p-3 text-left transition-colors ${
+        active
+          ? 'bg-white shadow-[0_0_0_1.5px_#172033,0_10px_24px_-12px_rgba(23,32,51,0.35)]'
+          : 'bg-white/60 hover:bg-white'
       }`}
     >
       <div className="flex items-center gap-1.5">
         <span
           className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
             prospect.pertinence === 'elevee'
-              ? active
-                ? 'bg-white/15 text-white'
-                : 'bg-[#172033] text-white'
-              : active
-                ? 'bg-white/10 text-white/70'
-                : 'bg-white text-[#667085]'
+              ? 'bg-lime text-[#172033]'
+              : 'bg-black/5 text-[#667085]'
           }`}
         >
           Pertinence {PERTINENCE_LABEL[prospect.pertinence].toLowerCase()}
         </span>
         <span
-          className={`inline-flex items-center gap-1 text-[10px] ${
-            active ? 'text-white/60' : 'text-[#9aa3b2]'
-          }`}
+          className={`inline-flex items-center gap-1 text-[10px] ${'text-[#9aa3b2]'}`}
         >
           <Globe size={10} />
           Hors portefeuille
@@ -56,24 +52,15 @@ export default function ProspectCard({
       </div>
 
       <p className="mt-1.5 flex items-center gap-1.5 text-[14px] leading-snug font-medium">
-        <Building2
-          size={13}
-          className={active ? 'text-white/60' : 'text-[#667085]'}
-        />
+        <Building2 size={13} className={'text-[#667085]'} />
         {prospect.company}
       </p>
 
-      <p
-        className={`mt-1 text-[12px] leading-relaxed ${
-          active ? 'text-white/70' : 'text-[#667085]'
-        }`}
-      >
+      <p className={`mt-1 text-[12px] leading-relaxed ${'text-[#667085]'}`}>
         {prospect.theme} · {prospect.category}
       </p>
 
-      <p
-        className={`mt-1.5 text-[11px] ${active ? 'text-white/50' : 'text-[#9aa3b2]'}`}
-      >
+      <p className={`mt-1.5 text-[11px] ${'text-[#9aa3b2]'}`}>
         {prospect.country}
         {recent?.date && (
           <>

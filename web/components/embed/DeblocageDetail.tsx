@@ -70,13 +70,13 @@ export default function DeblocageDetail({
       <div className="flex max-w-[760px] min-w-0 flex-col gap-5">
         <section>
           <h2 className="flex items-center gap-2 text-[13px] font-medium @5xl:text-[14px]">
-            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#172033] text-[11px] font-semibold text-white tabular-nums">
+            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-lime text-[11px] font-semibold text-[#172033] tabular-nums">
               1
             </span>
             <Moon size={14} />
             Où ça s’est arrêté
           </h2>
-          <div className="mt-2 rounded-xl bg-white p-3.5">
+          <div className="mt-2 rounded-[18px] bg-white p-3.5">
             <p className="flex gap-2 text-[14px] leading-snug @5xl:text-[15px]">
               <TriangleAlert
                 size={15}
@@ -96,7 +96,7 @@ export default function DeblocageDetail({
 
         <section>
           <h2 className="flex items-center gap-2 text-[13px] font-medium @5xl:text-[14px]">
-            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#172033] text-[11px] font-semibold text-white tabular-nums">
+            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-lime text-[11px] font-semibold text-[#172033] tabular-nums">
               2
             </span>
             <Globe size={14} />
@@ -110,7 +110,7 @@ export default function DeblocageDetail({
             {situation.leviers.map((levier) => (
               <li
                 key={levier.url + levier.what}
-                className="rounded-xl bg-white p-3.5"
+                className="rounded-[18px] bg-white p-3.5"
               >
                 <p className="text-[13px] leading-relaxed">
                   {datesEnLettres(levier.what)}
@@ -119,7 +119,7 @@ export default function DeblocageDetail({
                   href={levier.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
                 >
                   <ExternalLink size={11} />
                   {levier.source}
@@ -134,20 +134,15 @@ export default function DeblocageDetail({
 
         <section>
           <h2 className="flex items-center gap-2 text-[13px] font-medium @5xl:text-[14px]">
-            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#172033] text-[11px] font-semibold text-white tabular-nums">
+            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-lime text-[11px] font-semibold text-[#172033] tabular-nums">
               3
             </span>
             <MessagesSquare size={14} />
             Pourquoi les rappeler maintenant
           </h2>
-          <div className="mt-2 rounded-xl bg-[#172033] p-3.5 text-white">
+          <div className="mt-2 rounded-[18px] bg-white p-3.5">
             <p className="text-[14px] leading-relaxed @5xl:text-[15px]">
               {raisonDeRappeler(situation)}
-            </p>
-            <p className="mt-2.5 text-[12px] leading-relaxed text-white/60">
-              L’intérêt de cet angle : la raison d’appeler ne vient pas de vous,
-              elle vient du marché. C’est ce qui fait la différence entre une
-              relance et une information.
             </p>
           </div>
 
@@ -155,7 +150,7 @@ export default function DeblocageDetail({
             <button
               type="button"
               onClick={() => openPreparation(situation.opportunityId)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F03C] px-3 py-1.5 text-[12px] font-medium text-[#172033] transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1.5 text-[12px] font-medium text-[#172033] transition-opacity hover:opacity-90"
             >
               Préparer le rappel
               <ArrowRight size={13} />

@@ -50,7 +50,7 @@ export default function RendezvousEnCours({
     // court sur 1 400 pixels ne se lit pas d'un coup d'œil, et c'est le seul
     // geste que cet écran doit permettre.
     <div
-      className={`mx-auto flex w-full flex-col bg-[#e2e2e2] text-[#172033] ${
+      className={`mx-auto flex w-full flex-col bg-canvas text-[#172033] ${
         dense
           ? // Dans la fenêtre flottante, le corps du document n'a pas de
             // hauteur : c'est la fenêtre elle-même qui sert de référence.

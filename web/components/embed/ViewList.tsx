@@ -40,7 +40,7 @@ const FILTERS: { key: Filter; label: string }[] = [
 
 function Empty({ text }: { text: string }) {
   return (
-    <p className="rounded-xl bg-[#f4f4f4] px-3 py-6 text-center text-[12px] leading-relaxed text-[#667085]">
+    <p className="rounded-[18px] bg-white/70 px-3 py-6 text-center text-[12px] leading-relaxed text-[#667085]">
       {text}
     </p>
   );
@@ -111,18 +111,14 @@ export default function ViewList({ data }: { data: ViewData }) {
                   <button
                     type="button"
                     onClick={() => openDeblocage(situation.opportunityId)}
-                    className={`block w-full rounded-xl p-3 text-left transition-colors ${
+                    className={`block w-full rounded-[18px] p-3 text-left transition-colors ${
                       state.deblocage === situation.opportunityId
-                        ? 'bg-[#172033] text-white'
-                        : 'bg-[#f4f4f4] hover:bg-white'
+                        ? 'bg-white shadow-[0_0_0_1.5px_#172033,0_10px_24px_-12px_rgba(23,32,51,0.35)]'
+                        : 'bg-white/60 hover:bg-white'
                     }`}
                   >
                     <span
-                      className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                        state.deblocage === situation.opportunityId
-                          ? 'bg-white/15 text-white'
-                          : 'bg-amber-100 text-amber-800'
-                      }`}
+                      className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-medium ${'bg-amber-100 text-amber-800'}`}
                     >
                       Sans nouvelle depuis {situation.moisSansSignal} mois
                     </span>
@@ -130,11 +126,7 @@ export default function ViewList({ data }: { data: ViewData }) {
                       {situation.clientName}
                     </p>
                     <p
-                      className={`mt-0.5 text-[12px] leading-relaxed ${
-                        state.deblocage === situation.opportunityId
-                          ? 'text-white/70'
-                          : 'text-[#667085]'
-                      }`}
+                      className={`mt-0.5 text-[12px] leading-relaxed ${'text-[#667085]'}`}
                     >
                       {situation.title}
                     </p>
@@ -146,7 +138,7 @@ export default function ViewList({ data }: { data: ViewData }) {
         )}
 
         {ecartes.length > 0 && (
-          <details className="mt-3 rounded-xl bg-[#f4f4f4] px-3 py-2.5">
+          <details className="mt-3 rounded-[18px] bg-white/70 px-3 py-2.5">
             <summary className="cursor-pointer text-[12px] font-medium text-[#667085]">
               {ecartes.length} entreprises vues et écartées
             </summary>
@@ -215,7 +207,7 @@ export default function ViewList({ data }: { data: ViewData }) {
               aria-pressed={filter === item.key}
               className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 filter === item.key
-                  ? 'bg-[#172033] text-white'
+                  ? 'bg-white text-[#172033] shadow-[0_0_0_1px_rgba(0,0,0,0.08)]'
                   : 'bg-black/5 text-[#667085] hover:text-[#172033]'
               }`}
             >

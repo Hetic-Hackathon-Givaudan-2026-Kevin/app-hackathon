@@ -119,8 +119,8 @@ export default function PendantScreen({
   const total = contexte.questions.length;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-[#e2e2e2]">
-      <header className="flex shrink-0 items-center gap-2 border-b border-black/5 bg-[#f4f4f4] px-4 py-2.5">
+    <div className="flex min-h-0 flex-1 flex-col bg-canvas">
+      <header className="flex shrink-0 items-center gap-2 border-b border-black/5 bg-canvas px-4 py-2.5">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#172033] px-2.5 py-1 text-[11px] font-medium text-white">
           Rendez-vous en cours
         </span>
@@ -145,7 +145,7 @@ export default function PendantScreen({
         </div>
       ) : (
         <div className="flex min-h-0 flex-1 items-center justify-center p-5">
-          <div className="w-full max-w-[420px] rounded-2xl bg-white p-5">
+          <div className="w-full max-w-[420px] rounded-[24px] bg-white p-5">
             {fenetre ? (
               <>
                 <p className="text-[15px] leading-snug font-medium">

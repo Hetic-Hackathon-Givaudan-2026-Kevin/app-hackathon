@@ -1,15 +1,25 @@
 @import 'tailwindcss';
 
+/*
+ * La direction artistique du volet : fond gris clair, cartes presque
+ * blanches à grands coins, halos en dégradé diffus pour les chiffres qui
+ * comptent, étiquettes jaune-vert, grands chiffres en graisse fine.
+ *
+ * `canvas` est le fond du volet ; `white` reste légèrement cassé pour que
+ * les cartes se détachent sans bordure.
+ */
 :root {
   --background: #e2e2e2;
   --foreground: #171717;
-  --white: #f4f4f4;
+  --white: #fafafa;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-white: var(--white);
+  --color-canvas: #ececec;
+  --color-lime: #e6f03c;
 }
 
 body {
@@ -101,4 +111,24 @@ body {
     #ff86ae 48%,
     #ffd5e2 100%
   );
+}
+
+/* Le grain léger posé sur les halos, comme sur la référence. */
+.glow-grain {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.glow-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 3px 3px;
+  pointer-events: none;
 }

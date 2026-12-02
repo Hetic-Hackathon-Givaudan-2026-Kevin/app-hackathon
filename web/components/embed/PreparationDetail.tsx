@@ -119,7 +119,7 @@ function LeRendezVous({
 
   return (
     <section
-      className={`mb-3 rounded-2xl p-3.5 transition-colors ${
+      className={`mb-3 rounded-[24px] p-3.5 transition-colors ${
         imminent ? 'bg-[#172033] text-white' : 'bg-white'
       }`}
     >
@@ -175,7 +175,7 @@ function LeRendezVous({
             className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
               imminent
                 ? 'bg-white/10 text-white hover:bg-white/20'
-                : 'bg-[#f4f4f4] text-[#172033] ring-1 ring-black/5 ring-inset hover:bg-[#ececec]'
+                : 'bg-white/70 text-[#172033] ring-1 ring-black/5 ring-inset hover:bg-[#ececec]'
             }`}
           >
             {quand ? (
@@ -221,7 +221,7 @@ function LeRendezVous({
           <button
             type="button"
             onClick={() => openPendant(preparationId)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F03C] px-3 py-1.5 text-[12px] font-medium text-[#172033] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1.5 text-[12px] font-medium text-[#172033] transition-opacity hover:opacity-90"
           >
             <Play size={12} fill="currentColor" />
             Reprendre le rendez-vous · {rdv?.posees.length ?? 0}/{questions}
@@ -240,7 +240,7 @@ function LeRendezVous({
               onClick={() => demarre('telephone')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors ${
                 imminent
-                  ? 'bg-[#E6F03C] text-[#172033] hover:opacity-90'
+                  ? 'bg-lime text-[#172033] hover:opacity-90'
                   : 'bg-[#172033] text-white hover:bg-[#0f1726]'
               }`}
             >
@@ -252,7 +252,7 @@ function LeRendezVous({
               onClick={() => demarre('visio')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors ${
                 imminent
-                  ? 'bg-[#E6F03C] text-[#172033] hover:opacity-90'
+                  ? 'bg-lime text-[#172033] hover:opacity-90'
                   : 'bg-[#172033] text-white hover:bg-[#0f1726]'
               }`}
             >
@@ -310,7 +310,7 @@ function Block({
   return (
     <section className="min-w-0">
       <h2 className="flex items-center gap-2 text-[13px] font-medium @5xl:text-[14px]">
-        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#172033] text-[11px] font-semibold text-white tabular-nums">
+        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-lime text-[11px] font-semibold text-[#172033] tabular-nums">
           {step}
         </span>
         <Icon size={14} />
@@ -343,7 +343,7 @@ function Preuve({ signal }: { signal: Signal }) {
   const constate = signal.evidence_type === 'fait';
 
   return (
-    <li className="rounded-xl bg-white p-3">
+    <li className="rounded-[18px] bg-white p-3">
       <p className="text-[13px] leading-relaxed">
         {datesEnLettres(signal.description)}
       </p>
@@ -351,7 +351,9 @@ function Preuve({ signal }: { signal: Signal }) {
         <span
           title={nature.explication}
           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
-            constate ? 'bg-[#172033] text-white' : 'bg-[#f4f4f4] text-[#667085]'
+            constate
+              ? 'bg-[#4fb24c]/15 text-[#23702f]'
+              : 'bg-white/70 text-[#667085]'
           }`}
         >
           {constate ? (
@@ -361,14 +363,14 @@ function Preuve({ signal }: { signal: Signal }) {
           )}
           {nature.court}
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085]">
           <Database size={11} />
           {SOURCE_LABEL[signal.source_type] ?? signal.source_type}
           {' · '}
           {dateCourte(signal.source_date)}
         </span>
         {signal.confidence && (
-          <span className="rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+          <span className="rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085]">
             {CONFIANCE[signal.confidence] ?? signal.confidence}
           </span>
         )}
@@ -483,13 +485,8 @@ export default function PreparationDetail({
       </div>
 
       <div className="flex max-w-[760px] min-w-0 flex-col gap-5">
-        <Block
-          step={1}
-          icon={Building2}
-          title="Où en est ce client"
-          sousTitre="De quoi reprendre la conversation là où elle s’est arrêtée."
-        >
-          <div className="rounded-xl bg-white p-3.5">
+        <Block step={1} icon={Building2} title="Où en est ce client">
+          <div className="rounded-[18px] bg-white p-3.5">
             <p className="text-[13px] leading-relaxed @5xl:text-[14px]">
               {context.situation ??
                 opportunity?.description ??
@@ -516,13 +513,8 @@ export default function PreparationDetail({
           </div>
         </Block>
 
-        <Block
-          step={2}
-          icon={Radar}
-          title="Pourquoi GOR a remonté ce sujet"
-          sousTitre="Le raisonnement, puis chaque élément sur lequel il s’appuie."
-        >
-          <p className="rounded-xl bg-white p-3.5 text-[13px] leading-relaxed">
+        <Block step={2} icon={Radar} title="Pourquoi GOR a remonté ce sujet">
+          <p className="rounded-[18px] bg-white p-3.5 text-[13px] leading-relaxed">
             {mieuxDit(
               `reasoning:${opportunityId}`,
               raisonnement(
@@ -546,9 +538,8 @@ export default function PreparationDetail({
           step={3}
           icon={Target}
           title="Ce que vous visez pendant l’échange"
-          sousTitre="L’objectif de ce rendez-vous précis, pas de la relation."
         >
-          <p className="rounded-xl bg-white p-3.5 text-[13px] leading-relaxed @5xl:text-[14px]">
+          <p className="rounded-[18px] bg-white p-3.5 text-[13px] leading-relaxed @5xl:text-[14px]">
             {context.objective}
           </p>
         </Block>
@@ -557,13 +548,12 @@ export default function PreparationDetail({
           step={4}
           icon={MessagesSquare}
           title={`Les ${context.questions.length} questions à poser`}
-          sousTitre="Chacune dit pourquoi elle est là et ce que vous devez en rapporter."
         >
           <ol className="flex flex-col gap-2.5">
             {context.questions.map((item, index) => (
-              <li key={item.question} className="rounded-xl bg-white p-3.5">
+              <li key={item.question} className="rounded-[18px] bg-white p-3.5">
                 <div className="flex gap-3">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#E6F03C] text-[12px] font-semibold tabular-nums">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-lime text-[12px] font-semibold tabular-nums">
                     {index + 1}
                   </span>
                   <div className="min-w-0">
@@ -604,7 +594,7 @@ export default function PreparationDetail({
               {attention.map((item) => (
                 <li
                   key={item}
-                  className="flex gap-2 rounded-xl bg-white px-3 py-2.5 text-[13px] leading-relaxed"
+                  className="flex gap-2 rounded-[18px] bg-white px-3 py-2.5 text-[13px] leading-relaxed"
                 >
                   <CircleHelp
                     size={14}
@@ -622,13 +612,12 @@ export default function PreparationDetail({
             step={6}
             icon={Lightbulb}
             title="Ce client pourrait aussi avoir besoin de…"
-            sousTitre="Des sujets que le CRM n’a pas encore détectés, mais qui découlent de ceux qu’il a. Une deuxième affaire commence souvent là."
           >
             <ul className="flex flex-col gap-2">
               {besoins.map((besoin) => (
                 <li
                   key={besoin.categorie}
-                  className="rounded-xl bg-white p-3.5"
+                  className="rounded-[18px] bg-white p-3.5"
                 >
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="rounded-full bg-[#172033] px-2 py-0.5 text-[11px] font-medium text-white">
@@ -655,7 +644,7 @@ export default function PreparationDetail({
                       href={besoin.appui.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
+                      className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
                     >
                       <ExternalLink size={11} />
                       Le marché va dans ce sens · {besoin.appui.source}
@@ -676,9 +665,8 @@ export default function PreparationDetail({
           step={besoins.length > 0 ? 7 : 6}
           icon={Compass}
           title="Par où commencer"
-          sousTitre="Une façon d’ouvrir l’échange, à adapter à ce que vous connaissez du client."
         >
-          <p className="rounded-xl bg-white p-3.5 text-[13px] leading-relaxed">
+          <p className="rounded-[18px] bg-white p-3.5 text-[13px] leading-relaxed">
             {mieuxDit(
               `action:${opportunityId}`,
               opportunity?.next_action ?? piste?.approach ?? '',

@@ -98,8 +98,8 @@ export default function AideScreen() {
   const COUNTS = analysisCounts();
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-[#e2e2e2]">
-      <header className="flex shrink-0 items-start gap-3 border-b border-black/5 bg-[#f4f4f4] px-4 py-3 @5xl:px-6">
+    <div className="flex min-h-0 flex-1 flex-col bg-canvas">
+      <header className="flex shrink-0 items-start gap-3 border-b border-black/5 bg-canvas px-4 py-3 @5xl:px-6">
         <div className="min-w-0 flex-1">
           <h1 className="text-[15px] leading-snug font-medium @5xl:text-[18px]">
             À quoi sert Opportunity Radar
@@ -135,9 +135,9 @@ export default function AideScreen() {
               {MOMENTS.map((moment, index) => (
                 <li
                   key={moment.titre}
-                  className="flex gap-3 rounded-xl bg-white p-3.5"
+                  className="flex gap-3 rounded-[18px] bg-white p-3.5"
                 >
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#E6F03C] text-[12px] font-semibold tabular-nums">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-lime text-[12px] font-semibold tabular-nums">
                     {index + 1}
                   </span>
                   <div className="min-w-0">
@@ -161,7 +161,7 @@ export default function AideScreen() {
             </h2>
             <div className="mt-2 flex flex-col gap-1.5">
               {MOTEUR.map((bloc) => (
-                <div key={bloc.titre} className="rounded-xl bg-white p-3.5">
+                <div key={bloc.titre} className="rounded-[18px] bg-white p-3.5">
                   <p className="text-[14px] font-medium">{bloc.titre}</p>
                   <p className="mt-1 text-[13px] leading-relaxed text-[#667085]">
                     {bloc.texte}
@@ -188,7 +188,7 @@ export default function AideScreen() {
               {GARANTIES.map((garantie) => (
                 <li
                   key={garantie}
-                  className="flex gap-2.5 rounded-xl bg-white p-3 text-[13px] leading-relaxed"
+                  className="flex gap-2.5 rounded-[18px] bg-white p-3 text-[13px] leading-relaxed"
                 >
                   <BadgeCheck
                     size={15}

@@ -97,7 +97,7 @@ export default function VoiceField({
   const restant = DUREE_MAX - secondes;
 
   return (
-    <div className="rounded-xl bg-white">
+    <div className="rounded-[18px] bg-white">
       <textarea
         ref={zone}
         value={valeur}
@@ -114,7 +114,7 @@ export default function VoiceField({
         }
         placeholder={placeholder}
         rows={3}
-        className="w-full resize-y rounded-xl bg-transparent px-3 py-2.5 text-[13px] leading-relaxed outline-none placeholder:text-[#9aa3b2] disabled:opacity-50"
+        className="w-full resize-y rounded-[18px] bg-transparent px-3 py-2.5 text-[13px] leading-relaxed outline-none placeholder:text-[#9aa3b2] disabled:opacity-50"
       />
 
       <div className="flex flex-wrap items-center gap-2 border-t border-black/5 px-2.5 py-2">

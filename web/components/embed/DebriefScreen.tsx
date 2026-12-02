@@ -77,7 +77,7 @@ export default function DebriefScreen({
           return (
             <section key={item.question}>
               <div className="flex gap-2.5">
-                <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#E6F03C] text-[11px] font-semibold tabular-nums">
+                <span className="grid size-5 shrink-0 place-items-center rounded-full bg-lime text-[11px] font-semibold tabular-nums">
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -94,7 +94,7 @@ export default function DebriefScreen({
 
               <div className="mt-2 pl-7.5">
                 {nonAbordee ? (
-                  <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#f4f4f4] px-3 py-2.5">
+                  <div className="flex flex-wrap items-center gap-2 rounded-[18px] bg-white/70 px-3 py-2.5">
                     <span className="inline-flex items-center gap-1.5 text-[12px] text-[#667085]">
                       <CircleSlash size={13} />
                       Question non posée

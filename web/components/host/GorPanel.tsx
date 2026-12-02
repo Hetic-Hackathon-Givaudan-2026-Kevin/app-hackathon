@@ -107,20 +107,31 @@ export default function GorPanel({
         aria-label="Opportunity Radar"
         aria-modal={expanded}
         role={expanded ? 'dialog' : undefined}
-        className={`z-50 flex flex-col overflow-hidden rounded-xl border border-black/10 bg-[#f4f4f4] shadow-[0_18px_40px_rgba(15,23,42,0.28)] ${
+        className={`z-50 flex flex-col overflow-hidden rounded-[24px] border border-black/5 bg-canvas shadow-[0_18px_40px_rgba(15,23,42,0.28)] ${
           expanded ? overlay : docked
         }`}
       >
-        <header className="flex h-9 shrink-0 items-center gap-2 bg-[#172033] px-3 text-white">
-          <span className="size-1.5 rounded-full bg-[#E6F03C]" />
-          <h2 className="text-[13px] font-medium">Opportunity Radar</h2>
+        <header className="flex h-11 shrink-0 items-center gap-2 border-b border-black/5 px-3.5 text-[#172033]">
+          {/* La marque : un petit radar rose, le même que sur la carte
+              « Relancer l'analyse » de l'accueil. */}
+          <span
+            aria-hidden="true"
+            className="size-[18px] shrink-0 rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, #ff3f80 0 2.5px, transparent 3px), radial-gradient(circle, transparent 5px, #ff86ae 5.5px 6.5px, transparent 7px), radial-gradient(circle, #ffd5e2 0 9px)',
+            }}
+          />
+          <h2 className="text-[14px] font-medium tracking-[-0.02em]">
+            Opportunity Radar
+          </h2>
           {/* Juste à côté du nom : la question que se pose tout le monde en
               découvrant l'outil. Elle doit être là où on la cherche, pas dans
               un menu. */}
           <button
             type="button"
             onClick={ouvrirAide}
-            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-medium text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+            className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085] shadow-[0_0_0_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-white hover:text-[#172033]"
           >
             <CircleQuestionMark size={11} />À quoi ça sert ?
           </button>
@@ -129,7 +140,7 @@ export default function GorPanel({
               type="button"
               onClick={onToggleExpand}
               aria-label={expanded ? 'Réduire le volet' : 'Agrandir le volet'}
-              className="hidden rounded p-1 text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:block"
+              className="hidden rounded-full p-1.5 text-[#667085] transition-colors hover:bg-white hover:text-[#172033] sm:block"
             >
               {expanded ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
             </button>
@@ -137,7 +148,7 @@ export default function GorPanel({
               type="button"
               onClick={onClose}
               aria-label="Réduire dans la barre"
-              className="rounded p-1 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              className="rounded-full p-1.5 text-[#667085] transition-colors hover:bg-white hover:text-[#172033]"
             >
               <Minus size={13} />
             </button>
@@ -145,7 +156,7 @@ export default function GorPanel({
               type="button"
               onClick={onClose}
               aria-label="Fermer le volet"
-              className="rounded p-1 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              className="rounded-full p-1.5 text-[#667085] transition-colors hover:bg-white hover:text-[#172033]"
             >
               <X size={13} />
             </button>

@@ -39,7 +39,10 @@ export interface AnalysisCounts {
   declassees: number;
 }
 
-const DELAY = 820;
+// Six étapes en 2,4 secondes, puis 0,8 seconde pour l'onde de fin du radar :
+// un peu plus de 3 secondes en tout. Assez pour lire que GOR croise plusieurs
+// sources, pas assez pour faire attendre.
+const DELAY = 400;
 
 export default function Analysis({
   counts,
@@ -120,9 +123,8 @@ export default function Analysis({
     const end = setTimeout(() => {
       markAnalysed();
       onDone();
-      // Assez long pour voir le cœur se défaire en pistes et les sujets
-      // déclassés sortir du champ.
-    }, 1700);
+      // Le temps de l'onde de fin du radar (0,8 s).
+    }, 800);
     return () => clearTimeout(end);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done, onDone]);
@@ -143,46 +145,42 @@ export default function Analysis({
       role="status"
       aria-live="polite"
       aria-label="Analyse en cours"
-      className="flex min-h-0 flex-1 flex-col bg-[#172033] text-white"
+      className="flex min-h-0 flex-1 flex-col bg-canvas text-[#172033]"
     >
       <div className="flex min-h-0 flex-1 flex-col px-5 py-4 @5xl:px-8 @5xl:py-10">
         <div className="relative mx-auto flex min-h-0 w-full max-w-[560px] flex-1 flex-col">
           <button
             type="button"
             onClick={skip}
-            className="absolute top-0 right-0 z-10 shrink-0 rounded-full px-2.5 py-1 text-[12px] text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+            className="absolute top-0 right-0 z-10 shrink-0 rounded-full px-2.5 py-1 text-[12px] text-[#667085] transition-colors hover:bg-white hover:text-[#172033]"
           >
             Passer
           </button>
 
           <div className="flex shrink-0 flex-col items-center text-center">
             <RadarScope found={done} finished={done >= steps.length} />
-            <p className="mt-2.5 text-[15px] leading-snug font-medium text-balance @5xl:mt-4 @5xl:text-[17px]">
+            <p className="mt-3 text-[17px] leading-snug tracking-[-0.02em] text-balance @5xl:mt-5 @5xl:text-[22px]">
               {done < steps.length
                 ? 'Analyse de votre portefeuille'
                 : 'Analyse terminée'}
             </p>
-            <p className="mt-0.5 text-[12px] leading-relaxed text-white/55 @5xl:text-[13px]">
-              GOR lit vos comptes, croise les signaux et ne garde que ce qui
-              tient.
-            </p>
           </div>
 
           <div
-            className="mt-3 h-0.5 shrink-0 overflow-hidden rounded-full bg-white/10 @5xl:mt-4"
+            className="mt-3 h-0.5 shrink-0 overflow-hidden rounded-full bg-black/5 @5xl:mt-4"
             role="progressbar"
             aria-valuenow={progress}
             aria-valuemin={0}
             aria-valuemax={100}
           >
             <motion.div
-              className="h-full rounded-full bg-[#E6F03C]"
+              className="h-full rounded-full bg-lime"
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             />
           </div>
 
-          <ol className="defilement-clair mt-3 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain @5xl:mt-4 @5xl:gap-1.5">
+          <ol className="mt-3 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain @5xl:mt-4 @5xl:gap-1.5">
             {steps.map((step, index) => {
               const state =
                 index < done ? 'done' : index === done ? 'running' : 'waiting';
@@ -196,15 +194,15 @@ export default function Analysis({
                     duration: 0.3,
                     delay: reduced ? 0 : index * 0.05,
                   }}
-                  className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 transition-colors @5xl:py-2.5 ${
-                    state === 'running' ? 'bg-white/10' : 'bg-white/[0.04]'
+                  className={`flex shrink-0 items-center gap-2.5 rounded-[18px] px-3 py-2 transition-colors @5xl:py-2.5 ${
+                    state === 'running' ? 'bg-white' : 'bg-white/55'
                   }`}
                 >
                   <span
                     className={`grid size-6 shrink-0 place-items-center rounded-full ${
                       state === 'done'
-                        ? 'bg-[#E6F03C] text-[#172033]'
-                        : 'bg-white/10 text-white/70'
+                        ? 'bg-lime text-[#172033]'
+                        : 'bg-black/5 text-[#667085]'
                     }`}
                   >
                     {state === 'done' ? (
@@ -218,7 +216,7 @@ export default function Analysis({
                     <span className="block truncate text-[12px] font-medium @5xl:text-[13px]">
                       {step.source}
                     </span>
-                    <span className="block truncate text-[11px] text-white/50 @5xl:text-[12px]">
+                    <span className="block truncate text-[11px] text-[#667085] @5xl:text-[12px]">
                       {state === 'done' && step.note ? step.note : step.label}
                     </span>
                   </span>
@@ -228,14 +226,14 @@ export default function Analysis({
                       <motion.span
                         initial={reduced ? false : { opacity: 0, x: 4 }}
                         animate={{ opacity: 1, x: 0 }}
-                        className="text-[#E6F03C]"
+                        className="rounded-full bg-lime px-2 py-0.5 font-medium text-[#172033]"
                       >
                         {step.result}
                       </motion.span>
                     ) : state === 'running' ? (
-                      <span className="text-white/40">en cours…</span>
+                      <span className="text-[#ff3f80]">en cours…</span>
                     ) : (
-                      <span className="text-white/25">en attente</span>
+                      <span className="text-[#667085]">en attente</span>
                     )}
                   </span>
                 </motion.li>
@@ -243,7 +241,7 @@ export default function Analysis({
             })}
           </ol>
 
-          <p className="mt-3 shrink-0 text-[11px] leading-relaxed text-white/35">
+          <p className="mt-3 shrink-0 text-center text-[11px] leading-relaxed text-[#667085]">
             GOR ne lit que vos comptes. Chaque signal garde sa source et sa
             date.
           </p>
