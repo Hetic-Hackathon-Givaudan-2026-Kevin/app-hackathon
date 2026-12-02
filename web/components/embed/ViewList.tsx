@@ -4,9 +4,11 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import EmbedRail from '@/components/embed/EmbedRail';
 import PisteCard from '@/components/embed/PisteCard';
+import ProspectCard from '@/components/embed/ProspectCard';
 import { statutOf, useGorState } from '@/lib/embed-store';
 import type { PisteSummary } from '@/lib/embed';
 import type { RailItem } from '@/components/embed/EmbedRail';
+import { RAISON_ECART, getEcartes, getProspects } from '@/lib/prospects';
 
 /**
  * La liste de la vue courante.
@@ -64,6 +66,53 @@ export default function ViewList({ data }: { data: ViewData }) {
             ease: [0.22, 1, 0.36, 1] as const,
           },
         };
+
+  // La veille a sa propre matière : des entreprises hors portefeuille, et ce
+  // que le moteur a refusé de remonter. Les écartés sont affichés en bas, à
+  // l'image des « sujets déclassés » de l'analyse interne — un moteur qui
+  // remonte tout ne vaut rien.
+  if (view === 'veille') {
+    const prospects = getProspects();
+    const ecartes = getEcartes();
+
+    return (
+      <>
+        {prospects.length === 0 ? (
+          <Empty text="Aucun prospect retenu pour l’instant." />
+        ) : (
+          <ul className="flex flex-col gap-1.5">
+            {prospects.map((prospect, index) => (
+              <motion.li key={prospect.id} {...appear(index)}>
+                <ProspectCard prospect={prospect} />
+              </motion.li>
+            ))}
+          </ul>
+        )}
+
+        {ecartes.length > 0 && (
+          <details className="mt-3 rounded-xl bg-[#f4f4f4] px-3 py-2.5">
+            <summary className="cursor-pointer text-[12px] font-medium text-[#667085]">
+              {ecartes.length} entreprises vues et écartées
+            </summary>
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {ecartes.map((ecarte) => (
+                <li
+                  key={ecarte.company}
+                  className="text-[11px] leading-relaxed"
+                >
+                  <span className="font-medium">{ecarte.company}</span>
+                  {' — '}
+                  <span className="text-[#667085]">
+                    {RAISON_ECART[ecarte.reason]}. {ecarte.detail}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </>
+    );
+  }
 
   if (view === 'preparations') {
     const items = data.preparations.filter((item) =>

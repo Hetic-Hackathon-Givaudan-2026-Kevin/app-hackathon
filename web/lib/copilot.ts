@@ -3,10 +3,12 @@ import meetingsData from '@/data/json/meetings.json';
 import projectsData from '@/data/json/projects.json';
 import {
   formatDate,
+  getClientDetail,
   getOpportunityDetail,
   getOpportunityIds,
   SOURCE_LABEL,
 } from '@/lib/crm';
+import type { Signal } from '@/lib/crm';
 import type { ChecklistItem } from '@/lib/report';
 
 interface SuggestedSet {
@@ -37,6 +39,23 @@ export interface CopilotContext {
   plannedMeeting: { date: string; objective: string } | null;
   objective: string; // objectif recommandé
   blocker: string;
+  /**
+   * Le contexte client en **un paragraphe**, pas en puces. Une liste de
+   * fragments oblige le lecteur à reconstituer la situation lui-même ; une
+   * phrase la lui donne. Les puces reviennent pour ce qui est vraiment une
+   * liste : les projets, les besoins exprimés.
+   */
+  situation: string | null;
+  besoins: string[];
+  projets: string[];
+  /**
+   * Les signaux, **structurés** plutôt qu'aplatis en texte. L'écran a besoin
+   * de la nature, de la source et de la date séparément pour en faire des
+   * pastilles ; les coller dans une phrase obligeait à les relire.
+   */
+  faits: Signal[];
+  hypotheses: Signal[];
+  /** La même matière en texte brut, pour le presse-papier et le document. */
   known: string[];
   missing: string[];
   questions: SuggestedSet['questions'];
@@ -84,7 +103,14 @@ export function getCopilotContext(
       : []),
   ];
 
+  const insight = getClientDetail(client.id);
+
   return {
+    situation: insight?.summary?.situation ?? null,
+    besoins: insight?.summary?.expressed_needs ?? [],
+    projets: projects,
+    faits: signals.filter((signal) => signal.evidence_type === 'fait'),
+    hypotheses: signals.filter((signal) => signal.evidence_type !== 'fait'),
     client: { id: client.id, name: client.name, sector: client.sector },
     opportunity: {
       id: opportunity.id,

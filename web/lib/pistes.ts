@@ -240,15 +240,12 @@ export function getPistes(): Piste[] {
     );
     piste.clients.sort((a, b) => RANK[b.pertinence] - RANK[a.pertinence]);
 
-    // Deux à trois lignes, comme le demande la §6.2 : ce qu'on observe, puis
-    // sur combien de comptes.
-    const count = piste.clients.length;
-    piste.description =
-      `${piste.description} ` +
-      (count > 1
-        ? `Signaux convergents sur ${count} comptes.`
-        : `Signal isolé sur un seul compte.`);
-
+    // La description reste **ce qu'on observe**, et rien d'autre. Le nombre de
+    // clients concernés était auparavant recollé à la fin sous la forme
+    // « Signaux convergents sur 3 comptes » : une phrase qui décrit le calcul
+    // au lieu de dire ce qu'il implique, et qui parle de « comptes » quand le
+    // commercial parle de clients. L'interface la compose maintenant
+    // elle-même, avec `convergence()`.
     return piste;
   });
 

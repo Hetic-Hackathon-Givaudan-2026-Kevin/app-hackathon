@@ -1,7 +1,8 @@
 'use client';
 
 import { ArrowRight, Users } from 'lucide-react';
-import { PERTINENCE_LABEL, SOLIDITY_LABEL } from '@/lib/pistes';
+import { PERTINENCE_LABEL } from '@/lib/pistes';
+import { SOLIDITE } from '@/lib/phrases';
 import {
   STATUT_CLASS,
   STATUT_LABEL,
@@ -120,10 +121,14 @@ export default function PisteCard({ piste }: { piste: PisteSummary }) {
           {piste.clients} client{piste.clients > 1 ? 's' : ''} concerné
           {piste.clients > 1 ? 's' : ''}
         </span>
+        {/* « Preuves solides » ne dit rien à qui n'a pas lu le cahier des
+            charges. On annonce ce que ça change pour le commercial, et
+            l'explication complète reste accessible au survol. */}
         <span
+          title={SOLIDITE[piste.solidity].quoiEnFaire}
           className={active ? 'text-white/60' : SOLIDITY_CLASS[piste.solidity]}
         >
-          {SOLIDITY_LABEL[piste.solidity].toLowerCase()}
+          {SOLIDITE[piste.solidity].court}
         </span>
         {piste.updatedAt && (
           <span className="tabular-nums">Actualisé le {piste.updatedAt}</span>

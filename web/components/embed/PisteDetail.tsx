@@ -2,74 +2,131 @@
 
 import {
   ArrowRight,
+  Building2,
+  Check,
   CircleAlert,
   CircleHelp,
-  ExternalLink,
+  Compass,
+  Database,
+  Radar,
+  Sparkles,
   Users,
 } from 'lucide-react';
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import PisteDecision from '@/components/embed/PisteDecision';
-import { SOURCE_LABEL, confidenceLabel, formatDate } from '@/lib/crm';
+import { SOURCE_LABEL } from '@/lib/crm';
 import { closeDetail, openPreparation } from '@/lib/embed-store';
+import {
+  CONFIANCE,
+  NATURE,
+  SOLIDITE,
+  convergence,
+  dateLongue,
+  datesEnLettres,
+  pointAVerifier,
+} from '@/lib/phrases';
 import {
   ORIGIN_LABEL,
   ORIGIN_SYSTEM,
   PERTINENCE_LABEL,
-  SOLIDITY_LABEL,
   getPiste,
 } from '@/lib/pistes';
 import type { Origin, PisteEvidence } from '@/lib/pistes';
+import { mieuxDit } from '@/lib/reformulations';
 
 const ORIGINS: Origin[] = ['historique', 'commercial', 'technique', 'marche'];
 
-const EVIDENCE_BADGE: Record<string, { label: string; className: string }> = {
-  fait: { label: 'Fait', className: 'bg-emerald-50 text-emerald-700' },
-  hypothese: { label: 'Hypothèse', className: 'bg-amber-50 text-amber-700' },
-  a_confirmer: {
-    label: 'À confirmer',
-    className: 'bg-slate-100 text-slate-600',
-  },
+/** Pertinence : trois niveaux qui doivent se distinguer sans être lus. */
+const PERTINENCE_CLASS: Record<string, string> = {
+  elevee: 'bg-[#172033] text-white',
+  moyenne: 'bg-white text-[#667085]',
+  faible: 'bg-white text-[#9aa3b2]',
 };
 
 function Heading({
   step,
-  children,
+  icon: Icon,
+  title,
+  sousTitre,
 }: {
   step: number;
-  children: React.ReactNode;
+  icon: React.ComponentType<{ size?: number }>;
+  title: string;
+  sousTitre?: string;
 }) {
   return (
-    <h2 className="flex items-center gap-2 text-[12px] font-medium text-[#667085]">
-      <span className="grid size-4 shrink-0 place-items-center rounded-full bg-black/5 text-[10px] font-semibold text-[#172033] tabular-nums">
-        {step}
-      </span>
-      {children}
-    </h2>
+    <>
+      <h2 className="flex items-center gap-2 text-[13px] font-medium @5xl:text-[14px]">
+        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#172033] text-[11px] font-semibold text-white tabular-nums">
+          {step}
+        </span>
+        <Icon size={14} />
+        {title}
+      </h2>
+      {sousTitre && (
+        <p className="mt-1 ml-7 text-[12px] leading-relaxed text-[#667085]">
+          {sousTitre}
+        </p>
+      )}
+    </>
   );
 }
 
+/**
+ * Un élément de preuve, avec de quoi aller le vérifier.
+ *
+ * C'était la demande la plus nette de la revue : « quand ce sont des faits, il
+ * faut permettre au commercial d'accéder aux sources ». Nos données ne
+ * portent pas d'URL, et en fabriquer serait pire que de ne rien mettre sur un
+ * outil qui prétend sourcer ce qu'il affiche. On donne donc la référence
+ * exacte — le système, la date, et l'identifiant de l'enregistrement, qui est
+ * ce qu'on tape dans Salesforce ou Pegasus pour retrouver la ligne. Le jour où
+ * l'intégration est réelle, cette référence devient un lien, et il n'y a
+ * qu'ici à changer.
+ */
 function EvidenceItem({ item }: { item: PisteEvidence }) {
-  const badge =
-    EVIDENCE_BADGE[item.signal.evidence_type] ?? EVIDENCE_BADGE.a_confirmer;
+  const nature = NATURE[item.signal.evidence_type] ?? NATURE.hypothese;
+  const constate = item.signal.evidence_type === 'fait';
 
   return (
-    <li className="rounded-lg bg-white px-2.5 py-2">
-      <p className="text-[12px] leading-relaxed">{item.signal.description}</p>
-      <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#667085]">
+    <li className="rounded-xl bg-white p-3">
+      <p className="text-[13px] leading-relaxed">
+        {datesEnLettres(item.signal.description)}
+      </p>
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
         <span
-          className={`rounded-full px-1.5 py-0.5 font-medium ${badge.className}`}
+          title={nature.explication}
+          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+            constate ? 'bg-[#172033] text-white' : 'bg-[#f4f4f4] text-[#667085]'
+          }`}
         >
-          {badge.label}
+          {constate ? (
+            <Check size={11} strokeWidth={3} />
+          ) : (
+            <Sparkles size={11} />
+          )}
+          {nature.court}
         </span>
-        <span className="font-medium text-[#172033]">{item.clientName}</span>
-        <span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+          <Building2 size={11} />
+          {item.clientName}
+        </span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+          <Database size={11} />
           {SOURCE_LABEL[item.signal.source_type] ?? item.signal.source_type}
+          {' · '}
+          {dateLongue(item.signal.source_date)}
         </span>
-        <span className="tabular-nums">
-          {formatDate(item.signal.source_date)}
-        </span>
-        <span>
-          · fiabilité {confidenceLabel(item.signal.confidence).toLowerCase()}
+        {item.signal.confidence && (
+          <span className="rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+            {CONFIANCE[item.signal.confidence] ?? item.signal.confidence}
+          </span>
+        )}
+        <span
+          title="La référence à retrouver dans le système d’origine"
+          className="ml-auto font-mono text-[10px] text-[#9aa3b2]"
+        >
+          {item.signal.id}
         </span>
       </div>
     </li>
@@ -80,18 +137,17 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
  * L'analyse détaillée d'une piste — « le principal élément de confiance de
  * GOR » (§7.1).
  *
- * Quatre sections, dans l'ordre du document, parce que c'est l'ordre dans
- * lequel un commercial décide : **ce que c'est**, **sur quoi ça s'appuie**,
- * **qui ça concerne**, **ce qu'il en fait**.
+ * Cinq sections, dans **l'ordre où un commercial décide** : ce que c'est, sur
+ * quoi ça s'appuie, qui ça concerne, ce qui reste à vérifier, ce qu'il en
+ * fait. Elles étaient auparavant réparties en deux colonnes, ce qui les
+ * affichait dans l'ordre 1, 3, 4 puis 2 : une numérotation qui donne
+ * l'impression d'avoir sauté une étape.
  *
- * La deuxième est la plus importante, et elle ne montre jamais un
+ * La deuxième section est la plus importante, et elle ne montre jamais un
  * raisonnement de modèle : elle montre les informations elles-mêmes, groupées
- * par origine — Pegasus, Salesforce, Atlas, veille — avec leur date et leur
- * statut de preuve. Le commercial peut contester chaque ligne.
- *
- * Agrandi, les preuves passent dans une colonne de droite où elles restent
- * sous les yeux pendant qu'on lit les clients et qu'on décide. Ancré, tout
- * s'empile dans l'ordre de lecture.
+ * par système d'origine, avec leur date, leur nature et leur référence. Le
+ * commercial peut contester chaque ligne — c'est ce qui fait la différence
+ * entre un outil qu'on croit et un outil qu'on vérifie.
  */
 export default function PisteDetail({ pisteId }: { pisteId: string }) {
   const piste = getPiste(pisteId);
@@ -110,162 +166,49 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
       pills={[
         {
           label: `Pertinence ${PERTINENCE_LABEL[piste.pertinence].toLowerCase()}`,
+          tone: piste.pertinence === 'elevee' ? 'fort' : 'neutre',
         },
-        { label: SOLIDITY_LABEL[piste.solidity] },
-        { label: `${piste.clients.length} clients concernés` },
+        {
+          label: SOLIDITE[piste.solidity].court,
+          tone: piste.solidity === 'solide' ? 'bon' : 'neutre',
+        },
       ]}
     >
-      <div className="grid gap-4 @5xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] @5xl:gap-6">
-        <div className="flex min-w-0 flex-col gap-4 @5xl:order-1">
-          <section>
-            <Heading step={1}>Comprendre l’opportunité</Heading>
-            <div className="mt-2 rounded-xl bg-[#f4f4f4] p-3">
-              <p className="text-[13px] leading-relaxed">{piste.description}</p>
-              <dl className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
-                <div>
-                  <dt className="text-[#667085]">Détectée le</dt>
-                  <dd className="mt-0.5 tabular-nums">
-                    {piste.detectedAt ? formatDate(piste.detectedAt) : '—'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[#667085]">Dernière actualisation</dt>
-                  <dd className="mt-0.5 tabular-nums">
-                    {piste.updatedAt ? formatDate(piste.updatedAt) : '—'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[#667085]">Secteurs concernés</dt>
-                  <dd className="mt-0.5">{piste.sectors.join(', ')}</dd>
-                </div>
-                <div>
-                  <dt className="text-[#667085]">Dans votre portefeuille</dt>
-                  <dd className="mt-0.5">
-                    {piste.clients.length} client
-                    {piste.clients.length > 1 ? 's' : ''}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </section>
-
-          <section>
-            <Heading step={3}>
-              <Users size={12} />
-              Les clients concernés
-            </Heading>
-            <p className="mt-1 text-[11px] leading-relaxed text-[#667085]">
-              Uniquement vos comptes.
+      <div className="flex max-w-[760px] min-w-0 flex-col gap-5">
+        <section>
+          <Heading
+            step={1}
+            icon={Radar}
+            title="Ce que GOR a observé"
+            sousTitre="Le sujet, et depuis quand il remonte."
+          />
+          <div className="mt-2 rounded-xl bg-white p-3.5">
+            {/* La phrase qui porte le sujet était affichée à la même taille
+                que les métadonnées autour. C'est pourtant la seule chose que
+                le commercial doit lire s'il ne lit qu'une ligne. */}
+            <p className="text-[15px] leading-snug text-balance @5xl:text-[16px]">
+              {piste.description}
             </p>
-            <ul className="mt-2 flex flex-col gap-1.5">
-              {piste.clients.map((client) => (
-                <li
-                  key={client.opportunityId}
-                  className="rounded-xl bg-[#f4f4f4] p-3"
-                >
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-[13px] font-medium">
-                      {client.name}
-                    </span>
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-[#667085]">
-                      Pertinence{' '}
-                      {PERTINENCE_LABEL[client.pertinence].toLowerCase()}
-                    </span>
-                    {client.thin && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
-                        <CircleAlert size={11} />
-                        Informations insuffisantes
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1.5 text-[12px] leading-relaxed text-[#667085]">
-                    {client.justification}
-                  </p>
-                  {client.hasPreparation && (
-                    <button
-                      type="button"
-                      onClick={() => openPreparation(client.opportunityId)}
-                      className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-[#172033] transition-opacity hover:opacity-70"
-                    >
-                      Voir la préparation
-                      <ArrowRight size={12} />
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section>
-            <Heading step={4}>Conclusion et décision</Heading>
-            <div className="mt-2 flex flex-col gap-2">
-              <div className="rounded-xl bg-[#f4f4f4] p-3">
-                <p className="text-[12px] leading-relaxed">
-                  <span className="font-medium">
-                    Ce qui rend la piste intéressante.
-                  </span>{' '}
-                  {facts} élément{facts > 1 ? 's' : ''} factuel
-                  {facts > 1 ? 's' : ''} sur {piste.evidence.length} signaux,
-                  répartis sur {piste.clients.length} compte
-                  {piste.clients.length > 1 ? 's' : ''}.
-                  {top.length > 0 && (
-                    <>
-                      {' '}
-                      Les comptes les plus pertinents sont{' '}
-                      {top.map((client) => client.name).join(', ')}.
-                    </>
-                  )}
-                </p>
-                <p className="mt-2 text-[12px] leading-relaxed">
-                  <span className="font-medium">Démarche envisageable.</span>{' '}
-                  {piste.approach}
-                </p>
-                <p className="mt-2 rounded-lg bg-white px-2.5 py-2 text-[11px] leading-relaxed text-[#667085]">
-                  Un signal n’est pas un besoin. Rien n’est confirmé tant que le
-                  client ne l’a pas dit.
-                </p>
-              </div>
-
-              {piste.toVerify.length > 0 && (
-                <div>
-                  <h3 className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#667085]">
-                    <CircleHelp size={12} />
-                    Les points qui restent à vérifier
-                  </h3>
-                  <ul className="mt-1.5 flex flex-col gap-1">
-                    {piste.toVerify.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded-lg bg-white px-2.5 py-2 text-[12px] leading-relaxed"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            <p className="mt-2 text-[13px] leading-relaxed text-[#667085]">
+              {convergence(piste.clients.length)}
+            </p>
+            <p className="mt-2.5 text-[12px] leading-relaxed text-[#9aa3b2]">
+              Premier signal le{' '}
+              {piste.detectedAt ? dateLongue(piste.detectedAt) : '—'}
+              {piste.updatedAt && piste.updatedAt !== piste.detectedAt && (
+                <> · dernier le {dateLongue(piste.updatedAt)}</>
               )}
+            </p>
+          </div>
+        </section>
 
-              <PisteDecision
-                pisteId={piste.id}
-                clients={piste.clients.map((client) => ({
-                  opportunityId: client.opportunityId,
-                  name: client.name,
-                  sector: client.sector,
-                  pertinence: client.pertinence,
-                  justification: client.justification,
-                  hasPreparation: client.hasPreparation,
-                  thin: client.thin,
-                }))}
-              />
-            </div>
-          </section>
-        </div>
-
-        <section className="min-w-0 @5xl:order-2">
-          <Heading step={2}>Les éléments qui justifient cette piste</Heading>
-          <p className="mt-1 text-[11px] leading-relaxed text-[#667085]">
-            Sur quoi GOR s’appuie, et d’où ça vient.
-          </p>
+        <section>
+          <Heading
+            step={2}
+            icon={Database}
+            title="Sur quoi il s’appuie"
+            sousTitre="Chaque élément avec son système d’origine, sa date et sa référence, pour que vous puissiez aller le vérifier."
+          />
 
           <div className="mt-2 flex flex-col gap-3">
             {ORIGINS.map((origin) => {
@@ -275,20 +218,20 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
               if (items.length === 0) return null;
 
               return (
-                <div key={origin} className="rounded-xl bg-[#f4f4f4] p-3">
-                  <div className="flex items-center gap-2">
+                <div key={origin}>
+                  <div className="mb-1.5 flex items-center gap-2 px-0.5">
                     <h3 className="text-[12px] font-medium">
                       {ORIGIN_LABEL[origin]}
                     </h3>
                     <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] text-[#667085]">
-                      <ExternalLink size={10} />
+                      <Database size={10} />
                       {ORIGIN_SYSTEM[origin]}
                     </span>
-                    <span className="ml-auto text-[11px] text-[#667085] tabular-nums">
-                      {items.length}
+                    <span className="ml-auto text-[11px] text-[#9aa3b2] tabular-nums">
+                      {items.length} élément{items.length > 1 ? 's' : ''}
                     </span>
                   </div>
-                  <ul className="mt-2 flex flex-col gap-1.5">
+                  <ul className="flex flex-col gap-1.5">
                     {items.map((item) => (
                       <EvidenceItem key={item.signal.id} item={item} />
                     ))}
@@ -296,6 +239,138 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
                 </div>
               );
             })}
+          </div>
+
+          <p className="mt-2 px-1 text-[11px] leading-relaxed text-[#9aa3b2]">
+            {SOLIDITE[piste.solidity].quoiEnFaire}
+          </p>
+        </section>
+
+        <section>
+          <Heading
+            step={3}
+            icon={Users}
+            title="Les clients concernés"
+            sousTitre="Uniquement vos comptes."
+          />
+          <ul className="mt-2 flex flex-col gap-1.5">
+            {piste.clients.map((client) => (
+              <li
+                key={client.opportunityId}
+                className="rounded-xl bg-white p-3"
+              >
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="inline-flex items-center gap-1.5 text-[14px] font-medium">
+                    <Building2 size={13} className="text-[#667085]" />
+                    {client.name}
+                  </span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                      PERTINENCE_CLASS[client.pertinence] ??
+                      'bg-[#f4f4f4] text-[#667085]'
+                    }`}
+                  >
+                    Pertinence{' '}
+                    {PERTINENCE_LABEL[client.pertinence].toLowerCase()}
+                  </span>
+                  {client.thin && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
+                      <CircleAlert size={11} />
+                      Rien de constaté pour l’instant
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-[#667085]">
+                  {client.justification}
+                </p>
+                {client.hasPreparation && (
+                  <button
+                    type="button"
+                    onClick={() => openPreparation(client.opportunityId)}
+                    className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-[#172033] transition-opacity hover:opacity-70"
+                  >
+                    Voir la préparation
+                    <ArrowRight size={12} />
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {piste.toVerify.length > 0 && (
+          <section>
+            <Heading
+              step={4}
+              icon={CircleHelp}
+              title="Ce qui reste à vérifier"
+              sousTitre="Le CRM ne répond pas à ces questions : elles se posent au client ou aux équipes techniques."
+            />
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {piste.toVerify.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-xl bg-white px-3 py-2.5 text-[13px] leading-relaxed"
+                >
+                  {pointAVerifier(item)}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section>
+          <Heading
+            step={5}
+            icon={Compass}
+            title="Ce que vous en faites"
+            sousTitre="Prendre en charge produit une préparation par client retenu."
+          />
+          <div className="mt-2 flex flex-col gap-2">
+            <div className="rounded-xl bg-white p-3.5">
+              <p className="text-[13px] leading-relaxed">
+                <span className="font-medium">Pourquoi ça vaut le coup.</span>{' '}
+                {facts > 0
+                  ? `${facts} élément${facts > 1 ? 's' : ''} ${facts > 1 ? 'ont' : 'a'} été constaté${facts > 1 ? 's' : ''} dans vos systèmes`
+                  : 'Aucun élément n’a encore été constaté dans vos systèmes'}
+                {piste.clients.length > 1
+                  ? `, chez ${piste.clients.length} clients différents.`
+                  : '.'}
+                {top.length > 0 && (
+                  <>
+                    {' '}
+                    Commencez par {top.map((client) => client.name).join(', ')}
+                    {top.length > 1
+                      ? ' : ce sont les plus concernés.'
+                      : ' : c’est le plus concerné.'}
+                  </>
+                )}
+              </p>
+              <p className="mt-2.5 text-[13px] leading-relaxed">
+                <span className="font-medium">Par où commencer.</span>{' '}
+                {mieuxDit(
+                  `action:${piste.clients[0]?.opportunityId}`,
+                  piste.approach,
+                )}
+              </p>
+              <p className="mt-2.5 text-[11px] leading-relaxed text-[#9aa3b2]">
+                Un signal n’est pas un besoin. Rien n’est confirmé tant que le
+                client ne l’a pas dit.
+              </p>
+            </div>
+
+            <PisteDecision
+              pisteId={piste.id}
+              clients={piste.clients.map((client) => ({
+                opportunityId: client.opportunityId,
+                name: client.name,
+                sector: client.sector,
+                pertinence: client.pertinence,
+                justification: client.justification,
+                hasPreparation: client.hasPreparation,
+                thin: client.thin,
+              }))}
+            />
           </div>
         </section>
       </div>

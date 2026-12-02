@@ -4,6 +4,7 @@ import signalsData from '@/data/json/signals.json';
 import insightsData from '@/data/json/clients-insights.json';
 import justificationsData from '@/data/json/opportunity-justifications.json';
 import { getClientStats } from '@/lib/stats';
+import { dateLongue } from '@/lib/phrases';
 
 export type OpportunityStatus = 'detectee' | 'a_qualifier' | 'confirmee';
 export type Priority = 'haute' | 'moyenne' | 'basse';
@@ -162,8 +163,14 @@ export function getClientIds(): string[] {
 }
 
 // Date AAAA-MM-JJ affichée en JJ/MM/AAAA
+/**
+ * Toutes les dates affichées passent par ici, et elles s'écrivent en lettres :
+ * « 6 novembre 2026 ». Une date en chiffres se déchiffre, une date en lettres
+ * se lit — et `06/11/2026` est en plus ambigu pour qui a l'habitude du format
+ * américain. Un seul endroit à changer, tout l'écran suit.
+ */
 export function formatDate(isoDate: string): string {
-  return new Date(isoDate).toLocaleDateString('fr-FR', { timeZone: 'UTC' });
+  return dateLongue(isoDate);
 }
 
 function lastSignalDate(opportunityId: string): string | null {

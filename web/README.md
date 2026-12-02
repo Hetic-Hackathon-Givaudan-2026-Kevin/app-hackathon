@@ -104,7 +104,11 @@ lib/
   embed.ts              ce que le volet affiche, composé une fois
   embed-store.ts        statuts, sélection et navigation du volet
   crm.ts copilot.ts     lecture des données normalisées
+  phrases.ts            la donnée brute rendue lisible (voir ci-dessous)
+  horloge.ts            l'heure courante, pour les comptes à rebours
   rendezvous.ts         le temps restant, en fonctions pures
+  prospects.ts          la veille marché : signaux publics, qualification
+  approche.ts           les questions d'un premier contact
   rendezvous-store.ts   le rendez-vous : heure, canal, questions posées
   debrief-store.ts      le compte rendu d'après rendez-vous
   debrief-pdf.ts        le document transmis
@@ -196,6 +200,109 @@ Chaque colonne défile pour son compte, avec `overscroll-contain` : arrivé en
 bas d'une liste, la molette s'arrête là au lieu de faire glisser le CRM
 derrière. Pendant la superposition, le défilement de l'hôte est en plus gelé,
 puis restauré exactement comme il était.
+
+### Comment GOR parle au commercial
+
+Les données arrivent en langage de machine : `info_sought: "Objectifs du
+client"`, `Faisabilité de « Poudre protéinée végétale »`, `confidence:
+"moyenne"`. Affiché tel quel, c'est exact et illisible.
+
+`lib/phrases.ts` est la couche de traduction, et **c'est de là que vient le ton
+du produit**. Rien n'y touche aux données de l'équipe Data : ce sont des
+fonctions pures, donnée brute en entrée, phrase en sortie, chacune couverte par
+un test. Règle d'écriture : une phrase dit **ce que le commercial doit en
+faire**, pas ce que le système a calculé. « Preuves solides » devient « Appuyé
+sur des faits », et le survol explique quoi en faire.
+
+Les champs à vocabulaire fermé — six valeurs pour `info_sought`, deux motifs
+pour `to_verify` — passent par des gabarits : gratuit, instantané, identique à
+chaque fois. Ce qui ne correspond à aucun motif est **renvoyé inchangé** plutôt
+que mal réécrit. Pour les champs réellement libres, une passe de reformulation
+par un modèle de langage est prévue, mais hors ligne, avec le résultat stocké
+et relu — jamais dans le chemin de rendu. Voir
+`docs/adr/0008-couche-de-phrases.md`.
+
+Deux conséquences visibles ailleurs : `formatDate` écrit les dates en lettres,
+donc tout l'écran suit ; et la numérotation des blocs suit l'ordre de lecture,
+en une seule colonne, parce qu'en deux colonnes on lisait 3, 4, 1, 2.
+
+#### La passe de reformulation
+
+```bash
+pnpm run modeles              # ce qui est disponible sur votre clé
+pnpm run reformuler:simuler   # toute la chaîne, sans réseau ni clé
+pnpm run reformuler           # pour de vrai, via GROQ_API_KEY
+```
+
+Les 157 phrases réellement libres — le « pourquoi » des questions, les
+blocages, les raisonnements, les démarches suggérées — sont réécrites **une
+fois** par un modèle sur Groq, et stockées dans `data/reformulations.json`. La
+clé est la même que celle de la dictée, lue depuis `web/.env.local`
+(`--env-file-if-exists`, donc l'intégration continue ne s'en inquiète pas).
+
+**Le modèle n'est pas écrit en dur, et ce n'est pas un détail.** Le catalogue
+de Groq bouge vite : `llama-3.3-70b-versatile` a été arrêté le 16 août 2026, et
+la famille Llama entière avec. Le défaut est donc `openai/gpt-oss-120b`, le
+remplaçant que Groq recommande, mais il se change sans toucher au code :
+
+```bash
+pnpm run reformuler -- --modele=qwen/qwen3.8-27b
+# ou, durablement, dans web/.env.local :
+#   GROQ_MODELE=qwen/qwen3.8-27b
+```
+
+`pnpm run modeles` interroge votre clé et liste ce qu'elle peut appeler. C'est
+la seule source de vérité — ni une documentation, ni la mémoire de qui a écrit
+le script. Et si le modèle demandé n'existe pas, la génération **s'arrête au
+premier appel** en disant quoi faire, au lieu d'enchaîner 157 échecs
+identiques.
+
+Trois choses à savoir :
+
+- **Rien n'est publié sans contrôle.** `scripts/garde-fou.mjs` rejette toute
+  phrase qui introduit un nombre ou un nom propre absent de l'original, qui
+  commence par « Voici », qui déborde ou qui n'est pas terminée. Une phrase
+  rejetée garde `texte: null` et **l'original est affiché** ; sa `proposition`
+  reste dans le fichier pour qu'on puisse juger. Le garde-fou a ses propres
+  tests, dont trois cas d'invention réels.
+- **Le fichier se corrige à la main.** Réécrivez un `texte`, il est servi tel
+  quel ; remettez-le à `null`, l'original revient. C'est ce qui permet de
+  livrer à Givaudan une sortie dont chaque phrase a été relue par un humain.
+- **La fonctionnalité est additive.** Tant que le script n'a pas tourné, le
+  fichier est vide et l'écran affiche exactement ce qu'il affichait avant.
+  `mieuxDit()` ne peut pas faire disparaître de texte, et c'est testé.
+
+Ce que le script ne touche pas : les vocabulaires fermés ci-dessus. Payer un
+modèle pour faire moins bien qu'une table de six entrées n'aurait pas de sens.
+
+### La veille marché
+
+GOR travaillait sur un portefeuille fermé : 20 clients, des signaux internes.
+La vue **Veille marché** regarde dehors — des entreprises qui ne sont pas
+clientes, repérées dans des sources publiques.
+
+Trois règles, qui viennent toutes du même constat : en externe, la crédibilité
+est beaucoup plus fragile qu'en interne.
+
+- **Aucun signal sans lien.** Chaque élément porte sa source, sa date et son
+  adresse, et le lien s'ouvre sur la page qui l'a publié. Un prospect qu'on ne
+  peut pas vérifier n'est pas un prospect.
+- **Aucune donnée personnelle.** Uniquement de l'information d'entreprise,
+  jamais un profil ni une publication de personne. C'est aussi ce qui rend le
+  filtre juridique de Givaudan simple à appliquer.
+- **Ce qui est écarté est montré.** Les fournisseurs d'ingrédients sont des
+  concurrents : ils sont **disqualifiés, pas pénalisés** — aucun barème ne doit
+  pouvoir faire remonter Cargill ou Ingredion comme prospect. Et le portefeuille
+  est dédoublonné, par le nom comme par le groupe.
+
+Les questions d'un premier contact sont dans `lib/approche.ts`, séparées de
+celles du portefeuille : un premier appel ne creuse pas un besoin, il valide un
+signal, trouve qui décide et obtient la suite.
+
+Le jeu de données de `data/json/prospects.json` est curé à la main, mais
+**réel** : vraies entreprises, vraies annonces, vraies dates, liens qui
+s'ouvrent. L'ingestion automatique par flux de presse et flux réglementaires se
+branche sur le même modèle. Voir `docs/adr/0009-veille-marche.md`.
 
 ### Pendant le rendez-vous
 

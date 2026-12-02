@@ -2,7 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Check, CircleAlert, Loader2 } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  CircleAlert,
+  CircleSlash,
+  Clock,
+  Loader2,
+} from 'lucide-react';
 import { PERTINENCE_LABEL } from '@/lib/pistes';
 import {
   STATUT_CLASS,
@@ -280,15 +287,22 @@ export default function PisteDecision({
             <button
               type="button"
               onClick={() => setStatut(pisteId, 'mis_de_cote')}
-              className="rounded-full bg-white px-3 py-1.5 text-[12px] text-[#667085] transition-colors hover:text-[#172033]"
+              // Les trois décisions se ressemblaient toutes, alors qu'elles
+              // n'ont pas la même portée. Mettre de côté est une pause : un
+              // ambre discret. Écarter ferme le sujet : un rouge léger, assez
+              // pour qu'on sache ce qu'on clique, pas assez pour alarmer —
+              // rien n'est supprimé et tout revient de l'historique.
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-[12px] font-medium text-amber-800 transition-colors hover:bg-amber-100"
             >
+              <Clock size={13} />
               Mettre de côté
             </button>
             <button
               type="button"
               onClick={() => setStatut(pisteId, 'ecarte')}
-              className="rounded-full bg-white px-3 py-1.5 text-[12px] text-[#667085] transition-colors hover:text-[#172033]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1.5 text-[12px] font-medium text-rose-800 transition-colors hover:bg-rose-100"
             >
+              <CircleSlash size={13} />
               Écarter
             </button>
           </motion.div>
