@@ -10,6 +10,7 @@ import {
   Layers,
   Radar,
 } from 'lucide-react';
+import RadarScope from '@/components/embed/RadarScope';
 import { markAnalysed } from '@/lib/embed-store';
 
 /**
@@ -144,46 +145,31 @@ export default function Analysis({
       aria-label="Analyse en cours"
       className="flex min-h-0 flex-1 flex-col bg-[#172033] text-white"
     >
-      <div className="flex min-h-0 flex-1 flex-col px-5 py-6 @5xl:px-8 @5xl:py-10">
-        <div className="mx-auto flex min-h-0 w-full max-w-[560px] flex-1 flex-col">
-          <div className="flex items-start gap-3">
-            <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-[#E6F03C]">
-              <Radar size={16} className="text-[#172033]" />
-              {done < steps.length && (
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-full ring-2 ring-[#E6F03C]"
-                  animate={{ opacity: [0.6, 0], scale: [1, 1.9] }}
-                  transition={{
-                    duration: 1.4,
-                    repeat: Infinity,
-                    ease: 'easeOut',
-                  }}
-                />
-              )}
-            </span>
-            <div className="min-w-0">
-              <p className="text-[15px] leading-snug font-medium text-balance @5xl:text-[17px]">
-                {done < steps.length
-                  ? 'Analyse de votre portefeuille'
-                  : 'Analyse terminée'}
-              </p>
-              <p className="mt-0.5 text-[12px] leading-relaxed text-white/55 @5xl:text-[13px]">
-                GOR lit vos comptes, croise les signaux et ne garde que ce qui
-                tient.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={skip}
-              className="ml-auto shrink-0 rounded-full px-2.5 py-1 text-[12px] text-white/50 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              Passer
-            </button>
+      <div className="flex min-h-0 flex-1 flex-col px-5 py-4 @5xl:px-8 @5xl:py-10">
+        <div className="relative mx-auto flex min-h-0 w-full max-w-[560px] flex-1 flex-col">
+          <button
+            type="button"
+            onClick={skip}
+            className="absolute top-0 right-0 z-10 shrink-0 rounded-full px-2.5 py-1 text-[12px] text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            Passer
+          </button>
+
+          <div className="flex shrink-0 flex-col items-center text-center">
+            <RadarScope found={done} finished={done >= steps.length} />
+            <p className="mt-2.5 text-[15px] leading-snug font-medium text-balance @5xl:mt-4 @5xl:text-[17px]">
+              {done < steps.length
+                ? 'Analyse de votre portefeuille'
+                : 'Analyse terminée'}
+            </p>
+            <p className="mt-0.5 text-[12px] leading-relaxed text-white/55 @5xl:text-[13px]">
+              GOR lit vos comptes, croise les signaux et ne garde que ce qui
+              tient.
+            </p>
           </div>
 
           <div
-            className="mt-4 h-0.5 shrink-0 overflow-hidden rounded-full bg-white/10"
+            className="mt-3 h-0.5 shrink-0 overflow-hidden rounded-full bg-white/10 @5xl:mt-4"
             role="progressbar"
             aria-valuenow={progress}
             aria-valuemin={0}
@@ -196,7 +182,7 @@ export default function Analysis({
             />
           </div>
 
-          <ol className="defilement-clair mt-4 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain">
+          <ol className="defilement-clair mt-3 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain @5xl:mt-4 @5xl:gap-1.5">
             {steps.map((step, index) => {
               const state =
                 index < done ? 'done' : index === done ? 'running' : 'waiting';
@@ -210,7 +196,7 @@ export default function Analysis({
                     duration: 0.3,
                     delay: reduced ? 0 : index * 0.05,
                   }}
-                  className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 transition-colors ${
+                  className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 transition-colors @5xl:py-2.5 ${
                     state === 'running' ? 'bg-white/10' : 'bg-white/[0.04]'
                   }`}
                 >
