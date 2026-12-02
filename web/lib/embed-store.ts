@@ -71,6 +71,10 @@ interface State {
   pendant: string | null;
   /** Le prospect ouvert, ou `null`. Veille marché, hors portefeuille. */
   prospect: string | null;
+  /** L'opportunité endormie qu'on cherche à réveiller, ou `null`. */
+  deblocage: string | null;
+  /** L'écran d'explication est-il ouvert ? */
+  aide: boolean;
 }
 
 const KEY = 'gor:etat';
@@ -84,6 +88,8 @@ const EMPTY: State = {
   debrief: null,
   pendant: null,
   prospect: null,
+  deblocage: null,
+  aide: false,
 };
 
 let state: State = EMPTY;
@@ -181,6 +187,7 @@ export function goTo(vue: Vue) {
     debrief: null,
     pendant: null,
     prospect: null,
+    deblocage: null,
   });
 }
 
@@ -193,6 +200,7 @@ export function openPiste(id: string) {
     debrief: null,
     pendant: null,
     prospect: null,
+    deblocage: null,
   });
 }
 
@@ -205,6 +213,7 @@ export function openPreparation(id: string) {
     debrief: null,
     pendant: null,
     prospect: null,
+    deblocage: null,
   });
 }
 
@@ -218,6 +227,7 @@ export function openDebrief(id: string) {
     debrief: id,
     pendant: null,
     prospect: null,
+    deblocage: null,
   });
 }
 
@@ -237,6 +247,7 @@ export function openPendant(id: string) {
     debrief: null,
     pendant: id,
     prospect: null,
+    deblocage: null,
   });
 }
 
@@ -254,7 +265,41 @@ export function openProspect(id: string) {
     debrief: null,
     pendant: null,
     prospect: id,
+    deblocage: null,
   });
+}
+
+/**
+ * L'écran de déblocage : une opportunité qui dort, et ce que le marché a
+ * changé depuis. C'est le pont dans l'autre sens — la veille au service du
+ * portefeuille.
+ */
+export function openDeblocage(opportunityId: string) {
+  write({
+    ...state,
+    vue: 'veille',
+    piste: null,
+    preparation: null,
+    debrief: null,
+    pendant: null,
+    prospect: null,
+    deblocage: opportunityId,
+  });
+}
+
+/**
+ * L'écran « à quoi sert cette plateforme ».
+ *
+ * Il se superpose à tout le reste sans rien effacer : on le referme et on
+ * retrouve exactement l'écran qu'on regardait. C'est pour ça que c'est un
+ * booléen à côté de la navigation, et pas une vue de plus.
+ */
+export function ouvrirAide() {
+  write({ ...state, aide: true });
+}
+
+export function fermerAide() {
+  write({ ...state, aide: false });
 }
 
 export function closeDetail() {
@@ -265,6 +310,7 @@ export function closeDetail() {
     debrief: null,
     pendant: null,
     prospect: null,
+    deblocage: null,
   });
 }
 

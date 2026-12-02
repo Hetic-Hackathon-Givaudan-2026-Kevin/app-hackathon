@@ -4,6 +4,8 @@ import { useState } from 'react';
 import {
   ArrowRight,
   Building2,
+  ExternalLink,
+  Lightbulb,
   CalendarClock,
   CalendarPlus,
   Check,
@@ -47,6 +49,7 @@ import {
   openPendant,
   openPiste,
 } from '@/lib/embed-store';
+import { besoinsDepuisOpportunite } from '@/lib/besoins';
 import { useMaintenant } from '@/lib/horloge';
 import { getPisteOfOpportunity } from '@/lib/pistes';
 import { mieuxDit } from '@/lib/reformulations';
@@ -403,6 +406,9 @@ export default function PreparationDetail({
   const detail = getOpportunityDetail(opportunityId);
   const opportunity = detail?.opportunity;
   const piste = getPisteOfOpportunity(opportunityId);
+  // Les sujets voisins : une deuxième affaire commence souvent là.
+  const besoins = besoinsDepuisOpportunite(opportunityId);
+
   const attention = [
     ...(context.blocker
       ? [mieuxDit(`blocker:${opportunityId}`, context.blocker)]
@@ -611,8 +617,63 @@ export default function PreparationDetail({
           </Block>
         )}
 
+        {besoins.length > 0 && (
+          <Block
+            step={6}
+            icon={Lightbulb}
+            title="Ce client pourrait aussi avoir besoin de…"
+            sousTitre="Des sujets que le CRM n’a pas encore détectés, mais qui découlent de ceux qu’il a. Une deuxième affaire commence souvent là."
+          >
+            <ul className="flex flex-col gap-2">
+              {besoins.map((besoin) => (
+                <li
+                  key={besoin.categorie}
+                  className="rounded-xl bg-white p-3.5"
+                >
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="rounded-full bg-[#172033] px-2 py-0.5 text-[11px] font-medium text-white">
+                      {besoin.categorie}
+                    </span>
+                    <span className="text-[11px] text-[#9aa3b2]">
+                      découle de « {besoin.depuis.title} »
+                    </span>
+                  </p>
+
+                  <p className="mt-2 text-[13px] leading-relaxed">
+                    {besoin.parceQue}
+                  </p>
+
+                  <p className="mt-2.5 text-[13px] leading-relaxed">
+                    <span className="font-medium">
+                      La question qui l’ouvre.
+                    </span>{' '}
+                    {besoin.question}
+                  </p>
+
+                  {besoin.appui && (
+                    <a
+                      href={besoin.appui.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
+                    >
+                      <ExternalLink size={11} />
+                      Le marché va dans ce sens · {besoin.appui.source}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 px-1 text-[11px] leading-relaxed text-[#9aa3b2]">
+              Ce sont des conséquences techniques connues, pas des statistiques
+              : un édulcorant laisse une amertume, une protéine végétale laisse
+              une note de pois. À confirmer avec le client comme tout le reste.
+            </p>
+          </Block>
+        )}
+
         <Block
-          step={6}
+          step={besoins.length > 0 ? 7 : 6}
           icon={Compass}
           title="Par où commencer"
           sousTitre="Une façon d’ouvrir l’échange, à adapter à ce que vous connaissez du client."

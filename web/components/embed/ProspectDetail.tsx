@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  ArrowRight,
+  BadgeCheck,
   Building2,
   CircleAlert,
   Compass,
@@ -11,11 +13,13 @@ import {
 } from 'lucide-react';
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import CopyPreparation from '@/components/embed/CopyPreparation';
-import { closeDetail } from '@/lib/embed-store';
-import { dateLongue } from '@/lib/phrases';
+import { closeDetail, openPreparation } from '@/lib/embed-store';
+import { dateLongue, datesEnLettres } from '@/lib/phrases';
 import { PERTINENCE_LABEL } from '@/lib/pistes';
 import { getProspect } from '@/lib/prospects';
 import { objectifDApproche, questionsDApproche } from '@/lib/approche';
+import { referencesPour } from '@/lib/ponts';
+import { PREUVE_LABEL, argumentsDeVente } from '@/lib/arguments';
 
 function Heading({
   step,
@@ -70,6 +74,9 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
   if (!prospect) return null;
 
   const questions = questionsDApproche(prospect);
+  // Le pont avec le portefeuille : ce que la maison a déjà livré sur ce sujet.
+  const references = referencesPour(prospect.theme);
+  const argumentaire = argumentsDeVente(prospect);
 
   const pressePapier = [
     `${prospect.company}${prospect.group ? ` (${prospect.group})` : ''} — ${prospect.country}`,
@@ -187,6 +194,82 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
         <section>
           <Heading
             step={3}
+            icon={BadgeCheck}
+            title="Vos arguments pour le convertir"
+            sousTitre="Les questions servent à comprendre, ceux-ci servent à convaincre. Chacun porte sa preuve et l’objection auquel il répond."
+          />
+          <ul className="mt-2 flex flex-col gap-2">
+            {argumentaire.map((argument) => (
+              <li key={argument.titre} className="rounded-xl bg-white p-3.5">
+                <p className="text-[14px] leading-snug font-medium @5xl:text-[15px]">
+                  {argument.titre}
+                </p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[#667085]">
+                  {argument.detail}
+                </p>
+
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-full bg-[#E6F03C] px-2 py-0.5 text-[11px] font-medium text-[#172033]">
+                    {PREUVE_LABEL[argument.preuve.nature]}
+                  </span>
+
+                  {(argument.preuve.nature === 'leur_annonce' ||
+                    argument.preuve.nature === 'marche') && (
+                    <a
+                      href={argument.preuve.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
+                    >
+                      <ExternalLink size={11} />
+                      {argument.preuve.source}
+                    </a>
+                  )}
+
+                  {argument.preuve.nature === 'deja_fait' && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openPreparation(
+                          (argument.preuve as { opportunityId: string })
+                            .opportunityId,
+                        )
+                      }
+                      className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
+                    >
+                      <Building2 size={11} />
+                      Voir ce dossier
+                      <ArrowRight size={11} />
+                    </button>
+                  )}
+                </div>
+
+                {(argument.preuve.nature === 'leur_annonce' ||
+                  argument.preuve.nature === 'marche' ||
+                  argument.preuve.nature === 'deja_fait') && (
+                  <p className="mt-2 border-l-2 border-[#E6F03C] pl-2.5 text-[12px] leading-relaxed text-[#667085]">
+                    {datesEnLettres(argument.preuve.texte)}
+                  </p>
+                )}
+
+                <p className="mt-2.5 text-[12px] leading-relaxed text-[#9aa3b2]">
+                  Répond à {argument.objection}
+                </p>
+              </li>
+            ))}
+          </ul>
+          {references.length > 0 && (
+            <p className="mt-2 px-1 text-[11px] leading-relaxed text-[#9aa3b2]">
+              Les références internes servent à savoir que la maison sait faire,
+              pas à citer un nom : ne nommez pas un client à un prospect sans
+              son accord.
+            </p>
+          )}
+        </section>
+
+        <section>
+          <Heading
+            step={4}
             icon={MessagesSquare}
             title="Les 3 questions du premier appel"
             sousTitre="Un premier contact ne vend pas : il valide le signal, trouve qui décide, et obtient la suite."
@@ -227,7 +310,7 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
 
         <section>
           <Heading
-            step={4}
+            step={5}
             icon={Compass}
             title="Par où commencer"
             sousTitre="Le moment et l’angle, pas un script."

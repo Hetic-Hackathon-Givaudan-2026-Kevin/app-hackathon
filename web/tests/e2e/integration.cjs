@@ -208,6 +208,32 @@ const a = (condition, message) => {
     'agrandi : ce que GOR n_a pas remonté est dit aussi',
   );
 
+  // --- à quoi sert la plateforme ------------------------------------------
+  // La question que se pose tout le monde en découvrant l_outil doit être là
+  // où on la cherche : à côté du nom.
+  await panel.locator('button:has-text("À quoi ça sert")').click();
+  await panel.locator('text=À quoi sert Opportunity Radar').waitFor();
+  for (const section of [
+    'Les cinq moments',
+    'Ce qu’il y a dans le moteur',
+    'Ce que GOR s’interdit',
+  ]) {
+    a(
+      (await panel.locator('text=' + section).count()) >= 1,
+      'aide : section « ' + section + ' »',
+    );
+  }
+  a(
+    (await panel.locator('text=/aucune donnée personnelle/i').count()) >= 1,
+    'aide : les garanties sont écrites, pas sous-entendues',
+  );
+  await panel.locator('[aria-label="Fermer l’explication"]').click();
+  await page.waitForTimeout(300);
+  a(
+    (await panel.locator('text=À quoi sert Opportunity Radar').count()) === 0,
+    'aide : se referme et rend l_écran qu_on regardait',
+  );
+
   // --- la fiche d_une piste, en quatre sections ---------------------------
   await aside.locator('ul > li button').first().click();
   await panel.locator('text=Ce que vous en faites').first().waitFor();
@@ -287,6 +313,20 @@ const a = (condition, message) => {
   a(
     (await panel.locator('text=À repartir avec :').count()) >= 1,
     'préparation : chaque question dit ce qu_il faut en rapporter',
+  );
+  a(
+    (await panel
+      .locator('text=Ce client pourrait aussi avoir besoin de')
+      .count()) === 1,
+    'préparation : les besoins voisins sont proposés, avec leur conséquence',
+  );
+  a(
+    (await panel.locator('text=La question qui l’ouvre.').count()) >= 1,
+    'préparation : chaque besoin voisin donne la question qui l_ouvre',
+  );
+  a(
+    (await panel.locator('text=/pas des statistiques/').count()) === 1,
+    'préparation : la nature des règles métier est assumée, pas maquillée',
   );
   a(
     (await panel.locator('text=Pourquoi cette question :').count()) >= 1,
@@ -438,6 +478,66 @@ const a = (condition, message) => {
   a(
     (await panel.locator('text=/aucune donnée personnelle/i').count()) === 1,
     'veille : l_absence de donnée personnelle est affirmée à l_écran',
+  );
+
+  // --- les deux ponts entre le portefeuille et la veille --------------------
+  // C_est ce qui transforme deux fonctionnalités en un outil : le portefeuille
+  // sert la prospection, et la prospection ressert le portefeuille.
+  a(
+    (await panel.locator('text=Vos arguments pour le convertir').count()) === 1,
+    'prospect : des arguments de vente, pas seulement des questions',
+  );
+  // Un argument sans preuve se retourne contre celui qui le porte : chacun
+  // porte son étiquette d_origine et l_objection qu_il désamorce.
+  a(
+    (await panel.locator('text=Ils l’ont annoncé').count()) >= 1,
+    'prospect : le premier argument s_appuie sur leur propre annonce',
+  );
+  a(
+    (await panel.locator('text=/Répond à «/').count()) >= 2,
+    'prospect : chaque argument nomme l_objection à laquelle il répond',
+  );
+  a(
+    (await panel.locator('text=Déjà livré').count()) === 1,
+    'pont 1 : un argument s_appuie sur ce que la maison a déjà livré',
+  );
+  a(
+    (await panel
+      .locator('text=/ne nommez pas un client à un prospect/')
+      .count()) === 1,
+    'pont 1 : la confidentialité des clients est rappelée',
+  );
+
+  const dormantes = aside.locator('button:has-text("Sans nouvelle depuis")');
+  a(
+    (await dormantes.count()) >= 1,
+    'pont 2 : les opportunités qui dorment sont listées dans la veille',
+  );
+
+  await dormantes.first().click();
+  await panel.locator('text=Où ça s’est arrêté').first().waitFor();
+  for (const section of [
+    'Où ça s’est arrêté',
+    'Ce qui a changé dehors',
+    'Pourquoi les rappeler maintenant',
+  ]) {
+    a(
+      (await panel.locator('text=' + section).count()) >= 1,
+      'pont 2 : section « ' + section + ' »',
+    );
+  }
+  a(
+    (await panel.locator('text=/le marché a bougé/').count()) === 1,
+    'pont 2 : l_angle de rappel relie le blocage interne et le fait public',
+  );
+  a(
+    (await panel.locator('a[target="_blank"][href^="https://"]').count()) >= 1,
+    'pont 2 : le fait public est consultable, pas affirmé',
+  );
+  a(
+    (await panel.locator('button:has-text("Préparer le rappel")').count()) ===
+      1,
+    'pont 2 : on enchaîne sur la préparation du rappel',
   );
 
   // Et on revient au portefeuille sans rien casser.

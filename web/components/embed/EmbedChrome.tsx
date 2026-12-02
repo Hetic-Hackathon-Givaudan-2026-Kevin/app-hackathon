@@ -9,6 +9,8 @@ import DebriefScreen from '@/components/embed/DebriefScreen';
 import ListScreen from '@/components/embed/ListScreen';
 import PendantScreen from '@/components/embed/PendantScreen';
 import ProspectDetail from '@/components/embed/ProspectDetail';
+import DeblocageDetail from '@/components/embed/DeblocageDetail';
+import AideScreen from '@/components/embed/AideScreen';
 import PisteDetail from '@/components/embed/PisteDetail';
 import PreparationDetail from '@/components/embed/PreparationDetail';
 import ViewList from '@/components/embed/ViewList';
@@ -197,17 +199,21 @@ export default function EmbedChrome() {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={
-                    state.prospect
-                      ? `prospect:${state.prospect}`
-                      : state.pendant
-                        ? `pendant:${state.pendant}`
-                        : state.debrief
-                          ? `debrief:${state.debrief}`
-                          : state.piste
-                            ? `piste:${state.piste}`
-                            : state.preparation
-                              ? `preparation:${state.preparation}`
-                              : `liste:${state.vue}`
+                    state.aide
+                      ? 'aide'
+                      : state.deblocage
+                        ? `deblocage:${state.deblocage}`
+                        : state.prospect
+                          ? `prospect:${state.prospect}`
+                          : state.pendant
+                            ? `pendant:${state.pendant}`
+                            : state.debrief
+                              ? `debrief:${state.debrief}`
+                              : state.piste
+                                ? `piste:${state.piste}`
+                                : state.preparation
+                                  ? `preparation:${state.preparation}`
+                                  : `liste:${state.vue}`
                   }
                   initial={reduced ? false : { opacity: 0, x: 8 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -215,7 +221,11 @@ export default function EmbedChrome() {
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className="flex min-h-0 min-w-0 flex-1 flex-col"
                 >
-                  {state.prospect ? (
+                  {state.aide ? (
+                    <AideScreen />
+                  ) : state.deblocage ? (
+                    <DeblocageDetail opportunityId={state.deblocage} />
+                  ) : state.prospect ? (
                     <ProspectDetail prospectId={state.prospect} />
                   ) : state.pendant ? (
                     <PendantScreen preparationId={state.pendant} />

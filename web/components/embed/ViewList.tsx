@@ -2,13 +2,15 @@
 
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { Moon } from 'lucide-react';
 import EmbedRail from '@/components/embed/EmbedRail';
 import PisteCard from '@/components/embed/PisteCard';
 import ProspectCard from '@/components/embed/ProspectCard';
-import { statutOf, useGorState } from '@/lib/embed-store';
+import { openDeblocage, statutOf, useGorState } from '@/lib/embed-store';
 import type { PisteSummary } from '@/lib/embed';
 import type { RailItem } from '@/components/embed/EmbedRail';
 import { RAISON_ECART, getEcartes, getProspects } from '@/lib/prospects';
+import { situationsBloquees } from '@/lib/ponts';
 
 /**
  * La liste de la vue courante.
@@ -74,6 +76,7 @@ export default function ViewList({ data }: { data: ViewData }) {
   if (view === 'veille') {
     const prospects = getProspects();
     const ecartes = getEcartes();
+    const dormantes = situationsBloquees();
 
     return (
       <>
@@ -87,6 +90,59 @@ export default function ViewList({ data }: { data: ViewData }) {
               </motion.li>
             ))}
           </ul>
+        )}
+
+        {dormantes.length > 0 && (
+          <div className="mt-4">
+            <h3 className="mb-1.5 flex items-center gap-1.5 px-0.5 text-[12px] font-medium">
+              <Moon size={12} />
+              Ce que le marché change chez vos clients
+            </h3>
+            <p className="mb-2 px-0.5 text-[11px] leading-relaxed text-[#667085]">
+              Des opportunités qui dorment, et un fait public qui donne une
+              raison de rappeler.
+            </p>
+            <ul className="flex flex-col gap-1.5">
+              {dormantes.map((situation, index) => (
+                <motion.li
+                  key={situation.opportunityId}
+                  {...appear(prospects.length + index)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => openDeblocage(situation.opportunityId)}
+                    className={`block w-full rounded-xl p-3 text-left transition-colors ${
+                      state.deblocage === situation.opportunityId
+                        ? 'bg-[#172033] text-white'
+                        : 'bg-[#f4f4f4] hover:bg-white'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                        state.deblocage === situation.opportunityId
+                          ? 'bg-white/15 text-white'
+                          : 'bg-amber-100 text-amber-800'
+                      }`}
+                    >
+                      Sans nouvelle depuis {situation.moisSansSignal} mois
+                    </span>
+                    <p className="mt-1.5 text-[14px] leading-snug font-medium">
+                      {situation.clientName}
+                    </p>
+                    <p
+                      className={`mt-0.5 text-[12px] leading-relaxed ${
+                        state.deblocage === situation.opportunityId
+                          ? 'text-white/70'
+                          : 'text-[#667085]'
+                      }`}
+                    >
+                      {situation.title}
+                    </p>
+                  </button>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
         )}
 
         {ecartes.length > 0 && (
