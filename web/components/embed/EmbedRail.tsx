@@ -1,8 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { openPreparation, useGorState } from '@/lib/embed-store';
 
 export interface RailItem {
   id: string;
@@ -29,23 +28,24 @@ const DOT: Record<string, string> = {
  * gauche quand il s'agrandit : le même composant, deux rôles, donc aucune
  * divergence possible entre les deux états.
  *
- * `usePathname` plutôt qu'une prop : la liste vit dans la mise en page, qui ne
- * reçoit pas les paramètres de la route enfant.
+ * La préparation ouverte se lit dans l'état du volet : depuis le retrait de
+ * l'iframe, il n'y a plus d'URL propre au volet où l'inscrire.
  */
 export default function EmbedRail({ items }: { items: RailItem[] }) {
-  const pathname = usePathname();
+  const { preparation } = useGorState();
 
   return (
     <ul className="flex flex-col gap-1.5">
       {items.map((item) => {
-        const active = pathname === `/embed/preparation/${item.id}`;
+        const active = preparation === item.id;
 
         return (
           <li key={item.id}>
-            <Link
-              href={`/embed/preparation/${item.id}`}
-              aria-current={active ? 'page' : undefined}
-              className={`group block rounded-xl p-3 transition-colors ${
+            <button
+              type="button"
+              onClick={() => openPreparation(item.id)}
+              aria-current={active ? 'true' : undefined}
+              className={`group block w-full rounded-xl p-3 text-left transition-colors ${
                 active
                   ? 'bg-[#172033] text-white'
                   : 'bg-[#f4f4f4] hover:bg-white'
@@ -111,7 +111,7 @@ export default function EmbedRail({ items }: { items: RailItem[] }) {
                   </span>
                 )}
               </div>
-            </Link>
+            </button>
           </li>
         );
       })}

@@ -1,23 +1,14 @@
 import type { NextConfig } from 'next';
 
 /**
- * Qui a le droit de nous mettre dans une iframe.
+ * Les en-têtes de sécurité.
  *
- * Le piège classique : pour être affichable dans un CRM, on désactive les
- * protections, et n'importe quel site peut alors nous cadrer et détourner les
- * clics de l'utilisateur. On nomme donc les hôtes au lieu d'ouvrir à tous.
- *
- * `GOR_FRAME_ANCESTORS` permet d'ajouter le domaine Salesforce de
- * l'organisation — chaque org a le sien — sans redéployer le code.
+ * `frame-ancestors 'self'` : personne d'autre que nous ne peut nous cadrer.
+ * Le volet vivait dans une iframe et il fallait alors nommer les domaines
+ * Salesforce autorisés ; il est maintenant monté dans la page, donc la
+ * politique peut redevenir stricte. C'est une protection contre le
+ * détournement de clics, et elle ne coûte plus rien.
  */
-const FRAME_ANCESTORS = [
-  "'self'",
-  'https://*.force.com',
-  'https://*.salesforce.com',
-  'https://*.lightning.force.com',
-  ...(process.env.GOR_FRAME_ANCESTORS?.split(/\s+/).filter(Boolean) ?? []),
-].join(' ');
-
 const nextConfig: NextConfig = {
   /**
    * La sortie autonome, uniquement pour l'image Docker.
@@ -41,13 +32,19 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: `frame-ancestors ${FRAME_ANCESTORS}`,
+            value: "frame-ancestors 'self'",
           },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
+            // `microphone=(self)` et non `microphone=()` : avec la liste
+            // vide, le navigateur refuse l'accès au micro **sans jamais
+            // afficher la demande de permission**, et la dictée du débrief
+            // est morte avant d'avoir commencé. On ouvre donc le micro à
+            // notre propre origine, et à elle seule. La caméra et la
+            // géolocalisation restent fermées : on ne s'en sert pas.
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
+            value: 'camera=(), microphone=(self), geolocation=()',
           },
         ],
       },

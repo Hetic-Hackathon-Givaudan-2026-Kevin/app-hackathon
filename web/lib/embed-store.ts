@@ -11,7 +11,15 @@ import { useSyncExternalStore } from 'react';
  *    charge, mis de côté, écarté. C'est un statut *par commercial*, donc un
  *    état de session, pas une donnée du dépôt ;
  * 2. **les clients sélectionnés** pour une piste prise en charge (§9), car
- *    la sélection ne doit jamais être automatique.
+ *    la sélection ne doit jamais être automatique ;
+ * 3. **où l'on se trouve dans le volet** — la vue affichée, la piste ouverte,
+ *    la préparation ouverte.
+ *
+ * Le troisième point mérite une explication. Le volet naviguait par URL, du
+ * temps où il vivait dans une iframe : il avait sa propre barre d'adresse,
+ * invisible mais bien réelle. Maintenant qu'il est monté dans la page du CRM,
+ * une URL le ferait quitter — cliquer sur une piste déchargerait le tableau
+ * de bord derrière. La navigation est donc un état, et le CRM garde sa page.
  *
  * Un magasin au niveau du module plutôt qu'un `useState` dans un contexte :
  * la liste, la fiche et la barre de navigation lisent le même objet sans
@@ -42,16 +50,35 @@ export const STATUT_CLASS: Record<Statut, string> = {
   ecarte: 'bg-slate-100 text-slate-500',
 };
 
+/** Les trois vues du volet (§5.4). */
+export type Vue = 'explorer' | 'preparations' | 'historique';
+
 interface State {
   statuts: Record<string, Statut>;
   /** Clients retenus par piste, identifiés par leur opportunité. */
   selection: Record<string, string[]>;
   /** L'analyse a-t-elle déjà été jouée dans cette session ? */
   analysed: boolean;
+  vue: Vue;
+  /** La piste ouverte, ou `null` pour la liste. */
+  piste: string | null;
+  /** La préparation ouverte, ou `null`. */
+  preparation: string | null;
+  /** Le débrief ouvert, ou `null`. Un débrief porte le même identifiant que
+   *  sa préparation : un rendez-vous, un débrief. */
+  debrief: string | null;
 }
 
 const KEY = 'gor:etat';
-const EMPTY: State = { statuts: {}, selection: {}, analysed: false };
+const EMPTY: State = {
+  statuts: {},
+  selection: {},
+  analysed: false,
+  vue: 'explorer',
+  piste: null,
+  preparation: null,
+  debrief: null,
+};
 
 let state: State = EMPTY;
 let hydrated = false;
@@ -67,9 +94,9 @@ function read(): State {
     // aussi ce qui se passerait vraiment — le calcul est refait sur les
     // données du jour.
     return {
+      ...EMPTY,
       statuts: parsed.statuts ?? {},
       selection: parsed.selection ?? {},
-      analysed: false,
     };
   } catch {
     return EMPTY;
@@ -135,9 +162,53 @@ export function replayAnalysis() {
   write({ ...state, analysed: false });
 }
 
+/**
+ * Aller à une vue. Ouvrir une vue referme ce qui était ouvert : on ne revient
+ * pas sur une fiche de piste en cliquant « Mes préparations ».
+ */
+export function goTo(vue: Vue) {
+  write({ ...state, vue, piste: null, preparation: null, debrief: null });
+}
+
+export function openPiste(id: string) {
+  write({
+    ...state,
+    vue: 'explorer',
+    piste: id,
+    preparation: null,
+    debrief: null,
+  });
+}
+
+export function openPreparation(id: string) {
+  write({
+    ...state,
+    vue: 'preparations',
+    piste: null,
+    preparation: id,
+    debrief: null,
+  });
+}
+
+/** Le débrief d'après rendez-vous. */
+export function openDebrief(id: string) {
+  write({
+    ...state,
+    vue: 'preparations',
+    piste: null,
+    preparation: null,
+    debrief: id,
+  });
+}
+
+/** Revenir à la liste de la vue courante. */
+export function closeDetail() {
+  write({ ...state, piste: null, preparation: null, debrief: null });
+}
+
 /** Pour la démonstration : tout remettre à zéro et rejouer l'analyse. */
 export function resetAll() {
-  write({ statuts: {}, selection: {}, analysed: false });
+  write({ ...EMPTY });
 }
 
 export function statutOf(state: State, pisteId: string): Statut {

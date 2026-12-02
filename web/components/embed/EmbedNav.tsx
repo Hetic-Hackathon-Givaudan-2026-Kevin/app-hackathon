@@ -1,9 +1,8 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { Archive, BriefcaseBusiness, Radar } from 'lucide-react';
-import { statutOf, useGorState } from '@/lib/embed-store';
+import { goTo, statutOf, useGorState } from '@/lib/embed-store';
+import type { Vue } from '@/lib/embed-store';
 import type { PisteSummary } from '@/lib/embed';
 
 /**
@@ -27,28 +26,25 @@ export interface NavCounts {
 
 const VIEWS = [
   {
-    href: '/embed',
+    key: 'explorer' as Vue,
     icon: Radar,
     label: 'Pistes à explorer',
     short: 'Pistes',
-    hint: 'Nouvelles pistes et pistes disponibles',
-    key: 'explorer' as const,
+    hint: 'Ce que GOR a trouvé',
   },
   {
-    href: '/embed/preparations',
+    key: 'preparations' as Vue,
     icon: BriefcaseBusiness,
     label: 'Mes préparations',
     short: 'Préparations',
-    hint: 'Pistes prises en charge et préparations générées',
-    key: 'preparations' as const,
+    hint: 'Vos rendez-vous à préparer',
   },
   {
-    href: '/embed/historique',
+    key: 'historique' as Vue,
     icon: Archive,
     label: 'Historique',
     short: 'Historique',
-    hint: 'Pistes mises de côté et écartées',
-    key: 'historique' as const,
+    hint: 'Ce que vous avez écarté',
   },
 ];
 
@@ -86,17 +82,9 @@ export default function EmbedNav({
   counts: NavCounts;
   variant: 'compact' | 'full';
 }) {
-  const pathname = usePathname();
-
   // Une vue reste active pendant qu'on consulte ce qu'elle contient : la
   // fiche d'une piste appartient aux pistes, une préparation aux préparations.
-  const activeHref = pathname.startsWith('/embed/preparations')
-    ? '/embed/preparations'
-    : pathname.startsWith('/embed/historique')
-      ? '/embed/historique'
-      : pathname.startsWith('/embed/preparation/')
-        ? '/embed/preparations'
-        : '/embed';
+  const { vue } = useGorState();
 
   if (variant === 'compact') {
     return (
@@ -105,13 +93,14 @@ export default function EmbedNav({
         className="flex gap-1 rounded-full bg-black/5 p-0.5"
       >
         {VIEWS.map((view) => {
-          const active = activeHref === view.href;
+          const active = vue === view.key;
           const count = counts[view.key];
 
           return (
-            <Link
-              key={view.href}
-              href={view.href}
+            <button
+              key={view.key}
+              type="button"
+              onClick={() => goTo(view.key)}
               aria-current={active ? 'page' : undefined}
               className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-[12px] font-medium transition-colors ${
                 active
@@ -130,7 +119,7 @@ export default function EmbedNav({
                   {count}
                 </span>
               )}
-            </Link>
+            </button>
           );
         })}
       </nav>
@@ -140,15 +129,16 @@ export default function EmbedNav({
   return (
     <nav aria-label="Vues de GOR" className="flex flex-col gap-0.5">
       {VIEWS.map((view) => {
-        const active = activeHref === view.href;
+        const active = vue === view.key;
         const count = counts[view.key];
 
         return (
-          <Link
-            key={view.href}
-            href={view.href}
+          <button
+            key={view.key}
+            type="button"
+            onClick={() => goTo(view.key)}
             aria-current={active ? 'page' : undefined}
-            className={`flex items-start gap-2.5 rounded-xl px-2.5 py-2 transition-colors ${
+            className={`flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${
               active ? 'bg-white' : 'hover:bg-white/60'
             }`}
           >
@@ -183,7 +173,7 @@ export default function EmbedNav({
                 {view.hint}
               </span>
             </span>
-          </Link>
+          </button>
         );
       })}
     </nav>

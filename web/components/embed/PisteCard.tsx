@@ -1,12 +1,11 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { ArrowRight, Users } from 'lucide-react';
 import { PERTINENCE_LABEL, SOLIDITY_LABEL } from '@/lib/pistes';
 import {
   STATUT_CLASS,
   STATUT_LABEL,
+  openPiste,
   statutOf,
   useGorState,
 } from '@/lib/embed-store';
@@ -30,24 +29,31 @@ const PERTINENCE_CLASS: Record<string, string> = {
   faible: 'bg-black/5 text-[#667085]',
 };
 
+/**
+ * La solidité ne crie que quand elle est mauvaise.
+ *
+ * Mettre « preuves solides » en vert attire l'œil sur une information qui ne
+ * demande aucune décision. Ce qui mérite d'être vu, c'est l'inverse : une
+ * piste séduisante mais mal étayée. Le reste reste gris.
+ */
 const SOLIDITY_CLASS: Record<string, string> = {
-  solide: 'text-emerald-700',
-  partielle: 'text-amber-700',
-  faible: 'text-[#667085]',
+  solide: 'text-[#667085]',
+  partielle: 'text-[#667085]',
+  faible: 'text-amber-700',
 };
 
 export default function PisteCard({ piste }: { piste: PisteSummary }) {
   const state = useGorState();
-  const pathname = usePathname();
 
   const statut = statutOf(state, piste.id);
-  const active = pathname === `/embed/piste/${piste.id}`;
+  const active = state.piste === piste.id;
 
   return (
-    <Link
-      href={`/embed/piste/${piste.id}`}
-      aria-current={active ? 'page' : undefined}
-      className={`group block rounded-xl p-3 transition-colors ${
+    <button
+      type="button"
+      onClick={() => openPiste(piste.id)}
+      aria-current={active ? 'true' : undefined}
+      className={`group block w-full rounded-xl p-3 text-left transition-colors ${
         active ? 'bg-[#172033] text-white' : 'bg-[#f4f4f4] hover:bg-white'
       }`}
     >
@@ -123,6 +129,6 @@ export default function PisteCard({ piste }: { piste: PisteSummary }) {
           <span className="tabular-nums">Actualisé le {piste.updatedAt}</span>
         )}
       </div>
-    </Link>
+    </button>
   );
 }

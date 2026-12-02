@@ -1,6 +1,5 @@
-import { Suspense } from 'react';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+'use client';
+
 import {
   ArrowRight,
   CircleAlert,
@@ -11,21 +10,15 @@ import {
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import PisteDecision from '@/components/embed/PisteDecision';
 import { SOURCE_LABEL, confidenceLabel, formatDate } from '@/lib/crm';
+import { closeDetail, openPreparation } from '@/lib/embed-store';
 import {
   ORIGIN_LABEL,
   ORIGIN_SYSTEM,
   PERTINENCE_LABEL,
   SOLIDITY_LABEL,
   getPiste,
-  getPisteIds,
 } from '@/lib/pistes';
 import type { Origin, PisteEvidence } from '@/lib/pistes';
-
-type PageProps = { params: Promise<{ pisteId: string }> };
-
-export function generateStaticParams() {
-  return getPisteIds().map((pisteId) => ({ pisteId }));
-}
 
 const ORIGINS: Origin[] = ['historique', 'commercial', 'technique', 'marche'];
 
@@ -37,31 +30,6 @@ const EVIDENCE_BADGE: Record<string, { label: string; className: string }> = {
     className: 'bg-slate-100 text-slate-600',
   },
 };
-
-/** La coquille, servie immédiatement pendant que le détail arrive. */
-function PisteSkeleton() {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col" aria-hidden="true">
-      <div className="shrink-0 animate-pulse border-b border-black/5 bg-[#f4f4f4] px-4 py-3 lg:px-6">
-        <div className="h-3 w-24 rounded-full bg-black/5" />
-        <div className="mt-2 h-4 w-3/5 rounded-full bg-black/10" />
-        <div className="mt-2 h-3 w-2/5 rounded-full bg-black/5" />
-      </div>
-      <div className="flex animate-pulse flex-col gap-2 px-4 py-3 lg:px-6">
-        <div className="h-20 rounded-xl bg-[#f4f4f4]" />
-        <div className="h-20 rounded-xl bg-[#f4f4f4]" />
-      </div>
-    </div>
-  );
-}
-
-export default function PistePage({ params }: PageProps) {
-  return (
-    <Suspense fallback={<PisteSkeleton />}>
-      <PisteContent params={params} />
-    </Suspense>
-  );
-}
 
 function Heading({
   step,
@@ -114,7 +82,7 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
  *
  * Quatre sections, dans l'ordre du document, parce que c'est l'ordre dans
  * lequel un commercial décide : **ce que c'est**, **sur quoi ça s'appuie**,
- * **qui c'est concerne**, **ce qu'il en fait**.
+ * **qui ça concerne**, **ce qu'il en fait**.
  *
  * La deuxième est la plus importante, et elle ne montre jamais un
  * raisonnement de modèle : elle montre les informations elles-mêmes, groupées
@@ -125,10 +93,9 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
  * sous les yeux pendant qu'on lit les clients et qu'on décide. Ancré, tout
  * s'empile dans l'ordre de lecture.
  */
-async function PisteContent({ params }: PageProps) {
-  const { pisteId } = await params;
+export default function PisteDetail({ pisteId }: { pisteId: string }) {
   const piste = getPiste(pisteId);
-  if (!piste) notFound();
+  if (!piste) return null;
 
   const facts = piste.evidence.filter(
     (item) => item.signal.evidence_type === 'fait',
@@ -139,7 +106,7 @@ async function PisteContent({ params }: PageProps) {
     <EmbedFrame
       title={piste.title}
       subtitle={piste.sectors.join(' · ')}
-      back={{ href: '/embed', label: 'Pistes à explorer' }}
+      back={{ label: 'Pistes à explorer', onBack: closeDetail }}
       pills={[
         {
           label: `Pertinence ${PERTINENCE_LABEL[piste.pertinence].toLowerCase()}`,
@@ -148,8 +115,8 @@ async function PisteContent({ params }: PageProps) {
         { label: `${piste.clients.length} clients concernés` },
       ]}
     >
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-6">
-        <div className="flex min-w-0 flex-col gap-4 lg:order-1">
+      <div className="grid gap-4 @5xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] @5xl:gap-6">
+        <div className="flex min-w-0 flex-col gap-4 @5xl:order-1">
           <section>
             <Heading step={1}>Comprendre l’opportunité</Heading>
             <div className="mt-2 rounded-xl bg-[#f4f4f4] p-3">
@@ -188,8 +155,7 @@ async function PisteContent({ params }: PageProps) {
               Les clients concernés
             </Heading>
             <p className="mt-1 text-[11px] leading-relaxed text-[#667085]">
-              Uniquement les comptes de votre portefeuille auxquels vous avez
-              accès.
+              Uniquement vos comptes.
             </p>
             <ul className="mt-2 flex flex-col gap-1.5">
               {piste.clients.map((client) => (
@@ -216,13 +182,14 @@ async function PisteContent({ params }: PageProps) {
                     {client.justification}
                   </p>
                   {client.hasPreparation && (
-                    <Link
-                      href={`/embed/preparation/${client.opportunityId}`}
+                    <button
+                      type="button"
+                      onClick={() => openPreparation(client.opportunityId)}
                       className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-[#172033] transition-opacity hover:opacity-70"
                     >
                       Voir la préparation
                       <ArrowRight size={12} />
-                    </Link>
+                    </button>
                   )}
                 </li>
               ))}
@@ -254,9 +221,8 @@ async function PisteContent({ params }: PageProps) {
                   {piste.approach}
                 </p>
                 <p className="mt-2 rounded-lg bg-white px-2.5 py-2 text-[11px] leading-relaxed text-[#667085]">
-                  Une correspondance sectorielle n’est pas un besoin exprimé.
-                  Rien ici n’est une opportunité confirmée tant que vous ne
-                  l’avez pas validée auprès du client.
+                  Un signal n’est pas un besoin. Rien n’est confirmé tant que le
+                  client ne l’a pas dit.
                 </p>
               </div>
 
@@ -295,11 +261,10 @@ async function PisteContent({ params }: PageProps) {
           </section>
         </div>
 
-        <section className="min-w-0 lg:order-2">
+        <section className="min-w-0 @5xl:order-2">
           <Heading step={2}>Les éléments qui justifient cette piste</Heading>
           <p className="mt-1 text-[11px] leading-relaxed text-[#667085]">
-            Sur quelles informations concrètes GOR s’appuie, et d’où elles
-            viennent.
+            Sur quoi GOR s’appuie, et d’où ça vient.
           </p>
 
           <div className="mt-2 flex flex-col gap-3">

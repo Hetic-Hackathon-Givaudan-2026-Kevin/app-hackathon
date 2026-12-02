@@ -1,9 +1,9 @@
-import { Suspense } from 'react';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+'use client';
+
 import {
   ArrowRight,
   CalendarClock,
+  CheckCheck,
   CircleHelp,
   Compass,
   Radar,
@@ -12,43 +12,67 @@ import {
 } from 'lucide-react';
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import CopyPreparation from '@/components/embed/CopyPreparation';
-import { getCopilotContext, getCopilotIds } from '@/lib/copilot';
+import { getCopilotContext } from '@/lib/copilot';
 import { LEVEL_LABEL, getOpportunityDetail } from '@/lib/crm';
+import {
+  avancement,
+  debriefDe,
+  ouvrirDebrief,
+  useDebriefs,
+} from '@/lib/debrief-store';
+import { closeDetail, openDebrief, openPiste } from '@/lib/embed-store';
 import { getPisteOfOpportunity } from '@/lib/pistes';
 
-type PageProps = { params: Promise<{ opportunityId: string }> };
-
-export function generateStaticParams() {
-  return getCopilotIds().map((opportunityId) => ({ opportunityId }));
-}
-
-function DetailSkeleton() {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col" aria-hidden="true">
-      <div className="shrink-0 animate-pulse border-b border-black/5 bg-[#f4f4f4] px-4 py-3 lg:px-6">
-        <div className="h-3 w-24 rounded-full bg-black/5" />
-        <div className="mt-2 h-4 w-3/5 rounded-full bg-black/10" />
-        <div className="mt-2 h-3 w-2/5 rounded-full bg-black/5" />
-      </div>
-      <div className="flex animate-pulse flex-col gap-2 px-4 py-3 lg:px-6">
-        <div className="h-20 rounded-xl bg-[#f4f4f4]" />
-        <div className="h-20 rounded-xl bg-[#f4f4f4]" />
-        <div className="h-20 rounded-xl bg-[#f4f4f4]" />
-      </div>
-    </div>
-  );
-}
-
 /**
- * `params` est lu dans un enfant placé sous `<Suspense>`, jamais dans la page
- * elle-même : Next peut alors servir la coquille instantanément et faire
- * arriver le contenu ensuite.
+ * Le passage de l'avant à l'après.
+ *
+ * C'est le moment le plus fragile du parcours : si le commercial range son
+ * téléphone en sortant de réunion, le débrief n'aura jamais lieu. Le bouton
+ * est donc le premier de la page, et il ouvre directement l'écran de débrief
+ * — pas une notification pour plus tard.
+ *
+ * Dans un vrai Salesforce, GOR n'aurait même pas à demander : l'événement a
+ * une date, elle est passée, l'outil le sait. Ici on l'affiche.
  */
-export default function PreparationPage({ params }: PageProps) {
+function ApresRendezVous({
+  preparationId,
+  questions,
+}: {
+  preparationId: string;
+  questions: number;
+}) {
+  const etat = useDebriefs();
+  const debrief = debriefDe(etat, preparationId);
+
+  if (!debrief) {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          ouvrirDebrief(preparationId);
+          openDebrief(preparationId);
+        }}
+        className="inline-flex items-center gap-1.5 rounded-full bg-[#172033] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#0f1726]"
+      >
+        <CheckCheck size={13} />
+        Rendez-vous passé
+      </button>
+    );
+  }
+
+  const { traitees, total } = avancement(debrief, questions);
+
   return (
-    <Suspense fallback={<DetailSkeleton />}>
-      <PreparationContent params={params} />
-    </Suspense>
+    <button
+      type="button"
+      onClick={() => openDebrief(preparationId)}
+      className="inline-flex items-center gap-1.5 rounded-full bg-[#172033] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#0f1726]"
+    >
+      <CheckCheck size={13} />
+      {traitees === total
+        ? 'Voir le débrief'
+        : `Reprendre le débrief · ${traitees}/${total}`}
+    </button>
   );
 }
 
@@ -92,10 +116,13 @@ function Block({
  * Le garde-fou du §10.5 est affiché, pas sous-entendu : ceci aide à préparer,
  * ce n'est pas une parole de Givaudan.
  */
-async function PreparationContent({ params }: PageProps) {
-  const { opportunityId } = await params;
+export default function PreparationDetail({
+  opportunityId,
+}: {
+  opportunityId: string;
+}) {
   const context = getCopilotContext(opportunityId);
-  if (!context) notFound();
+  if (!context) return null;
 
   const detail = getOpportunityDetail(opportunityId);
   const opportunity = detail?.opportunity;
@@ -123,7 +150,7 @@ async function PreparationContent({ params }: PageProps) {
     <EmbedFrame
       title={context.client.name}
       subtitle={`${context.opportunity.title} · ${context.client.sector}`}
-      back={{ href: '/embed/preparations', label: 'Mes préparations' }}
+      back={{ label: 'Mes préparations', onBack: closeDetail }}
       pills={
         opportunity
           ? [
@@ -147,20 +174,25 @@ async function PreparationContent({ params }: PageProps) {
             Rendez-vous le {context.plannedMeeting.date}
           </span>
         )}
+        <ApresRendezVous
+          preparationId={opportunityId}
+          questions={context.questions.length}
+        />
         <CopyPreparation text={plain} />
         {piste && (
-          <Link
-            href={`/embed/piste/${piste.id}`}
+          <button
+            type="button"
+            onClick={() => openPiste(piste.id)}
             className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] text-[#667085] transition-colors hover:text-[#172033]"
           >
             Revenir à la piste
             <ArrowRight size={12} />
-          </Link>
+          </button>
         )}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-6">
-        <div className="flex min-w-0 flex-col gap-4 lg:order-1">
+      <div className="grid gap-4 @5xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] @5xl:gap-6">
+        <div className="flex min-w-0 flex-col gap-4 @5xl:order-1">
           <Block step={3} icon={Target} title="Objectif de l’échange">
             <p className="rounded-xl bg-[#f4f4f4] p-3 text-[13px] leading-relaxed">
               {context.objective}
@@ -180,7 +212,7 @@ async function PreparationContent({ params }: PageProps) {
                       {index + 1}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[13px] leading-relaxed lg:text-[14px]">
+                      <p className="text-[13px] leading-relaxed @5xl:text-[14px]">
                         « {item.question} »
                       </p>
                       <p className="mt-2 border-l-2 border-[#E6F03C] pl-2.5 text-[12px] leading-relaxed text-[#667085]">
@@ -199,7 +231,7 @@ async function PreparationContent({ params }: PageProps) {
           </Block>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4 lg:order-2">
+        <div className="flex min-w-0 flex-col gap-4 @5xl:order-2">
           <Block step={1} icon={Compass} title="Contexte client">
             <ul className="flex flex-col gap-1.5">
               {context.known.map((item) => (
@@ -249,9 +281,8 @@ async function PreparationContent({ params }: PageProps) {
               {opportunity?.next_action ?? piste?.approach}
             </p>
             <p className="mt-2 rounded-lg bg-white px-2.5 py-2 text-[11px] leading-relaxed text-[#667085]">
-              Aide à la préparation, et non une communication validée par
-              Givaudan. GOR n’invente ni besoin, ni budget, ni délai : tout ce
-              qui n’est pas sourcé est à vérifier auprès du client.
+              Aide à la préparation, pas une parole de Givaudan. Ce qui n’est
+              pas sourcé reste à vérifier avec le client.
             </p>
           </Block>
         </div>
