@@ -18,18 +18,17 @@ pnpm run verify       # lint + format + tests + cohérence des données + build
 
 ## Les commandes
 
-| Commande                           | Ce qu'elle fait                                         |
-| ---------------------------------- | ------------------------------------------------------- |
-| `pnpm run dev`                     | Serveur de développement                                |
-| `pnpm run build` / `start`         | Construction et service de production                   |
-| `pnpm run lint`                    | ESLint                                                  |
-| `pnpm run format` / `format:check` | Prettier, **y compris le tri des classes Tailwind**     |
-| `pnpm run test`                    | Tests unitaires (Vitest)                                |
-| `pnpm run check:data`              | Cohérence des données JSON                              |
-| `pnpm run data:import`             | Régénère les JSON depuis les fiches de l'équipe Data    |
-| `pnpm run test:e2e:securite`       | Le portier, sur un serveur lancé avec `GOR_HOST_SECRET` |
-| `pnpm run test:e2e:integration`    | La console CRM simulée et le volet, de bout en bout     |
-| `pnpm run verify`                  | Tout l'enchaînement, avant de pousser                   |
+| Commande                           | Ce qu'elle fait                                      |
+| ---------------------------------- | ---------------------------------------------------- |
+| `pnpm run dev`                     | Serveur de développement                             |
+| `pnpm run build` / `start`         | Construction et service de production                |
+| `pnpm run lint`                    | ESLint                                               |
+| `pnpm run format` / `format:check` | Prettier, **y compris le tri des classes Tailwind**  |
+| `pnpm run test`                    | Tests unitaires (Vitest)                             |
+| `pnpm run check:data`              | Cohérence des données JSON                           |
+| `pnpm run data:import`             | Régénère les JSON depuis les fiches de l'équipe Data |
+| `pnpm run test:e2e:integration`    | La console CRM simulée et le volet, de bout en bout  |
+| `pnpm run verify`                  | Tout l'enchaînement, avant de pousser                |
 
 ## Docker
 
@@ -50,17 +49,14 @@ serveur de 753 Mo de `node_modules` à 64 Mo. Cette sortie n'est activée que
 par le `Dockerfile`, via `NEXT_BUILD_STANDALONE` : le déploiement Vercel, qui
 a son propre format, n'est pas touché.
 
-### Les deux variables ne se posent pas au même moment
+### Rollup en WebAssembly
 
-| Variable              | Quand            | Pourquoi                                                                           |
-| --------------------- | ---------------- | ---------------------------------------------------------------------------------- |
-| `GOR_FRAME_ANCESTORS` | **construction** | Les en-têtes de `next.config.ts` sont figés dans le manifeste pendant `next build` |
-| `GOR_HOST_SECRET`     | **exécution**    | Le portier la lit à chaque requête                                                 |
-
-Passer `GOR_FRAME_ANCESTORS` à l'exécution ne produit aucune erreur : le
-domaine Salesforce est simplement absent de la politique de sécurité, et
-l'iframe est refusée par le navigateur sans que rien ne l'explique. Elle est
-donc un `ARG` du `Dockerfile` et un `build.args` de Compose.
+`package.json` remplace Rollup par `@rollup/wasm-node`. Rollup n'est utilisé
+que par Vitest, et sa version native est un binaire `.node` non signé : sur
+une machine Windows gérée, les politiques Application Control refusent de le
+charger et `pnpm run test` s'arrête sur `ERR_DLOPEN_FAILED`. La version
+WebAssembly n'a aucun binaire natif, donc plus rien à bloquer. Le surcoût est
+de quelques centaines de millisecondes sur sept tests.
 
 ### Aucune requête réseau pendant la construction
 
@@ -82,9 +78,8 @@ réglages, une seule fois, dans Project Settings :
   racine du dépôt et échoue.
 - **Node.js Version** → 24.x, la même que l'intégration continue et le dev
   container. Node 20 est déprécié chez Vercel depuis le 1er octobre 2026.
-- **Environment Variables** → `GOR_FRAME_ANCESTORS` et, si le volet doit être
-  fermé, `GOR_HOST_SECRET`. Un changement de variable demande un redéploiement :
-  c'est ce qui refait le build, donc ce qui fait prendre `GOR_FRAME_ANCESTORS`.
+  L'application n'a aucune variable d'environnement à renseigner : les données
+  sont dans le dépôt et le volet n'a plus de portier.
 
 Le gestionnaire de paquets est déduit de `web/pnpm-lock.yaml`. C'est la raison
 pour laquelle il ne doit rester **qu'un seul** fichier de verrouillage dans le
@@ -104,29 +99,10 @@ components/
 
 lib/
   pistes.ts           le modèle de piste : un sujet, plusieurs clients
-  embed.ts            ce que le serveur compose pour le volet
-  embed-store.ts      les statuts décidés par le commercial, côté navigateur
-  host/session.ts     vérification du jeton signé par l'hôte (+ tests)
-  host/claims.ts      le seul endroit où naît un contexte d'appel
-  ports/context.ts    qui demande, dans quelle organisation
-
-proxy.ts              le portier : aucune entrée sans session vérifiée
-salesforce/           ce qui se déploie dans l'org : Apex + LWC + marche à suivre
+  embed.ts            ce que le volet affiche, composé une fois
+  embed-store.ts      statuts, sélection et navigation du volet
+  crm.ts copilot.ts   lecture des données normalisées
 ```
-
-## Les deux modes
-
-L'application a un seul interrupteur, la variable `GOR_HOST_SECRET` :
-
-- **sans elle** — mode démonstration. Les espaces sont ouverts, ce qui est
-  voulu pour l'URL publique du prototype.
-- **avec elle** — mode intégré. `/embed` ne s'ouvre plus que sur présentation
-  d'un jeton signé par Salesforce, échangé contre une session de trente
-  minutes.
-
-Il n'y a pas de seconde case à cocher qu'on pourrait oublier. Le détail du
-mécanisme et la marche à suivre dans l'org sont dans
-[`salesforce/README.md`](./salesforce/README.md).
 
 ## Les données
 
@@ -165,7 +141,7 @@ Les tailles de référence testées : 390, 768, 1024 et 1440 px.
 
 ## Le volet
 
-`/embed` est une surface, pas une page réduite. Il n'affiche ni l'identité du
+Le volet est une surface, pas une page réduite. Il n'affiche ni l'identité du
 commercial — le CRM la connaît — ni le portefeuille client — le CRM le
 possède. Il ne montre que ce que le CRM n'a pas : les pistes détectées, les
 informations sur lesquelles elles s'appuient, et les questions à poser.
@@ -188,9 +164,9 @@ l'historique des pistes mises de côté ou écartées — aucune n'est supprimé
 | **Ancré**   | 400 px, coin bas gauche        | Les trois vues en pastilles, la liste, puis le détail. Une colonne        |
 | **Agrandi** | 1140 px centrés, fond assombri | La colonne des pistes avec ses compteurs et ses filtres, le détail à côté |
 
-Aucun composant ne connaît l'état du volet : c'est la largeur réelle du cadre
-qui décide, par les points de rupture habituels. Il n'y a donc rien à
-synchroniser entre les deux, et aucune divergence possible.
+Aucun composant ne connaît l'état du volet : c'est sa largeur réelle qui
+décide, par requête de conteneur. Il n'y a donc rien à synchroniser entre les
+deux, et aucune divergence possible.
 
 ### Le dimensionnement
 
@@ -207,13 +183,55 @@ bas d'une liste, la molette s'arrête là au lieu de faire glisser le CRM
 derrière. Pendant la superposition, le défilement de l'hôte est en plus gelé,
 puis restauré exactement comme il était.
 
-### Le pont de messages
+### Le débrief d'après rendez-vous
 
-Un événement clavier déclenché dans une iframe ne remonte pas à la page qui
-l'héberge. Sans pont, Échap ne ferait rien dès que l'utilisateur a cliqué dans
-GOR. Le volet envoie donc un `postMessage` explicite, et l'hôte vérifie **deux
-choses** avant d'y répondre : l'origine du message et la fenêtre émettrice.
-Sans ces contrôles, n'importe quel cadre de la page pourrait piloter le volet.
+Le commercial sort de réunion. Il a dix minutes dans sa voiture, pas une
+demi-heure à son bureau. L'écran de débrief reprend les questions qu'il avait
+préparées, une réponse par question, et il peut **dicter** au lieu d'écrire.
 
-En production, l'origine de l'hôte est celle de Salesforce : elle devra être
-transmise au composant Lightning, jamais devinée.
+Trois règles portent cette partie, et elles sont dans le code :
+
+- **Le clavier est le socle, la voix est un raccourci.** La zone de texte
+  fonctionne sans micro, sans clé d'API et sans réseau. Le bouton de dictée ne
+  fait que la remplir. S'il échoue, il le dit et s'efface ; rien n'est perdu.
+- **Rien ne se valide.** Chaque réponse s'enregistre seule dès qu'elle change.
+  Fermer l'onglet entre deux questions est le cas normal.
+- **Une question non posée se déclare.** Elle ne reste pas vide, elle est
+  marquée, et elle figure dans le document sous « ce qui reste à obtenir ».
+  C'est ce qui empêche un lecteur de prendre un silence pour une réponse.
+
+Un piège à connaître si vous touchez aux en-têtes : la politique de
+permissions doit dire `microphone=(self)`. Avec la liste vide, `microphone=()`,
+le navigateur refuse l'accès au micro **sans jamais afficher la demande de
+permission** — la dictée est morte et rien n'explique pourquoi. Un test de
+bout en bout vérifie cet en-tête.
+
+L'enregistrement s'arrête tout seul à trente secondes, et la durée est
+re-vérifiée côté serveur : un minuteur de navigateur se fait suspendre, pas le
+serveur. Le format n'est jamais supposé — Chrome produit du `webm/opus`,
+Safari du `mp4/aac`, et Whisper accepte les deux, donc on envoie ce que le
+navigateur a produit sans rien convertir.
+
+La transcription passe par `GROQ_API_KEY` (voir `.env.example`). **Sans cette
+clé, l'application fonctionne** : le bouton de dictée disparaît, le commercial
+écrit, et le PDF sort pareil. Aucun fichier audio n'est conservé : on
+transcrit, on garde le texte, on jette le son.
+
+### Les points de rupture mesurent le volet, pas l'écran
+
+Le volet a longtemps vécu dans une iframe, et `md:` mesurait alors la largeur
+du cadre — c'est-à-dire la sienne. Ça marchait, mais par accident. Monté dans
+la page du CRM, `md:` mesurerait l'écran, et le rail des pistes apparaîtrait
+dans un volet de 400 px ouvert sur un grand moniteur.
+
+La mise en page utilise donc des **requêtes de conteneur** : `@container` sur
+la racine du volet, et des variantes `@3xl:` et `@5xl:` qui gardent exactement
+les mêmes seuils qu'avant — 768 px et 1024 px — mais mesurés sur le volet.
+
+### La navigation est un état
+
+Pour la même raison, le volet ne navigue plus par URL. Un lien ferait quitter
+la page du commercial : cliquer sur une piste déchargerait le tableau de bord
+derrière. Trois champs dans `lib/embed-store.ts` suffisent — la vue, la piste
+ouverte, la préparation ouverte — et le test de bout en bout vérifie que
+l'URL de l'hôte ne change pas une seule fois de tout le parcours.

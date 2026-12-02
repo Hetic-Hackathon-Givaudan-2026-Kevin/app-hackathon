@@ -40,18 +40,8 @@ services:
     build:
       context: ./web
       target: runner
-      args:
-        # Au moment de la **construction**, parce que les en-têtes de
-        # next.config.ts sont figés dans le manifeste pendant `next build` :
-        # passée à l'exécution, cette variable ne ferait rien. C'est le ou les
-        # domaines Salesforce autorisés à afficher GOR en iframe.
-        GOR_FRAME_ANCESTORS: ''
     ports:
       - '3000:3000'
     environment:
-      # À l'**exécution**, celle-là : le portier la lit à chaque requête.
-      # Absente, le volet reste ouvert — c'est le mode démonstration.
-      # Présente, /embed exige un jeton signé par Salesforce.
-      # GOR_HOST_SECRET: '...'
       NEXT_TELEMETRY_DISABLED: '1'
     restart: unless-stopped

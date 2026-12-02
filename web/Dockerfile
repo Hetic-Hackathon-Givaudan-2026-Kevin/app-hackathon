@@ -53,14 +53,6 @@ FROM base AS builder
 # jamais pour Vercel, qui a son propre format de sortie.
 ENV NEXT_BUILD_STANDALONE=1
 
-# Les en-têtes de `next.config.ts` sont résolus pendant `next build` et figés
-# dans le manifeste des routes. `GOR_FRAME_ANCESTORS` est donc une variable
-# **de construction** : la passer à l'exécution ne changerait rien, et le
-# domaine Salesforce de l'organisation serait silencieusement absent de la
-# politique de sécurité. D'où cet argument.
-ARG GOR_FRAME_ANCESTORS=""
-ENV GOR_FRAME_ANCESTORS=$GOR_FRAME_ANCESTORS
-
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN pnpm run build

@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import { openPiste } from '@/lib/embed-store';
 import { ORIGIN_LABEL, ORIGIN_SYSTEM } from '@/lib/pistes';
 import type { Origin } from '@/lib/pistes';
 import type { PortfolioSummary } from '@/lib/embed';
@@ -94,9 +94,10 @@ export default function PanelSummary({
         <ul className="mt-2 flex flex-col gap-1.5">
           {summary.top.map((piste) => (
             <li key={piste.id}>
-              <Link
-                href={`/embed/piste/${piste.id}`}
-                className="group flex items-center gap-2 rounded-xl bg-[#f4f4f4] px-3 py-2.5 transition-colors hover:bg-white"
+              <button
+                type="button"
+                onClick={() => openPiste(piste.id)}
+                className="group flex w-full items-center gap-2 rounded-xl bg-[#f4f4f4] px-3 py-2.5 text-left transition-colors hover:bg-white"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13px] font-medium">
@@ -110,7 +111,7 @@ export default function PanelSummary({
                   size={14}
                   className="shrink-0 text-[#667085] transition-transform group-hover:translate-x-0.5"
                 />
-              </Link>
+              </button>
             </li>
           ))}
         </ul>

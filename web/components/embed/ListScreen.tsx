@@ -24,7 +24,7 @@ const ICON = {
  *
  * **Ancré**, elle est la page : un en-tête, les trois pastilles de
  * navigation, la liste. **Agrandi**, la liste est déjà passée dans la colonne
- * de gauche, donc la page devient l'invitation à choisir — c'est le `md:` qui
+ * de gauche, donc la page devient l'invitation à choisir — c'est le `@3xl:` qui
  * fait le partage, sans qu'aucun code n'ait à savoir dans quel état se trouve
  * le volet.
  */
@@ -55,7 +55,7 @@ export default function ListScreen({
 
   return (
     <>
-      <div className="flex min-h-0 flex-1 flex-col md:hidden">
+      <div className="flex min-h-0 flex-1 flex-col @3xl:hidden">
         <EmbedFrame title={title} subtitle={subtitle}>
           <div className="mb-3">
             <EmbedNav counts={navCounts} variant="compact" />
@@ -65,11 +65,11 @@ export default function ListScreen({
       </div>
 
       {summary ? (
-        <div className="hidden min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 md:block lg:p-10">
+        <div className="hidden min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 @3xl:block @5xl:p-10">
           <PanelSummary summary={summary} />
         </div>
       ) : (
-        <div className="hidden min-h-0 flex-1 place-items-center p-8 md:grid">
+        <div className="hidden min-h-0 flex-1 place-items-center p-8 @3xl:grid">
           <div className="max-w-[340px] text-center">
             <span className="inline-grid size-10 place-items-center rounded-full bg-[#E6F03C]">
               <Icon size={18} />

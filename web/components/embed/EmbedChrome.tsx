@@ -4,17 +4,26 @@ import { useCallback } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { RotateCcw } from 'lucide-react';
 import Analysis from '@/components/embed/Analysis';
-import EmbedKeys from '@/components/embed/EmbedKeys';
 import EmbedNav, { useNavCounts } from '@/components/embed/EmbedNav';
+import DebriefScreen from '@/components/embed/DebriefScreen';
+import ListScreen from '@/components/embed/ListScreen';
+import PisteDetail from '@/components/embed/PisteDetail';
+import PreparationDetail from '@/components/embed/PreparationDetail';
 import ViewList from '@/components/embed/ViewList';
 import { markAnalysed, replayAnalysis, useGorState } from '@/lib/embed-store';
-import type { AnalysisCounts } from '@/components/embed/Analysis';
-import type { ViewData } from '@/components/embed/ViewList';
+import {
+  analysisCounts,
+  portfolioSummary,
+  preparationsByPiste,
+  pisteSummaries,
+  railItems,
+} from '@/lib/embed';
+import type { Vue } from '@/lib/embed-store';
 
 /**
- * La charpente du volet.
+ * Le volet, de l'analyse jusqu'au détail.
  *
- * Elle tient deux choses.
+ * Il tient trois choses.
  *
  * **Le moment du calcul.** À l'ouverture, le volet ne montre pas une liste :
  * il montre le travail. Les sources sont lues l'une après l'autre, les
@@ -22,22 +31,77 @@ import type { ViewData } from '@/components/embed/ViewList';
  * contenu n'est monté qu'à la fin, ce qui fait que son apparition en cascade
  * est la vraie, et non une imitation jouée par-dessus un écran déjà rendu.
  *
+ * **La navigation.** Elle est un état, pas une URL. Le volet était une
+ * iframe : il avait sa propre barre d'adresse, invisible mais bien réelle.
+ * Monté dans la page du CRM, un lien le ferait quitter — cliquer sur une
+ * piste déchargerait le tableau de bord derrière. Trois champs suffisent : la
+ * vue, la piste ouverte, la préparation ouverte.
+ *
  * **Les deux largeurs.** Une seule mise en page sert les deux états, et c'est
- * la largeur réelle du cadre qui décide. Ancré, la liste est la page et la
+ * la largeur réelle du volet qui décide. Ancré, la liste est la page et la
  * navigation tient en trois pastilles. Agrandi, la colonne de gauche apparaît
  * avec les vues détaillées, leurs compteurs et les filtres, et le détail
- * s'installe à côté. Aucun code ne connaît l'état du volet — il n'y a donc
- * rien à synchroniser.
+ * s'installe à côté.
+ *
+ * Ce partage se fait par **requêtes de conteneur**, pas par points de rupture
+ * d'écran. Du temps de l'iframe, `md:` mesurait la largeur du cadre, qui était
+ * celle du volet : ça marchait par accident. Monté dans la page, `md:`
+ * mesurerait l'écran, et le rail apparaîtrait dans un volet de 400 px sur un
+ * grand moniteur. D'où le `@container` ici et les `@3xl:` / `@5xl:` plus bas,
+ * qui gardent exactement les mêmes seuils — 768 px et 1024 px — mais mesurés
+ * sur le volet.
+ *
+ * Les données sont composées une fois, au chargement du module : elles sont
+ * statiques, et les recalculer à chaque rendu ne servirait à rien.
  */
-export default function EmbedChrome({
-  data,
-  counts,
-  children,
-}: {
-  data: ViewData;
-  counts: AnalysisCounts;
-  children: React.ReactNode;
-}) {
+
+const DATA = {
+  summaries: pisteSummaries(),
+  preparations: railItems(),
+  byPiste: preparationsByPiste(),
+};
+const COUNTS = analysisCounts();
+const SUMMARY = portfolioSummary();
+
+const SCREENS: Record<
+  Vue,
+  {
+    title: string;
+    subtitle: string;
+    icon: 'explorer' | 'preparations' | 'historique';
+    invitation: { title: string; text: string };
+  }
+> = {
+  explorer: {
+    title: 'Pistes à explorer',
+    subtitle: `${COUNTS.pistes} pistes détectées sur ${COUNTS.comptes} comptes`,
+    icon: 'explorer',
+    invitation: {
+      title: 'Choisissez une piste',
+      text: 'GOR vous dit sur quoi il s’appuie et ce qui reste à vérifier.',
+    },
+  },
+  preparations: {
+    title: 'Mes préparations',
+    subtitle: 'Pistes prises en charge, par client',
+    icon: 'preparations',
+    invitation: {
+      title: 'Vos préparations arrivent ici',
+      text: 'Prenez une piste en charge et choisissez vos clients. Une préparation par client.',
+    },
+  },
+  historique: {
+    title: 'Historique',
+    subtitle: 'Pistes mises de côté et écartées',
+    icon: 'historique',
+    invitation: {
+      title: 'Rien n’est supprimé',
+      text: 'Rien n’est supprimé. Vous pouvez reprendre une piste quand vous voulez.',
+    },
+  },
+};
+
+export default function EmbedChrome() {
   const state = useGorState();
   const reduced = useReducedMotion();
 
@@ -46,21 +110,20 @@ export default function EmbedChrome({
   // préparables.
   const preparationsOf = useCallback(
     (pisteId: string) =>
-      (state.selection[pisteId] ?? data.byPiste[pisteId] ?? []).length,
-    [state.selection, data.byPiste],
+      (state.selection[pisteId] ?? DATA.byPiste[pisteId] ?? []).length,
+    [state.selection],
   );
 
-  const navCounts = useNavCounts(data.summaries, preparationsOf);
-
+  const navCounts = useNavCounts(DATA.summaries, preparationsOf);
   const done = useCallback(() => markAnalysed(), []);
 
-  return (
-    <div className="flex h-dvh overflow-hidden bg-[#e2e2e2] text-[#172033]">
-      <EmbedKeys />
+  const screen = SCREENS[state.vue];
 
+  return (
+    <div className="@container flex min-h-0 flex-1 overflow-hidden bg-[#e2e2e2] text-[#172033]">
       <AnimatePresence mode="wait">
         {!state.analysed ? (
-          <Analysis key="analyse" counts={counts} onDone={done} />
+          <Analysis key="analyse" counts={COUNTS} onDone={done} />
         ) : (
           <motion.div
             key="volet"
@@ -69,15 +132,14 @@ export default function EmbedChrome({
             transition={{ duration: 0.25 }}
             className="flex min-h-0 min-w-0 flex-1"
           >
-            <aside className="hidden w-[320px] shrink-0 flex-col border-r border-black/5 md:flex">
+            <aside className="hidden w-[320px] shrink-0 flex-col border-r border-black/5 @3xl:flex">
               <div className="shrink-0 border-b border-black/5 px-3 py-3">
                 <p className="px-0.5 text-[13px] font-medium">
-                  {counts.pistes} pistes détectées
+                  {COUNTS.pistes} pistes détectées
                 </p>
                 <p className="mt-0.5 px-0.5 text-[11px] leading-snug text-[#667085]">
-                  {counts.signaux} signaux rapprochés sur{' '}
-                  {counts.comptesConcernes} comptes · {counts.declassees} sujets
-                  déclassés
+                  {COUNTS.signaux} signaux sur {COUNTS.comptesConcernes}{' '}
+                  comptes. {COUNTS.declassees} sujets écartés faute de preuves.
                 </p>
                 <div className="mt-2.5">
                   <EmbedNav counts={navCounts} variant="full" />
@@ -85,7 +147,7 @@ export default function EmbedChrome({
               </div>
 
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
-                <ViewList data={data} />
+                <ViewList data={DATA} />
               </div>
 
               <div className="shrink-0 border-t border-black/5 px-3 py-2">
@@ -101,7 +163,22 @@ export default function EmbedChrome({
             </aside>
 
             <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-              {children}
+              {state.debrief ? (
+                <DebriefScreen preparationId={state.debrief} />
+              ) : state.piste ? (
+                <PisteDetail pisteId={state.piste} />
+              ) : state.preparation ? (
+                <PreparationDetail opportunityId={state.preparation} />
+              ) : (
+                <ListScreen
+                  data={DATA}
+                  title={screen.title}
+                  subtitle={screen.subtitle}
+                  icon={screen.icon}
+                  invitation={screen.invitation}
+                  summary={state.vue === 'explorer' ? SUMMARY : undefined}
+                />
+              )}
             </main>
           </motion.div>
         )}

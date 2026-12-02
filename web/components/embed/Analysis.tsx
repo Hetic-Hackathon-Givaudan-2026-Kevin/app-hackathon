@@ -25,9 +25,6 @@ import { markAnalysed } from '@/lib/embed-store';
  * resserrées à ce qui se montre. Les nombres affichés sont les vrais : ils
  * sont comptés dans les données et passés en propriété.
  *
- * Rien n'est calculé ici, et c'est assumé — la démonstration donne à voir un
- * traitement déjà fait. Ce qu'elle doit rendre juste, c'est l'ordre des
- * opérations et l'origine de chaque chiffre.
  */
 
 export interface AnalysisCounts {
@@ -41,7 +38,7 @@ export interface AnalysisCounts {
   declassees: number;
 }
 
-const DELAY = 620;
+const DELAY = 820;
 
 export default function Analysis({
   counts,
@@ -109,10 +106,7 @@ export default function Analysis({
     }
 
     const tick = setInterval(() => {
-      setDone((value) => {
-        if (value >= steps.length) return value;
-        return value + 1;
-      });
+      setDone((value) => (value >= steps.length ? value : value + 1));
     }, DELAY);
 
     return () => clearInterval(tick);
@@ -125,7 +119,9 @@ export default function Analysis({
     const end = setTimeout(() => {
       markAnalysed();
       onDone();
-    }, 700);
+      // Assez long pour voir le cœur se défaire en pistes et les sujets
+      // déclassés sortir du champ.
+    }, 1700);
     return () => clearTimeout(end);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done, onDone]);
@@ -146,127 +142,126 @@ export default function Analysis({
       role="status"
       aria-live="polite"
       aria-label="Analyse en cours"
-      className="flex min-h-0 flex-1 flex-col bg-[#172033] px-5 py-6 text-white lg:px-8 lg:py-10"
+      className="flex min-h-0 flex-1 flex-col bg-[#172033] text-white"
     >
-      <div className="mx-auto flex min-h-0 w-full max-w-[560px] flex-1 flex-col">
-        <div className="flex items-start gap-3">
-          <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-[#E6F03C]">
-            <Radar size={16} className="text-[#172033]" />
-            {done < steps.length && (
-              <motion.span
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full ring-2 ring-[#E6F03C]"
-                animate={{ opacity: [0.6, 0], scale: [1, 1.9] }}
-                transition={{
-                  duration: 1.4,
-                  repeat: Infinity,
-                  ease: 'easeOut',
-                }}
-              />
-            )}
-          </span>
-          <div className="min-w-0">
-            <p className="text-[15px] leading-snug font-medium text-balance lg:text-[17px]">
-              {done < steps.length
-                ? 'Analyse de votre portefeuille'
-                : 'Analyse terminée'}
-            </p>
-            <p className="mt-0.5 text-[12px] leading-relaxed text-white/55 lg:text-[13px]">
-              Lecture des sources autorisées, rapprochement des signaux,
-              qualification des pistes.
-            </p>
+      <div className="flex min-h-0 flex-1 flex-col px-5 py-6 @5xl:px-8 @5xl:py-10">
+        <div className="mx-auto flex min-h-0 w-full max-w-[560px] flex-1 flex-col">
+          <div className="flex items-start gap-3">
+            <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-[#E6F03C]">
+              <Radar size={16} className="text-[#172033]" />
+              {done < steps.length && (
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full ring-2 ring-[#E6F03C]"
+                  animate={{ opacity: [0.6, 0], scale: [1, 1.9] }}
+                  transition={{
+                    duration: 1.4,
+                    repeat: Infinity,
+                    ease: 'easeOut',
+                  }}
+                />
+              )}
+            </span>
+            <div className="min-w-0">
+              <p className="text-[15px] leading-snug font-medium text-balance @5xl:text-[17px]">
+                {done < steps.length
+                  ? 'Analyse de votre portefeuille'
+                  : 'Analyse terminée'}
+              </p>
+              <p className="mt-0.5 text-[12px] leading-relaxed text-white/55 @5xl:text-[13px]">
+                GOR lit vos comptes, croise les signaux et ne garde que ce qui
+                tient.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={skip}
+              className="ml-auto shrink-0 rounded-full px-2.5 py-1 text-[12px] text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              Passer
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={skip}
-            className="ml-auto shrink-0 rounded-full px-2.5 py-1 text-[12px] text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+
+          <div
+            className="mt-4 h-0.5 shrink-0 overflow-hidden rounded-full bg-white/10"
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
           >
-            Passer
-          </button>
-        </div>
+            <motion.div
+              className="h-full rounded-full bg-[#E6F03C]"
+              animate={{ width: `${progress}%` }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </div>
 
-        <div
-          className="mt-4 h-0.5 shrink-0 overflow-hidden rounded-full bg-white/10"
-          role="progressbar"
-          aria-valuenow={progress}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <motion.div
-            className="h-full rounded-full bg-[#E6F03C]"
-            animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </div>
+          <ol className="mt-4 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain">
+            {steps.map((step, index) => {
+              const state =
+                index < done ? 'done' : index === done ? 'running' : 'waiting';
 
-        <ol className="mt-4 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain">
-          {steps.map((step, index) => {
-            const state =
-              index < done ? 'done' : index === done ? 'running' : 'waiting';
-
-            return (
-              <motion.li
-                key={step.source}
-                initial={reduced ? false : { opacity: 0, y: 6 }}
-                animate={{
-                  opacity: state === 'waiting' ? 0.32 : 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.3,
-                  delay: reduced ? 0 : index * 0.05,
-                }}
-                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 transition-colors ${
-                  state === 'running' ? 'bg-white/10' : 'bg-white/[0.04]'
-                }`}
-              >
-                <span
-                  className={`grid size-6 shrink-0 place-items-center rounded-full ${
-                    state === 'done'
-                      ? 'bg-[#E6F03C] text-[#172033]'
-                      : 'bg-white/10 text-white/70'
+              return (
+                <motion.li
+                  key={step.source}
+                  initial={reduced ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: state === 'waiting' ? 0.32 : 1, y: 0 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: reduced ? 0 : index * 0.05,
+                  }}
+                  className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 transition-colors ${
+                    state === 'running' ? 'bg-white/10' : 'bg-white/[0.04]'
                   }`}
                 >
-                  {state === 'done' ? (
-                    <Check size={12} strokeWidth={3} />
-                  ) : (
-                    <step.icon size={12} />
-                  )}
-                </span>
-
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[12px] font-medium lg:text-[13px]">
-                    {step.source}
+                  <span
+                    className={`grid size-6 shrink-0 place-items-center rounded-full ${
+                      state === 'done'
+                        ? 'bg-[#E6F03C] text-[#172033]'
+                        : 'bg-white/10 text-white/70'
+                    }`}
+                  >
+                    {state === 'done' ? (
+                      <Check size={12} strokeWidth={3} />
+                    ) : (
+                      <step.icon size={12} />
+                    )}
                   </span>
-                  <span className="block truncate text-[11px] text-white/50 lg:text-[12px]">
-                    {state === 'done' && step.note ? step.note : step.label}
+
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[12px] font-medium @5xl:text-[13px]">
+                      {step.source}
+                    </span>
+                    <span className="block truncate text-[11px] text-white/50 @5xl:text-[12px]">
+                      {state === 'done' && step.note ? step.note : step.label}
+                    </span>
                   </span>
-                </span>
 
-                <span className="shrink-0 text-right text-[11px] tabular-nums lg:text-[12px]">
-                  {state === 'done' ? (
-                    <motion.span
-                      initial={reduced ? false : { opacity: 0, x: 4 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      className="text-[#E6F03C]"
-                    >
-                      {step.result}
-                    </motion.span>
-                  ) : state === 'running' ? (
-                    <span className="text-white/40">en cours…</span>
-                  ) : (
-                    <span className="text-white/25">en attente</span>
-                  )}
-                </span>
-              </motion.li>
-            );
-          })}
-        </ol>
+                  <span className="shrink-0 text-right text-[11px] tabular-nums @5xl:text-[12px]">
+                    {state === 'done' ? (
+                      <motion.span
+                        initial={reduced ? false : { opacity: 0, x: 4 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="text-[#E6F03C]"
+                      >
+                        {step.result}
+                      </motion.span>
+                    ) : state === 'running' ? (
+                      <span className="text-white/40">en cours…</span>
+                    ) : (
+                      <span className="text-white/25">en attente</span>
+                    )}
+                  </span>
+                </motion.li>
+              );
+            })}
+          </ol>
 
-        <p className="mt-3 shrink-0 text-[11px] leading-relaxed text-white/35">
-          GOR ne lit que les comptes auxquels vous avez accès dans Salesforce.
-          Chaque signal reste rattaché à sa source et à sa date.
-        </p>
+          <p className="mt-3 shrink-0 text-[11px] leading-relaxed text-white/35">
+            GOR ne lit que vos comptes. Chaque signal garde sa source et sa
+            date.
+          </p>
+        </div>
       </div>
     </motion.div>
   );

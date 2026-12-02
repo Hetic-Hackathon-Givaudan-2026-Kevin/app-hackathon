@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Maximize2, Minimize2, Minus, X } from 'lucide-react';
+import EmbedChrome from '@/components/embed/EmbedChrome';
 
 /**
  * Le volet GOR, dans ses deux états.
@@ -13,6 +14,11 @@ import { Maximize2, Minimize2, Minus, X } from 'lucide-react';
  * **Agrandi** — une surface de travail qui se superpose à l'écran, assombrit
  * l'hôte et centre l'attention. Ce n'est plus un coup d'œil, c'est un moment
  * de travail, et la mise en page à l'intérieur change en conséquence.
+ *
+ * Le contenu est monté directement dans la page. Il a longtemps vécu dans une
+ * iframe, ce qui obligeait à un pont de messages pour la seule touche Échap —
+ * un événement clavier déclenché dans un cadre ne remonte pas à la page qui
+ * l'héberge. Plus de cadre, plus de pont : l'écouteur ci-dessous suffit.
  *
  * Deux règles tiennent tout le dimensionnement :
  *
@@ -31,7 +37,6 @@ export default function GorPanel({
   onClose: () => void;
 }) {
   const reduced = useReducedMotion();
-  const frame = useRef<HTMLIFrameElement>(null);
 
   // Le défilement de l'hôte est gelé tant que la superposition est ouverte,
   // et restauré exactement comme il était — on ne force pas `auto`, qui
@@ -55,24 +60,6 @@ export default function GorPanel({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [expanded, onToggleExpand, onClose]);
-
-  // Un clavier pressé dans l'iframe ne remonte pas jusqu'ici : le volet nous
-  // envoie donc un message. On vérifie l'origine ET la fenêtre émettrice —
-  // sans ces deux contrôles, n'importe quel cadre de la page pourrait piloter
-  // le volet.
-  useEffect(() => {
-    const onMessage = (event: MessageEvent) => {
-      if (event.origin !== window.origin) return;
-      if (event.source !== frame.current?.contentWindow) return;
-      if (event.data?.type !== 'gor:collapse') return;
-
-      if (expanded) onToggleExpand();
-      else onClose();
-    };
-
-    window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
   }, [expanded, onToggleExpand, onClose]);
 
   // Ancré : une fenêtre qui monte de la barre d'utilitaires, en bas à gauche,
@@ -145,15 +132,10 @@ export default function GorPanel({
           </div>
         </header>
 
-        {/* `min-h-0` : sans lui l'iframe pousse le conteneur flex au-delà de
-            sa hauteur, et c'est la page qui déborde au lieu du volet qui
+        {/* `min-h-0` : sans lui le contenu pousse le conteneur flex au-delà
+            de sa hauteur, et c'est la page qui déborde au lieu du volet qui
             défile. Le contenu, lui, isole son défilement du nôtre. */}
-        <iframe
-          ref={frame}
-          src="/embed"
-          title="Opportunity Radar"
-          className="min-h-0 w-full flex-1 border-0 bg-[#e2e2e2]"
-        />
+        <EmbedChrome />
       </motion.section>
     </>
   );

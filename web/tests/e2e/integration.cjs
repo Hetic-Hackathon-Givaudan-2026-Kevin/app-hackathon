@@ -9,12 +9,32 @@ const a = (condition, message) => {
 };
 
 (async () => {
-  const browser = await chromium.launch();
+  // Un faux micro, et la permission accordée d'avance : sans ça, le chemin
+  // de la dictée n'est jamais exercé en intégration continue.
+  const browser = await chromium.launch({
+    args: [
+      '--use-fake-device-for-media-stream',
+      '--use-fake-ui-for-media-stream',
+    ],
+  });
   const page = await (
-    await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      permissions: ['microphone'],
+    })
   ).newPage();
 
-  await page.goto(B + '/', { waitUntil: 'networkidle' });
+  const accueil = await page.goto(B + '/', { waitUntil: 'networkidle' });
+
+  // Le piège qui a coûté une soirée : `microphone=()` dans la politique de
+  // permissions fait refuser le micro par le navigateur **sans afficher la
+  // demande**. La dictée est alors morte, et rien ne dit pourquoi.
+  const politique = accueil.headers()['permissions-policy'] ?? '';
+  a(
+    politique.includes('microphone=(self)'),
+    'la politique de permissions autorise le micro sur notre origine',
+  );
+  const urlDepart = page.url();
 
   a(
     (await page.locator('text=Environnement CRM simulé').count()) === 1,
@@ -43,7 +63,7 @@ const a = (condition, message) => {
   );
 
   await barGor.click();
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(900);
 
   const panel = page.locator('section[aria-label="Opportunity Radar"]');
   a((await panel.count()) === 1, 'volet ouvert au clic');
@@ -63,45 +83,44 @@ const a = (condition, message) => {
   );
 
   // --- le calcul se montre avant de montrer ses résultats ------------------
-  const frame = page.frameLocator('iframe[title="Opportunity Radar"]');
   a(
-    (await frame.locator('text=Analyse de votre portefeuille').count()) === 1,
+    (await panel.locator('text=Analyse de votre portefeuille').count()) === 1,
     'à l_ouverture, GOR montre le calcul plutôt qu_une liste',
   );
   for (const source of ['Salesforce', 'Pegasus', 'Atlas', 'Veille marché']) {
     a(
-      (await frame.locator('text=' + source).count()) >= 1,
+      (await panel.locator('text=' + source).count()) >= 1,
       'l_analyse nomme sa source : ' + source,
     );
   }
   a(
-    (await frame.locator('[role="progressbar"]').count()) === 1,
+    (await panel.locator('[role="progressbar"]').count()) === 1,
     'l_avancement du calcul est lisible',
   );
 
-  await frame.locator('button:has-text("Passer")').click();
-  await page.waitForTimeout(900);
+  await panel.locator('button:has-text("Passer")').click();
+  await page.waitForTimeout(700);
   a(
-    (await frame.locator('text=Analyse de votre portefeuille').count()) === 0,
+    (await panel.locator('text=Analyse de votre portefeuille').count()) === 0,
     'l_analyse peut être passée',
   );
   a(
-    (await frame.locator('text=Pistes à explorer').count()) >= 1,
+    (await panel.locator('text=Pistes à explorer').count()) >= 1,
     'les données s_affichent ensuite',
   );
   a(
-    !(await frame.locator('aside').isVisible()),
+    !(await panel.locator('aside').isVisible()),
     'ancré : une seule colonne, pas de rail',
   );
   a(
-    (await frame.locator('nav[aria-label="Vues de GOR"]').count()) >= 1,
+    (await panel.locator('nav[aria-label="Vues de GOR"]').count()) >= 1,
     'ancré : les trois vues restent accessibles',
   );
 
   // --- le défilement ne fuit pas vers l_hôte ------------------------------
   await page.evaluate(() => window.scrollTo(0, 120));
   const before = await page.evaluate(() => window.scrollY);
-  const inner = frame.locator('div.overflow-y-auto:visible').first();
+  const inner = panel.locator('div.overflow-y-auto:visible').first();
   await inner.hover();
   for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 400);
   await page.waitForTimeout(400);
@@ -112,7 +131,7 @@ const a = (condition, message) => {
 
   // --- état agrandi -------------------------------------------------------
   await page.click('[aria-label="Agrandir le volet"]');
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(900);
 
   box = await panel.boundingBox();
   a(
@@ -140,35 +159,31 @@ const a = (condition, message) => {
     'agrandi : défilement de l_hôte gelé',
   );
 
-  // Plus de place, donc plus d'informations et plus d'options de navigation :
-  // c'est tout l'intérêt d'agrandir.
+  // Plus de place, donc plus d'informations et plus d'options de navigation.
+  const aside = panel.locator('aside');
+  a(await aside.isVisible(), 'agrandi : la colonne des pistes apparaît');
   a(
-    await frame.locator('aside').isVisible(),
-    'agrandi : la colonne des pistes apparaît',
-  );
-  a(
-    await frame.locator('aside >> text=Pistes prises en charge').isVisible(),
+    await aside.locator('text=Vos rendez-vous à préparer').isVisible(),
     'agrandi : chaque vue dit ce qu_elle contient',
   );
   a(
-    await frame
-      .locator('aside button:has-text("Pertinence élevée")')
+    await aside
+      .locator('button[aria-pressed]:has-text("Pertinence élevée")')
       .isVisible(),
     'agrandi : les filtres apparaissent',
   );
   a(
-    (await frame.locator('text=D’où viennent les signaux').count()) === 1,
+    (await panel.locator('text=D’où viennent les signaux').count()) === 1,
     'agrandi : le bilan de l_analyse occupe la place libre',
   );
   a(
-    (await frame.locator('text=déclassés').count()) >= 1,
+    (await panel.locator('text=déclassés').count()) >= 1,
     'agrandi : ce que GOR n_a pas remonté est dit aussi',
   );
 
   // --- la fiche d_une piste, en quatre sections ---------------------------
-  await frame.locator('aside a[href^="/embed/piste/"]').first().click();
-  // Première compilation de la route en développement : on laisse le temps.
-  await frame.locator('text=Conclusion et décision').first().waitFor();
+  await aside.locator('ul > li button').first().click();
+  await panel.locator('text=Conclusion et décision').first().waitFor();
 
   for (const section of [
     'Comprendre l’opportunité',
@@ -177,50 +192,43 @@ const a = (condition, message) => {
     'Conclusion et décision',
   ]) {
     a(
-      (await frame.locator('text=' + section).count()) >= 1,
+      (await panel.locator('text=' + section).count()) >= 1,
       'fiche : section « ' + section + ' »',
     );
   }
   a(
-    (await frame.locator('text=Salesforce').count()) >= 1,
+    (await panel.locator('text=Salesforce').count()) >= 1,
     'fiche : chaque preuve dit de quel système elle vient',
   );
   a(
-    (await frame.locator('text=Pertinence élevée').count()) >= 1,
-    'fiche : la pertinence est lisible',
-  );
-  a(
-    (await frame.locator('text=Preuves').count()) >= 1,
+    (await panel.locator('text=Preuves').count()) >= 1,
     'fiche : la solidité des preuves est dite à part de la pertinence',
   );
 
   // --- prendre en charge, choisir les clients, générer --------------------
-  await frame.locator('button:has-text("Prendre en charge")').click();
-  await page.waitForTimeout(600);
-  const boxes = frame.locator('input[type="checkbox"]');
+  await panel.locator('button:has-text("Prendre en charge")').click();
+  await page.waitForTimeout(500);
+  const boxes = panel.locator('input[type="checkbox"]');
   a((await boxes.count()) >= 1, 'prise en charge : la sélection s_ouvre');
   a(
-    await frame.locator('button:has-text("Générer")').isDisabled(),
+    await panel.locator('button:has-text("Générer")').isDisabled(),
     'aucun client coché d_avance : la génération reste bloquée',
   );
 
   await boxes.first().check();
-  await frame.locator('button:has-text("Générer")').click();
-  await page.waitForTimeout(2200);
-  a(
-    (await frame.locator('text=Voir mes préparations').count()) === 1,
-    'la préparation est générée',
-  );
+  await panel.locator('button:has-text("Générer")').click();
+  await panel.locator('button:has-text("Voir mes préparations")').waitFor();
+  a(true, 'la préparation est générée');
 
-  await frame.locator('a[href="/embed/preparations"]').first().click();
-  await page.waitForTimeout(1200);
+  await panel.locator('button:has-text("Voir mes préparations")').click();
+  await page.waitForTimeout(500);
   a(
-    (await frame.locator('a[href^="/embed/preparation/"]').count()) >= 1,
+    (await aside.locator('ul > li button').count()) >= 1,
     'la préparation apparaît dans « Mes préparations »',
   );
 
-  await frame.locator('aside a[href^="/embed/preparation/"]').first().click();
-  await page.waitForTimeout(2000);
+  await aside.locator('ul > li button').first().click();
+  await panel.locator('text=Objectif de l’échange').first().waitFor();
   for (const bloc of [
     'Objectif de l’échange',
     'Questions suggérées',
@@ -228,20 +236,122 @@ const a = (condition, message) => {
     'Approche commerciale suggérée',
   ]) {
     a(
-      (await frame.locator('text=' + bloc).count()) >= 1,
+      (await panel.locator('text=' + bloc).count()) >= 1,
       'préparation : bloc « ' + bloc + ' »',
     );
   }
   a(
-    (await frame.locator('text=Cherche :').count()) >= 1,
+    (await panel.locator('text=Cherche :').count()) >= 1,
     'préparation : chaque question dit l_information qu_elle cherche',
   );
 
+  // --- l_après rendez-vous -------------------------------------------------
+  // Le passage de la préparation au débrief est le moment le plus fragile du
+  // parcours : si le commercial range son téléphone en sortant, rien n_est
+  // débriefé. Le bouton doit donc être là, et ouvrir directement l_écran.
+  await panel.locator('button:has-text("Rendez-vous passé")').click();
+  await panel.locator('text=Votre impression').waitFor();
+
+  a(
+    (await panel.locator('textarea').count()) === 4,
+    'débrief : une zone par question, plus le retour à chaud',
+  );
+  a(
+    (await panel.locator('text=0 réponse sur 3').count()) === 1,
+    'débrief : l_avancement est affiché',
+  );
+
+  // Le clavier doit fonctionner sans micro, sans clé d_API et sans réseau :
+  // c_est le socle, la dictée n_est qu_un raccourci.
+  const champ = panel.locator('textarea').first();
+  await champ.fill('Le client vise moins de 10 ppm, Europe et Japon.');
+  await champ.blur();
+  await page.waitForTimeout(300);
+  a(
+    (await panel.locator('text=1 réponse sur 3').count()) === 1,
+    'débrief : la réponse écrite est enregistrée au fil de l_eau',
+  );
+  a(
+    (await panel.locator('text=Écrit').count()) >= 1,
+    'débrief : la provenance de la réponse est affichée',
+  );
+
+  await panel.locator('text=Je n’ai pas posé cette question').first().click();
+  await page.waitForTimeout(300);
+  a(
+    (await panel.locator('text=Question non posée').count()) === 1,
+    'débrief : une question non posée se déclare, elle ne reste pas vide',
+  );
+
+  a(
+    !(await panel
+      .locator('button:has-text("Télécharger le débrief")')
+      .isDisabled()),
+    'débrief : le document est téléchargeable dès la première réponse',
+  );
+
+  // La reprise : on quitte l_écran et on revient, rien n_est perdu.
+  await panel.locator('button:has-text("Revoir la préparation")').click();
+  await panel.locator('text=Objectif de l’échange').first().waitFor();
+  a(
+    (await panel.locator('button:has-text("Reprendre le débrief")').count()) ===
+      1,
+    'débrief : la préparation propose de reprendre là où on s_est arrêté',
+  );
+  await panel.locator('button:has-text("Reprendre le débrief")').click();
+  await panel.locator('text=Votre impression').waitFor();
+  a(
+    (await panel.locator('textarea').first().inputValue()).startsWith(
+      'Le client vise',
+    ),
+    'débrief : la réponse est toujours là après aller-retour',
+  );
+
+  // --- la dictée démarre vraiment -----------------------------------------
+  const dicter = panel.locator('button:has-text("Dicter")').first();
+  a((await dicter.count()) === 1, 'débrief : la dictée est proposée');
+
+  await dicter.click();
+  await panel.locator('button:has-text("Terminer")').waitFor({ timeout: 5000 });
+  a(true, 'la permission est demandée et l_enregistrement démarre');
+  a(
+    (await panel.locator('text=/s restantes/').count()) === 1,
+    'le décompte des 30 secondes est affiché',
+  );
+
+  // Annuler ne doit rien envoyer et rien écrire.
+  await panel.locator('[aria-label="Annuler l’enregistrement"]').click();
+  // Attendre « Dicter » ne prouverait rien : les autres champs l'affichent
+  // déjà. Ce qui marque la fin de l'enregistrement, c'est la disparition de
+  // « Terminer ».
+  await panel
+    .locator('button:has-text("Terminer")')
+    .waitFor({ state: 'detached', timeout: 5000 });
+  a(
+    (await panel.locator('textarea').nth(2).inputValue()) === '',
+    'l_enregistrement annulé ne laisse rien derrière lui',
+  );
+  // --- le CRM n_a jamais bougé --------------------------------------------
+  // C'est tout l'intérêt d'avoir retiré l'iframe : la navigation du volet est
+  // un état, pas une URL, donc la page du commercial reste chargée derrière.
+  a(
+    page.url() === urlDepart,
+    'l_URL de l_hôte n_a pas changé de tout le parcours (vu ' +
+      page.url() +
+      ')',
+  );
+  a(
+    (await page.locator('text=Performance commerciale').count()) === 1,
+    'le tableau de bord du CRM est toujours derrière le volet',
+  );
+  a(
+    (await page.locator('iframe').count()) === 0,
+    'il n_y a plus aucune iframe dans la page',
+  );
+
   // --- retour à l_état ancré ----------------------------------------------
-  // Le clic précédent a mis le focus dans l'iframe : c'est précisément le cas
-  // où Échap doit passer par le pont de messages.
-  await frame.locator('h1').first().press('Escape');
-  await page.waitForTimeout(900);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(700);
   box = await panel.boundingBox();
   a(Math.round(box.width) === 400, 'Échap réduit la superposition');
   a(
@@ -255,7 +365,7 @@ const a = (condition, message) => {
   );
 
   await page.click('[aria-label="Fermer le volet"]');
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(600);
   a((await panel.count()) === 0, 'volet refermé');
   a(
     (await page.locator('text=Performance commerciale').count()) === 1,

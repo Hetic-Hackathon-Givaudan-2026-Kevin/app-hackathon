@@ -1,4 +1,5 @@
-import Link from 'next/link';
+'use client';
+
 import { ChevronLeft } from 'lucide-react';
 
 /**
@@ -21,28 +22,29 @@ export default function EmbedFrame({
 }: {
   title: string;
   subtitle?: string;
-  back?: { href: string; label: string };
+  back?: { label: string; onBack: () => void };
   /** Qualificatifs de l'échange : priorité, potentiel, catégorie. */
   pills?: { label: string }[];
   children: React.ReactNode;
 }) {
   return (
     <>
-      <header className="shrink-0 border-b border-black/5 bg-[#f4f4f4] px-4 py-3 lg:px-6">
+      <header className="shrink-0 border-b border-black/5 bg-[#f4f4f4] px-4 py-3 @5xl:px-6">
         {back && (
-          <Link
-            href={back.href}
-            className="mb-1.5 -ml-1 inline-flex items-center gap-1 rounded text-[12px] text-[#667085] transition-colors hover:text-[#172033] md:hidden"
+          <button
+            type="button"
+            onClick={back.onBack}
+            className="mb-1.5 -ml-1 inline-flex items-center gap-1 rounded text-[12px] text-[#667085] transition-colors hover:text-[#172033] @3xl:hidden"
           >
             <ChevronLeft size={13} />
             {back.label}
-          </Link>
+          </button>
         )}
-        <h1 className="text-[15px] leading-snug font-medium text-balance lg:text-[18px]">
+        <h1 className="text-[15px] leading-snug font-medium text-balance @5xl:text-[18px]">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-0.5 text-[12px] text-[#667085] lg:text-[13px]">
+          <p className="mt-0.5 text-[12px] text-[#667085] @5xl:text-[13px]">
             {subtitle}
           </p>
         )}
@@ -60,7 +62,7 @@ export default function EmbedFrame({
         )}
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 lg:px-6 lg:py-5">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 @5xl:px-6 @5xl:py-5">
         {children}
       </div>
     </>

@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check, CircleAlert, Loader2 } from 'lucide-react';
 import { PERTINENCE_LABEL } from '@/lib/pistes';
 import {
   STATUT_CLASS,
   STATUT_LABEL,
+  goTo,
   setSelection,
   setStatut,
   statutOf,
@@ -135,13 +135,14 @@ export default function PisteDecision({
               générée{retenus.length > 1 ? 's' : ''} pour cette piste.
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <Link
-                href="/embed/preparations"
+              <button
+                type="button"
+                onClick={() => goTo('preparations')}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#172033] px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#0f1726]"
               >
                 Voir mes préparations
                 <ArrowRight size={13} />
-              </Link>
+              </button>
               <button
                 type="button"
                 onClick={() => openSelection(retenus)}
@@ -159,8 +160,7 @@ export default function PisteDecision({
             className="mt-2"
           >
             <p className="text-[12px] leading-relaxed text-[#667085]">
-              Choisissez les clients sur lesquels explorer cette piste. Une
-              préparation individualisée sera produite pour chacun.
+              Choisissez vos clients. GOR prépare un rendez-vous pour chacun.
             </p>
 
             <ul className="mt-2 flex flex-col gap-1">
@@ -249,8 +249,8 @@ export default function PisteDecision({
           >
             <p className="text-[13px] leading-relaxed">
               {statut === 'mis_de_cote'
-                ? 'Conservée sans action immédiate. Elle reste dans l’historique.'
-                : 'Jugée non pertinente. Elle ne sera plus notifiée, mais rien n’est supprimé.'}
+                ? 'Mise de côté. Vous la retrouverez dans l’historique.'
+                : 'Écartée. Vous ne serez plus notifié, et rien n’est supprimé.'}
             </p>
             <button
               type="button"
