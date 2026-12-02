@@ -7,6 +7,7 @@ import Analysis from '@/components/embed/Analysis';
 import EmbedNav, { useNavCounts } from '@/components/embed/EmbedNav';
 import DebriefScreen from '@/components/embed/DebriefScreen';
 import ListScreen from '@/components/embed/ListScreen';
+import PendantScreen from '@/components/embed/PendantScreen';
 import PisteDetail from '@/components/embed/PisteDetail';
 import PreparationDetail from '@/components/embed/PreparationDetail';
 import ViewList from '@/components/embed/ViewList';
@@ -163,7 +164,9 @@ export default function EmbedChrome() {
             </aside>
 
             <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-              {state.debrief ? (
+              {state.pendant ? (
+                <PendantScreen preparationId={state.pendant} />
+              ) : state.debrief ? (
                 <DebriefScreen preparationId={state.debrief} />
               ) : state.piste ? (
                 <PisteDetail pisteId={state.piste} />

@@ -196,6 +196,30 @@ export function basculerNonAbordee(preparationId: string, questionId: string) {
   });
 }
 
+/**
+ * Déclarer d'un coup les questions non posées, sans rien écraser.
+ *
+ * C'est le seul point par lequel le rendez-vous écrit dans le débrief : à la
+ * fin de l'échange, les questions que le commercial n'a pas marquées comme
+ * posées arrivent ici. Contrairement à `basculerNonAbordee`, cette fonction
+ * n'inverse rien — elle ajoute. Appelée deux fois, elle fait la même chose
+ * qu'une fois, et elle laisse tranquille une question à laquelle une réponse
+ * a déjà été donnée : on ne contredit jamais ce que le commercial a écrit.
+ */
+export function declarerNonAbordees(
+  preparationId: string,
+  questionIds: string[],
+) {
+  majDebrief(preparationId, (debrief) => {
+    const ajoutees = questionIds.filter(
+      (id) => !debrief.nonAbordees.includes(id) && !debrief.reponses[id],
+    );
+    if (ajoutees.length === 0) return debrief;
+
+    return { ...debrief, nonAbordees: [...debrief.nonAbordees, ...ajoutees] };
+  });
+}
+
 /** Combien de questions ont reçu une réponse ou été écartées. */
 export function avancement(debrief: Debrief, total: number) {
   const traitees = new Set([
