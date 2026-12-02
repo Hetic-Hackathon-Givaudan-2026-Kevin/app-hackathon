@@ -109,6 +109,9 @@ lib/
   rendezvous.ts         le temps restant, en fonctions pures
   prospects.ts          la veille marché : signaux publics, qualification
   approche.ts           les questions d'un premier contact
+  ponts.ts              les deux ponts entre portefeuille et veille
+  arguments.ts          les arguments de vente, chacun avec sa preuve
+  besoins.ts            les sujets voisins d'un besoin déjà détecté
   rendezvous-store.ts   le rendez-vous : heure, canal, questions posées
   debrief-store.ts      le compte rendu d'après rendez-vous
   debrief-pdf.ts        le document transmis
@@ -275,6 +278,18 @@ Trois choses à savoir :
 Ce que le script ne touche pas : les vocabulaires fermés ci-dessus. Payer un
 modèle pour faire moins bien qu'une table de six entrées n'aurait pas de sens.
 
+### « À quoi ça sert ? »
+
+Un bouton à côté du nom, dans l'en-tête du volet, ouvre `AideScreen` : ce que
+l'outil fait en cinq moments, ce qu'il y a dans le moteur — d'où viennent les
+données, comment un sujet remonte, comment les deux mondes se parlent, pourquoi
+des règles plutôt qu'un modèle partout — et ce qu'il s'interdit. Les chiffres
+cités y sont calculés, pas écrits en dur.
+
+Il se superpose sans rien effacer : on le referme et on retrouve exactement
+l'écran qu'on regardait. C'est pour ça que c'est un booléen à côté de la
+navigation, et pas une vue de plus.
+
 ### La veille marché
 
 GOR travaillait sur un portefeuille fermé : 20 clients, des signaux internes.
@@ -294,6 +309,36 @@ est beaucoup plus fragile qu'en interne.
   concurrents : ils sont **disqualifiés, pas pénalisés** — aucun barème ne doit
   pouvoir faire remonter Cargill ou Ingredion comme prospect. Et le portefeuille
   est dédoublonné, par le nom comme par le groupe.
+
+**Les deux ponts avec le portefeuille** (`lib/ponts.ts`) sont ce qui
+transforme deux fonctionnalités en un outil. Sur une fiche prospect, GOR montre
+les clients déjà traités sur le même sujet, avec leur preuve datée — « on sait
+faire » plutôt que « on pourrait ». Et dans l'autre sens, il remonte les
+opportunités sans signal depuis plus d'un mois en leur associant un fait public
+du même sujet : une réduction de sucre arrêtée sur « aucun objectif chiffré »,
+et un concurrent qui annonce une gamme à moins 30 %.
+
+Le rapprochement passe par une table d'équivalences écrite à la main — la
+veille parle en thèmes, le CRM en catégories — et **sans aucun repli
+générique** : si rien ne correspond vraiment, rien n'est remonté. La première
+version avait un repli, et il proposait un article sur la crise des œufs pour
+une réglementation sur les microplastiques.
+
+**Convertir, pas seulement comprendre.** Les trois questions servent à
+comprendre ; `lib/arguments.ts` sert à convaincre. Chaque argument de vente
+porte sa preuve — ce que le prospect a annoncé lui-même, ce que fait le marché,
+ou ce que Givaudan a déjà livré — et **nomme l'objection qu'il désamorce**,
+parce qu'un commercial au téléphone ne lit pas une liste dans l'ordre : il va
+chercher la réponse à ce qu'on vient de lui dire.
+
+**Creuser les besoins d'un client existant.** `lib/besoins.ts` propose, à
+partir d'un sujet déjà détecté, celui qui en découle : réduire le sucre amène
+l'amertume des édulcorants, une base végétale amène le masquage. Ce sont des
+**conséquences techniques**, pas des corrélations — le calcul de co-occurrence
+a été fait et ne donne rien sur vingt clients, où chaque paire de sujets
+n'apparaît qu'une fois. Afficher « 1 client sur 20 » comme une tendance serait
+une statistique inventée ; une règle métier est discutable par un expert, ce
+qu'une matrice de corrélation n'est pas.
 
 Les questions d'un premier contact sont dans `lib/approche.ts`, séparées de
 celles du portefeuille : un premier appel ne creuse pas un besoin, il valide un

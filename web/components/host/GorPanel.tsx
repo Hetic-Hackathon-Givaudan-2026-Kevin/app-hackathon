@@ -1,8 +1,15 @@
 'use client';
 
+import { ouvrirAide } from '@/lib/embed-store';
 import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Maximize2, Minimize2, Minus, X } from 'lucide-react';
+import {
+  CircleQuestionMark,
+  Maximize2,
+  Minimize2,
+  Minus,
+  X,
+} from 'lucide-react';
 import EmbedChrome from '@/components/embed/EmbedChrome';
 
 /**
@@ -107,6 +114,16 @@ export default function GorPanel({
         <header className="flex h-9 shrink-0 items-center gap-2 bg-[#172033] px-3 text-white">
           <span className="size-1.5 rounded-full bg-[#E6F03C]" />
           <h2 className="text-[13px] font-medium">Opportunity Radar</h2>
+          {/* Juste à côté du nom : la question que se pose tout le monde en
+              découvrant l'outil. Elle doit être là où on la cherche, pas dans
+              un menu. */}
+          <button
+            type="button"
+            onClick={ouvrirAide}
+            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-medium text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+          >
+            <CircleQuestionMark size={11} />À quoi ça sert ?
+          </button>
           <div className="ml-auto flex items-center gap-0.5">
             <button
               type="button"

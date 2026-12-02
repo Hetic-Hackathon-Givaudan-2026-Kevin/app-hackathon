@@ -58,6 +58,44 @@ signal est réel, trouver qui décide, et obtenir un deuxième rendez-vous.
 `lib/approche.ts` compose donc ses propres questions, sans toucher à celles du
 portefeuille.
 
+## Les deux ponts avec le portefeuille
+
+La veille et le portefeuille ne devaient pas rester deux moitiés séparées. Un
+commercial de Givaudan l'a dit après la démonstration : les clients qui
+marchent bien doivent servir à convertir les prospects, et les clients bloqués
+doivent pouvoir être débloqués par ce qu'on trouve dehors.
+
+**Pont 1 — le portefeuille sert la prospection.** Sur la fiche d'un prospect,
+GOR montre les clients du portefeuille déjà traités sur le même sujet, avec la
+preuve datée : un projet actif, un échantillon envoyé, un échange. Ça
+transforme « on pourrait » en « on sait faire ». L'interface rappelle la limite
+d'usage : ça sert à savoir que la maison sait faire, pas à citer un nom — on ne
+nomme pas un client à un prospect sans son accord.
+
+**Pont 2 — la prospection ressert le portefeuille.** Une opportunité qui dort
+ne se débloque pas en rappelant pour rappeler : le commercial n'a rien de
+nouveau à dire, et il le sait, donc il ne rappelle pas. GOR remonte donc les
+opportunités sans le moindre signal depuis plus d'un mois — le seuil à trente
+jours est celui de la plupart des CRM — et leur associe un fait public du même
+sujet. Le meilleur exemple du jeu de données le dit mieux qu'un argumentaire :
+une opportunité de réduction du sucre arrêtée sur « aucun objectif chiffré »,
+et un concurrent qui annonce publiquement une gamme à moins 30 %. Le chiffre
+qui manquait vient d'être donné par le marché.
+
+**Le rapprochement est explicite, jamais calculé par similarité de mots.** La
+veille parle en thèmes de marché, le CRM en catégories d'opportunité : une
+table d'équivalences écrite à la main est le seul endroit où les deux
+vocabulaires se rencontrent. Et il n'y a **aucun repli générique** : si aucun
+signal public ne parle réellement du même sujet, la situation n'est pas
+remontée. La première version en avait un, et elle a produit exactement le
+contresens qu'on redoutait — un article sur la crise des œufs proposé pour une
+réglementation sur les microplastiques. Deux situations avec un levier
+défendable valent mieux que cinq dont une est absurde.
+
+**L'ordre d'affichage suit la solidité du levier**, pas l'ancienneté du
+silence : un fait daté se raconte mieux au téléphone qu'un article sans date,
+même si le silence dure depuis plus longtemps.
+
 ## Conséquences
 
 Ce qu'on accepte :
