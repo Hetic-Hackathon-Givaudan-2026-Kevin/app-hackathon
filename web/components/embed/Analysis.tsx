@@ -39,7 +39,10 @@ export interface AnalysisCounts {
   declassees: number;
 }
 
-const DELAY = 820;
+// Six étapes en 2,4 secondes, puis 0,8 seconde pour l'onde de fin du radar :
+// un peu plus de 3 secondes en tout. Assez pour lire que GOR croise plusieurs
+// sources, pas assez pour faire attendre.
+const DELAY = 400;
 
 export default function Analysis({
   counts,
@@ -120,9 +123,8 @@ export default function Analysis({
     const end = setTimeout(() => {
       markAnalysed();
       onDone();
-      // Assez long pour voir le cœur se défaire en pistes et les sujets
-      // déclassés sortir du champ.
-    }, 1700);
+      // Le temps de l'onde de fin du radar (0,8 s).
+    }, 800);
     return () => clearTimeout(end);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done, onDone]);
