@@ -8,6 +8,7 @@ import EmbedNav, { useNavCounts } from '@/components/embed/EmbedNav';
 import DebriefScreen from '@/components/embed/DebriefScreen';
 import ListScreen from '@/components/embed/ListScreen';
 import PendantScreen from '@/components/embed/PendantScreen';
+import ProspectDetail from '@/components/embed/ProspectDetail';
 import PisteDetail from '@/components/embed/PisteDetail';
 import PreparationDetail from '@/components/embed/PreparationDetail';
 import ViewList from '@/components/embed/ViewList';
@@ -20,6 +21,7 @@ import {
   railItems,
 } from '@/lib/embed';
 import type { Vue } from '@/lib/embed-store';
+import { getVeilleStats } from '@/lib/prospects';
 
 /**
  * Le volet, de l'analyse jusqu'au détail.
@@ -61,6 +63,8 @@ const DATA = {
   preparations: railItems(),
   byPiste: preparationsByPiste(),
 };
+const VEILLE = getVeilleStats();
+
 const COUNTS = analysisCounts();
 const SUMMARY = portfolioSummary();
 
@@ -69,7 +73,7 @@ const SCREENS: Record<
   {
     title: string;
     subtitle: string;
-    icon: 'explorer' | 'preparations' | 'historique';
+    icon: 'explorer' | 'veille' | 'preparations' | 'historique';
     invitation: { title: string; text: string };
   }
 > = {
@@ -80,6 +84,15 @@ const SCREENS: Record<
     invitation: {
       title: 'Choisissez une piste',
       text: 'GOR vous dit sur quoi il s’appuie et ce qui reste à vérifier.',
+    },
+  },
+  veille: {
+    title: 'Veille marché',
+    subtitle: `${VEILLE.retenus} entreprises hors portefeuille, ${VEILLE.signaux} signaux publics`,
+    icon: 'veille',
+    invitation: {
+      title: 'Choisissez une entreprise',
+      text: 'Chaque signal porte sa source et son lien : vous pouvez tout vérifier avant d’appeler.',
     },
   },
   preparations: {
@@ -163,25 +176,67 @@ export default function EmbedChrome() {
               </div>
             </aside>
 
+            {/*
+              Les écrans s'enchaînaient par un remplacement sec. Une
+              transition courte dit **dans quel sens** on se déplace : on
+              entre dans un détail, on revient à la liste. C'est une aide à
+              l'orientation, pas une décoration — d'où 0,22 seconde et un
+              déplacement de 8 pixels, assez pour être perçu, trop court pour
+              être attendu. Au-delà, on fait patienter quelqu'un qui sort de
+              réunion.
+
+              `mode="wait"` plutôt qu'un fondu croisé : deux écrans superposés
+              dans un volet de 380 pixels donnent une bouillie illisible.
+
+              La clé porte l'identifiant de l'écran, sinon React réutilise le
+              composant et il n'y a rien à animer. Et `useReducedMotion` coupe
+              tout — ce réglage système n'est pas un confort, c'est une
+              nécessité pour qui souffre de troubles vestibulaires.
+            */}
             <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-              {state.pendant ? (
-                <PendantScreen preparationId={state.pendant} />
-              ) : state.debrief ? (
-                <DebriefScreen preparationId={state.debrief} />
-              ) : state.piste ? (
-                <PisteDetail pisteId={state.piste} />
-              ) : state.preparation ? (
-                <PreparationDetail opportunityId={state.preparation} />
-              ) : (
-                <ListScreen
-                  data={DATA}
-                  title={screen.title}
-                  subtitle={screen.subtitle}
-                  icon={screen.icon}
-                  invitation={screen.invitation}
-                  summary={state.vue === 'explorer' ? SUMMARY : undefined}
-                />
-              )}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={
+                    state.prospect
+                      ? `prospect:${state.prospect}`
+                      : state.pendant
+                        ? `pendant:${state.pendant}`
+                        : state.debrief
+                          ? `debrief:${state.debrief}`
+                          : state.piste
+                            ? `piste:${state.piste}`
+                            : state.preparation
+                              ? `preparation:${state.preparation}`
+                              : `liste:${state.vue}`
+                  }
+                  initial={reduced ? false : { opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduced ? undefined : { opacity: 0, x: -8 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex min-h-0 min-w-0 flex-1 flex-col"
+                >
+                  {state.prospect ? (
+                    <ProspectDetail prospectId={state.prospect} />
+                  ) : state.pendant ? (
+                    <PendantScreen preparationId={state.pendant} />
+                  ) : state.debrief ? (
+                    <DebriefScreen preparationId={state.debrief} />
+                  ) : state.piste ? (
+                    <PisteDetail pisteId={state.piste} />
+                  ) : state.preparation ? (
+                    <PreparationDetail opportunityId={state.preparation} />
+                  ) : (
+                    <ListScreen
+                      data={DATA}
+                      title={screen.title}
+                      subtitle={screen.subtitle}
+                      icon={screen.icon}
+                      invitation={screen.invitation}
+                      summary={state.vue === 'explorer' ? SUMMARY : undefined}
+                    />
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </main>
           </motion.div>
         )}

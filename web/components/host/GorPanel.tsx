@@ -65,7 +65,10 @@ export default function GorPanel({
   // Ancré : une fenêtre qui monte de la barre d'utilitaires, en bas à gauche,
   // là où l'élément GOR se trouve. Jamais plus haute que l'écran.
   const docked =
-    'fixed inset-x-2 top-2 bottom-12 sm:inset-x-auto sm:top-auto sm:bottom-12 sm:left-3 ' +
+    // Sur téléphone, le volet occupe l'écran et s'arrête **au-dessus** de la
+    // barre GOR : à `bottom-12` son bord inférieur passait dessous, et le
+    // contenu semblait coupé net au lieu de se terminer.
+    'fixed inset-x-2 top-2 bottom-[4.25rem] sm:inset-x-auto sm:top-auto sm:bottom-12 sm:left-3 ' +
     'sm:h-[min(620px,calc(100dvh-5rem))] sm:w-[min(400px,calc(100vw-2rem))]';
 
   // Centrage par `inset-0 m-auto` et non par `translate` : Motion pilote déjà

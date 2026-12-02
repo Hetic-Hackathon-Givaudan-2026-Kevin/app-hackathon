@@ -196,7 +196,7 @@ export default function Analysis({
             />
           </div>
 
-          <ol className="mt-4 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain">
+          <ol className="defilement-clair mt-4 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain">
             {steps.map((step, index) => {
               const state =
                 index < done ? 'done' : index === done ? 'running' : 'waiting';

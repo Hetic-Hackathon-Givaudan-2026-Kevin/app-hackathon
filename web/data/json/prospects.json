@@ -1,0 +1,245 @@
+{
+  "_lisezmoi": [
+    "Veille marché : entreprises qui ne sont pas dans le portefeuille, repérées dans des sources PUBLIQUES.",
+    "Chaque signal porte sa source, sa date et son lien. Aucun signal sans lien : un prospect qu'on ne peut pas vérifier n'est pas un prospect.",
+    "Aucune donnée personnelle : on ne parle que d'entreprises et de leurs annonces publiques, jamais de personnes. C'est ce qui rend le filtre RGPD de Givaudan simple à appliquer.",
+    "Les entrées de « ecartes » sont aussi importantes que les autres : elles montrent ce que GOR a vu et refusé de remonter, avec la raison."
+  ],
+
+  "prospects": [
+    {
+      "id": "pro-1",
+      "company": "Austria Juice",
+      "group": "Groupe Agrana",
+      "country": "Autriche",
+      "category": "Jus et concentrés",
+      "theme": "Réduction du sucre",
+      "kind": "fabricant",
+      "size": "grand",
+      "market": "europe",
+      "signals": [
+        {
+          "what": "Lance une gamme de concentrés de jus à teneur réduite en sucre, au moins 30 % de sucre et de calories en moins, obtenue par un procédé de fermentation et sans édulcorant artificiel.",
+          "source": "FoodBev Media",
+          "date": "2026-05-22",
+          "url": "https://www.foodbev.com/news/austria-juice-targets-clean-label-demand-with-30-reduced-sugar-juice-line"
+        },
+        {
+          "what": "La gamme est présentée comme prête pour les marques de distributeur, et s'appuie sur la nouvelle catégorie réglementaire européenne « jus de fruits à teneur réduite en sucre », applicable depuis juin 2026.",
+          "source": "FoodBev Media",
+          "date": "2026-05-22",
+          "url": "https://www.foodbev.com/news/austria-juice-targets-clean-label-demand-with-30-reduced-sugar-juice-line"
+        }
+      ],
+      "fit": "Retirer 30 % du sucre d'un jus déséquilibre tout son profil : l'acidité ressort, le fruit s'efface. Reconstruire ce profil sans édulcorant artificiel est exactement ce que Givaudan sait faire.",
+      "entry": "Ils vendent à des marques de distributeur, donc le goût est leur seul argument de différenciation. Entrez par là, pas par le prix."
+    },
+    {
+      "id": "pro-2",
+      "company": "Biomel",
+      "country": "Royaume-Uni",
+      "category": "Boissons santé",
+      "theme": "Protéines végétales",
+      "kind": "marque",
+      "size": "moyen",
+      "market": "europe",
+      "signals": [
+        {
+          "what": "Lance une gamme de boissons protéinées : 20 g de protéines végétales et moins de 2,5 g de sucre pour 100 ml, sans édulcorant artificiel, en trois parfums.",
+          "source": "The Plant Base",
+          "date": "2026-07-16",
+          "url": "https://www.theplantbasemag.com/news/biomel-unveils-new-love-your-gut-protein-drink-range-expands-operations"
+        },
+        {
+          "what": "Ouvre un centre d'innovation et de production dans le Hertfordshire au quatrième trimestre 2026, et étend sa distribution de Whole Foods à Ocado puis à d'autres enseignes.",
+          "source": "The Plant Base",
+          "date": "2026-07-16",
+          "url": "https://www.theplantbasemag.com/news/biomel-unveils-new-love-your-gut-protein-drink-range-expands-operations"
+        }
+      ],
+      "fit": "20 g de protéines végétales sans édulcorant artificiel, c'est le cas d'école du masquage : les notes de pois et l'amertume sont le premier frein à la réachat. Et un centre d'innovation qui ouvre, c'est une équipe de développement qui se constitue maintenant.",
+      "entry": "Le moment est rare : ils montent leur capacité de développement et élargissent leur distribution en même temps. Les prochains parfums se décident dans les mois qui viennent."
+    },
+    {
+      "id": "pro-3",
+      "company": "Beyond Meat",
+      "country": "États-Unis, distribution européenne",
+      "category": "Boissons fonctionnelles et snacks",
+      "theme": "Protéines végétales",
+      "kind": "marque",
+      "size": "grand",
+      "market": "international",
+      "signals": [
+        {
+          "what": "Ouvre une gamme Phytosphere qui déborde de la viande végétale vers la boisson : des boissons protéinées aux parfums pêche-mangue, fraise-citronnade et cerise-baies.",
+          "source": "FoodBev Media",
+          "date": "2026-09-09",
+          "url": "https://www.foodbev.com/news/beyond-meat-continues-expansion-in-plant-protein-space-with-new-phytosphere-range"
+        },
+        {
+          "what": "La même gamme comprend une poudre protéinée à 20 g de protéines végétales et une barre de viande séchée végétale à 17 g, sans sucre ajouté.",
+          "source": "FoodBev Media",
+          "date": "2026-09-09",
+          "url": "https://www.foodbev.com/news/beyond-meat-continues-expansion-in-plant-protein-space-with-new-phytosphere-range"
+        }
+      ],
+      "fit": "Une marque qui passe du burger à la boisson change complètement de métier aromatique : des notes fruitées sur une base de pois, c'est un problème de masquage et de profil fruité simultané.",
+      "entry": "Grand compte : vérifiez d'abord la couverture commerciale en interne. Si personne ne le suit, l'entrée se fait sur la gamme boisson, qui est nouvelle pour eux."
+    },
+    {
+      "id": "pro-4",
+      "company": "Alpro",
+      "group": "Danone",
+      "country": "Belgique",
+      "category": "Boissons végétales",
+      "theme": "Protéines végétales",
+      "kind": "marque",
+      "size": "grand",
+      "market": "europe",
+      "signals": [
+        {
+          "what": "Lance des boissons de substitution de repas à base de soja et d'avoine : 20 g de protéines végétales par bouteille de 500 ml, en quatre parfums.",
+          "source": "FoodBev Media",
+          "date": "2026-01-27",
+          "url": "https://www.foodbev.com/news/danone-expands-alpro-portfolio-with-plant-based-meal-replacement-drinks"
+        },
+        {
+          "what": "Déploiement commencé sur plusieurs marchés européens, dont la Belgique et l'Allemagne, avec une extension prévue à la région.",
+          "source": "FoodBev Media",
+          "date": "2026-01-27",
+          "url": "https://www.foodbev.com/news/danone-expands-alpro-portfolio-with-plant-based-meal-replacement-drinks"
+        }
+      ],
+      "fit": "Un mélange soja-avoine à 20 g de protéines pose deux problèmes à la fois : les notes végétales du soja et la texture farineuse de l'avoine. Masquage et sensation en bouche vont ensemble.",
+      "entry": "Très grand groupe, probablement déjà suivi. À traiter comme une extension de périmètre plutôt qu'une prospection : la gamme est nouvelle, le contact peut-être pas."
+    },
+    {
+      "id": "pro-5",
+      "company": "Lesieur et Amora",
+      "country": "France",
+      "category": "Sauces froides",
+      "theme": "Reformulation sous contrainte",
+      "kind": "marque",
+      "size": "grand",
+      "market": "europe",
+      "signals": [
+        {
+          "what": "La presse spécialisée rapporte que les marques de sauces froides, dont Lesieur et Amora, s'adaptent et innovent face à la crise des œufs.",
+          "source": "LSA",
+          "date": null,
+          "url": "https://www.lsa-conso.fr/marche-des-sauces-froides-face-a-la-crise-des-ufs-les-marques-comme-lesieur-et-amora-s-adaptent-et-innovent,464437/"
+        }
+      ],
+      "fit": "Retirer ou réduire l'œuf d'une mayonnaise, c'est perdre d'un coup le gras, la tenue et une partie du goût. C'est l'un des rares cas où aromatique et texture doivent être traités ensemble.",
+      "entry": "Une contrainte d'approvisionnement crée une urgence que le marketing ne crée jamais. C'est le meilleur moment pour proposer une alternative déjà prête."
+    },
+    {
+      "id": "pro-6",
+      "company": "LANCH",
+      "country": "Allemagne",
+      "category": "Marques de créateurs",
+      "theme": "Lancements rapides",
+      "kind": "fabricant",
+      "size": "moyen",
+      "market": "europe",
+      "signals": [
+        {
+          "what": "Lève 26 millions d'euros pour développer des marques alimentaires portées par des créateurs de contenu.",
+          "source": "EU-Startups",
+          "date": "2025-02-01",
+          "url": "https://www.eu-startups.com/2025/02/order-up-foodtech-lanch-bags-e26-million-to-scale-food-brands/"
+        }
+      ],
+      "fit": "Un modèle qui lance une marque en quelques semaines a besoin de profils aromatiques prêts à l'emploi et reproductibles, pas de six mois de développement. C'est un besoin de catalogue, pas de projet.",
+      "entry": "Signal le plus ancien de la liste : à recouper avant d'appeler. Si le modèle a tenu, le volume de lancements est leur contrainte principale."
+    }
+  ],
+
+  "ecartes": [
+    {
+      "company": "Saltwell Group",
+      "reason": "fournisseur",
+      "detail": "Vend un sel à teneur réduite en sodium, de 35 à 40 % de sodium en moins. C'est un fournisseur d'ingrédients : un concurrent ou un partenaire, pas un client potentiel.",
+      "source": "Food Ingredients First",
+      "date": "2026-11-09",
+      "url": "https://www.foodingredientsfirst.com/news/fi-europe-2026-clean-label-reformulation.html"
+    },
+    {
+      "company": "CJ BIO",
+      "reason": "fournisseur",
+      "detail": "Présente une solution salée clean label à Fi Europe 2026. Maison d'ingrédients, donc hors périmètre de prospection.",
+      "source": "PR Newswire",
+      "date": "2026-11-01",
+      "url": "https://www.prnewswire.com/news-releases/cj-bio-presentera-ses-innovations-de-nouvelle-generation-en-matiere-de-gout-et-de-nutrition-a-fi-europe-2026-avec-le-lancement-de-tastenrich-harmony-koku-302942365.html"
+    },
+    {
+      "company": "Cargill",
+      "reason": "fournisseur",
+      "detail": "Communique sur ses solutions de réduction du sucre en boulangerie et en boisson. Concurrent direct sur la modulation du goût.",
+      "source": "Food Ingredients First",
+      "date": "2026-11-09",
+      "url": "https://www.foodingredientsfirst.com/news/cargill-sweetmirror-craftiva-sugar-reduction.html"
+    },
+    {
+      "company": "Ingredion",
+      "reason": "fournisseur",
+      "detail": "Communique sur la reformulation clean label, les protéines et les fibres. Concurrent sur une partie du périmètre.",
+      "source": "Food Ingredients First",
+      "date": "2026-11-09",
+      "url": "https://www.foodingredientsfirst.com/news/fi-europe-2026-ingredion-reformulation.html"
+    },
+    {
+      "company": "Lallemand Bio-Ingredients",
+      "reason": "fournisseur",
+      "detail": "Présente des extraits de levure pour des notes umami et salées. Fournisseur d'ingrédients.",
+      "source": "Food Ingredients First",
+      "date": "2026-11-09",
+      "url": "https://www.foodingredientsfirst.com/news/fi-europe-2026-clean-label-reformulation.html"
+    },
+    {
+      "company": "GNT Group",
+      "reason": "fournisseur",
+      "detail": "Présente des colorants d'origine végétale. Hors périmètre aromatique.",
+      "source": "Food Ingredients First",
+      "date": "2026-11-09",
+      "url": "https://www.foodingredientsfirst.com/news/fi-europe-2026-clean-label-reformulation.html"
+    },
+    {
+      "company": "Sensesbit",
+      "reason": "technologie",
+      "detail": "Lève 1 million d'euros pour une plateforme d'analyse sensorielle assistée par IA. Éditeur de logiciel, pas un fabricant de produits alimentaires.",
+      "source": "EU-Startups",
+      "date": "2026-07-01",
+      "url": "https://www.eu-startups.com/2026/07/spains-female-led-foodtech-startup-sensesbit-raises-e1-million-to-scale-its-ai-powered-sensory-intelligence-platform/"
+    },
+    {
+      "company": "Foodforecast",
+      "reason": "technologie",
+      "detail": "Lève 8 millions d'euros sur la prévision du gaspillage alimentaire. Aucun besoin aromatique.",
+      "source": "EU-Startups",
+      "date": "2026-02-01",
+      "url": "https://www.eu-startups.com/2026/02/german-ai-foodtech-startup-foodforecast-raises-e8-million-to-tackle-ultra-fresh-food-wastage/"
+    }
+  ],
+
+  "tendances": [
+    {
+      "what": "Réduire le sucre, le sel et les additifs ne suffit plus : il faut aussi tenir la conservation, la texture et le coût. La reformulation se joue désormais sur l'expérience complète, pas sur le remplacement d'un ingrédient.",
+      "source": "Food Ingredients First",
+      "date": "2026-11-09",
+      "url": "https://www.foodingredientsfirst.com/news/fi-europe-2026-clean-label-reformulation.html"
+    },
+    {
+      "what": "Les fibres et la santé digestive progressent au même rythme que les protéines dans les lancements observés.",
+      "source": "Food Ingredients First",
+      "date": "2026-11-09",
+      "url": "https://www.foodingredientsfirst.com/news/fi-europe-2026-innova-trends.html"
+    },
+    {
+      "what": "Sur le marché français, les soupes revoient leurs recettes pour reconquérir des consommateurs partis vers le fait-maison.",
+      "source": "LSA",
+      "date": null,
+      "url": "https://www.lsa-conso.fr/marches/epicerie-salee/face-au-fait-maison-les-soupes-revoient-leurs-recettes-pour-reconquerir-les-consommateurs.2VLOJ6MANBJ4RDYYFUCN77DPBU.html"
+    }
+  ]
+}

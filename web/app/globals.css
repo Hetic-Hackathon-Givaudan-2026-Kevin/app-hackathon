@@ -17,6 +17,65 @@ body {
   color: var(--foreground);
 }
 
+/*
+ * Les barres de défilement.
+ *
+ * Celle du système est large, grise et d'un autre siècle : posée dans un volet
+ * de 380 pixels, elle mange de la place et casse l'ensemble. On la remplace
+ * par un filet discret, qui ne se voit qu'au survol de la zone concernée — le
+ * reste du temps, le contenu occupe toute la largeur.
+ *
+ * Les deux syntaxes sont nécessaires : `scrollbar-*` pour Firefox, le
+ * pseudo-élément pour Chrome et Safari. Et on ne masque jamais la barre
+ * complètement : elle reste la seule indication qu'il y a quelque chose plus
+ * bas.
+ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(23 32 51 / 0.18) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(23 32 51 / 0.14);
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background-color: rgb(23 32 51 / 0.28);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(23 32 51 / 0.42);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Sur fond sombre — l'écran d'analyse, le bloc du rendez-vous imminent — le
+   filet doit s'éclaircir, sinon il disparaît. */
+.defilement-clair {
+  scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+}
+
+.defilement-clair::-webkit-scrollbar-thumb {
+  background-color: rgb(255 255 255 / 0.18);
+}
+
+.defilement-clair:hover::-webkit-scrollbar-thumb {
+  background-color: rgb(255 255 255 / 0.32);
+}
+
 /* Cartes à dégradé diffus (écrans Rendez-vous, Bonnes pratiques, Copilot) */
 .glow-green {
   background:

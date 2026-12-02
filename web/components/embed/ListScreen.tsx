@@ -1,6 +1,6 @@
 'use client';
 
-import { Archive, BriefcaseBusiness, Radar } from 'lucide-react';
+import { Archive, BriefcaseBusiness, Globe, Radar } from 'lucide-react';
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import EmbedNav, { useNavCounts } from '@/components/embed/EmbedNav';
 import PanelSummary from '@/components/embed/PanelSummary';
@@ -15,6 +15,7 @@ import type { PortfolioSummary } from '@/lib/embed';
  */
 const ICON = {
   explorer: Radar,
+  veille: Globe,
   preparations: BriefcaseBusiness,
   historique: Archive,
 };

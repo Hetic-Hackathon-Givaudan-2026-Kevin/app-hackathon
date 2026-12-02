@@ -51,7 +51,7 @@ export const STATUT_CLASS: Record<Statut, string> = {
 };
 
 /** Les trois vues du volet (§5.4). */
-export type Vue = 'explorer' | 'preparations' | 'historique';
+export type Vue = 'explorer' | 'veille' | 'preparations' | 'historique';
 
 interface State {
   statuts: Record<string, Statut>;
@@ -69,6 +69,8 @@ interface State {
   debrief: string | null;
   /** Le rendez-vous en cours, ou `null`. Même identifiant, toujours. */
   pendant: string | null;
+  /** Le prospect ouvert, ou `null`. Veille marché, hors portefeuille. */
+  prospect: string | null;
 }
 
 const KEY = 'gor:etat';
@@ -81,6 +83,7 @@ const EMPTY: State = {
   preparation: null,
   debrief: null,
   pendant: null,
+  prospect: null,
 };
 
 let state: State = EMPTY;
@@ -177,6 +180,7 @@ export function goTo(vue: Vue) {
     preparation: null,
     debrief: null,
     pendant: null,
+    prospect: null,
   });
 }
 
@@ -188,6 +192,7 @@ export function openPiste(id: string) {
     preparation: null,
     debrief: null,
     pendant: null,
+    prospect: null,
   });
 }
 
@@ -199,6 +204,7 @@ export function openPreparation(id: string) {
     preparation: id,
     debrief: null,
     pendant: null,
+    prospect: null,
   });
 }
 
@@ -211,6 +217,7 @@ export function openDebrief(id: string) {
     preparation: null,
     debrief: id,
     pendant: null,
+    prospect: null,
   });
 }
 
@@ -229,10 +236,27 @@ export function openPendant(id: string) {
     preparation: null,
     debrief: null,
     pendant: id,
+    prospect: null,
   });
 }
 
 /** Revenir à la liste de la vue courante. */
+/**
+ * La fiche d'un prospect : une entreprise hors portefeuille, repérée dans des
+ * sources publiques. Même mécanique que les pistes, autre origine.
+ */
+export function openProspect(id: string) {
+  write({
+    ...state,
+    vue: 'veille',
+    piste: null,
+    preparation: null,
+    debrief: null,
+    pendant: null,
+    prospect: id,
+  });
+}
+
 export function closeDetail() {
   write({
     ...state,
@@ -240,6 +264,7 @@ export function closeDetail() {
     preparation: null,
     debrief: null,
     pendant: null,
+    prospect: null,
   });
 }
 

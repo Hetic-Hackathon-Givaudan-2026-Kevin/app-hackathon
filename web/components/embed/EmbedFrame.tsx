@@ -23,8 +23,13 @@ export default function EmbedFrame({
   title: string;
   subtitle?: string;
   back?: { label: string; onBack: () => void };
-  /** Qualificatifs de l'échange : priorité, potentiel, catégorie. */
-  pills?: { label: string }[];
+  /**
+   * Qualificatifs de l'échange : priorité, potentiel. Le ton les distingue au
+   * premier coup d'œil — « priorité haute » et « priorité basse » affichées de
+   * la même façon obligent à lire pour comprendre, ce qui est exactement ce
+   * qu'une pastille doit éviter.
+   */
+  pills?: { label: string; tone?: 'neutre' | 'fort' | 'bon' }[];
   children: React.ReactNode;
 }) {
   return (
@@ -53,7 +58,13 @@ export default function EmbedFrame({
             {pills.map((pill) => (
               <span
                 key={pill.label}
-                className="rounded-full bg-white px-2 py-0.5 text-[11px] text-[#667085]"
+                className={`rounded-full px-2 py-0.5 text-[11px] ${
+                  pill.tone === 'fort'
+                    ? 'bg-[#172033] font-medium text-white'
+                    : pill.tone === 'bon'
+                      ? 'bg-[#E6F03C] font-medium text-[#172033]'
+                      : 'bg-white text-[#667085]'
+                }`}
               >
                 {pill.label}
               </span>

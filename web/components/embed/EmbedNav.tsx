@@ -1,9 +1,10 @@
 'use client';
 
-import { Archive, BriefcaseBusiness, Radar } from 'lucide-react';
+import { Archive, BriefcaseBusiness, Globe, Radar } from 'lucide-react';
 import { goTo, statutOf, useGorState } from '@/lib/embed-store';
 import type { Vue } from '@/lib/embed-store';
 import type { PisteSummary } from '@/lib/embed';
+import { getVeilleStats } from '@/lib/prospects';
 
 /**
  * Les vues du volet (§5.4).
@@ -20,6 +21,7 @@ import type { PisteSummary } from '@/lib/embed';
 
 export interface NavCounts {
   explorer: number;
+  veille: number;
   preparations: number;
   historique: number;
 }
@@ -31,6 +33,13 @@ const VIEWS = [
     label: 'Pistes à explorer',
     short: 'Pistes',
     hint: 'Ce que GOR a trouvé',
+  },
+  {
+    key: 'veille' as Vue,
+    icon: Globe,
+    label: 'Veille marché',
+    short: 'Veille',
+    hint: 'Entreprises hors portefeuille',
   },
   {
     key: 'preparations' as Vue,
@@ -72,7 +81,12 @@ export function useNavCounts(
     else historique += 1;
   }
 
-  return { explorer, preparations, historique };
+  return {
+    veille: getVeilleStats().retenus,
+    explorer,
+    preparations,
+    historique,
+  };
 }
 
 export default function EmbedNav({

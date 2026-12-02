@@ -1,14 +1,22 @@
 'use client';
 
+import { useState } from 'react';
 import {
   ArrowRight,
+  Building2,
   CalendarClock,
+  CalendarPlus,
+  Check,
   CheckCheck,
   CircleHelp,
   Compass,
+  Database,
+  MessagesSquare,
+  Pencil,
   Play,
   Radar,
   Smartphone,
+  Sparkles,
   Target,
   TriangleAlert,
   Video,
@@ -16,7 +24,17 @@ import {
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import CopyPreparation from '@/components/embed/CopyPreparation';
 import { getCopilotContext } from '@/lib/copilot';
-import { LEVEL_LABEL, getOpportunityDetail } from '@/lib/crm';
+import { LEVEL_LABEL, SOURCE_LABEL, getOpportunityDetail } from '@/lib/crm';
+import type { Signal } from '@/lib/crm';
+import {
+  CONFIANCE,
+  NATURE,
+  cherche,
+  dateCourte,
+  datesEnLettres,
+  pointAVerifier,
+  raisonnement,
+} from '@/lib/phrases';
 import {
   avancement,
   debriefDe,
@@ -31,6 +49,7 @@ import {
 } from '@/lib/embed-store';
 import { useMaintenant } from '@/lib/horloge';
 import { getPisteOfOpportunity } from '@/lib/pistes';
+import { mieuxDit } from '@/lib/reformulations';
 import { estImminent, libelleQuand } from '@/lib/rendezvous';
 import type { Canal } from '@/lib/rendezvous';
 import {
@@ -83,6 +102,7 @@ function LeRendezVous({
   // au premier rendu client. On n'affiche alors aucun libellé de temps, ce qui
   // évite que le serveur et le navigateur annoncent deux minutes différentes.
   const maintenant = useMaintenant();
+  const [edition, setEdition] = useState(false);
 
   const demarre = (canal: Canal) => {
     demarrerRendezvous(preparationId, canal);
@@ -106,28 +126,69 @@ function LeRendezVous({
           Le rendez-vous
         </h2>
 
-        <label className="flex items-center gap-2 text-[12px]">
-          <span className="sr-only">Date et heure du rendez-vous</span>
+        {/* Le champ de date ne ressemblait pas à un champ : rien ne disait
+            qu'on pouvait cliquer dessus, et la date s'affichait deux fois — en
+            chiffres dans le champ, en lettres à côté. Il n'y a plus qu'un
+            bouton, qui dit ce qu'il fait, et une seule date, en lettres. Le
+            champ natif n'apparaît qu'au moment de choisir, avec le sélecteur
+            du navigateur ouvert d'office. */}
+        {edition ? (
           <input
             type="datetime-local"
+            autoFocus
             value={quand}
             onChange={(evenement) =>
               definirQuand(preparationId, evenement.target.value)
             }
-            className={`rounded-lg px-2 py-1 text-[12px] outline-none ${
+            onBlur={() => setEdition(false)}
+            onKeyDown={(evenement) => {
+              if (evenement.key === 'Enter' || evenement.key === 'Escape') {
+                setEdition(false);
+              }
+            }}
+            ref={(noeud) => {
+              try {
+                noeud?.showPicker?.();
+              } catch {
+                // Navigateur sans sélecteur programmable, ou geste non
+                // reconnu : le champ reste saisissable au clavier.
+              }
+            }}
+            className={`rounded-lg px-2.5 py-1.5 text-[12px] outline-none ${
               imminent
                 ? 'bg-white/10 text-white [color-scheme:dark]'
-                : 'bg-[#f4f4f4] text-[#172033]'
+                : 'bg-white text-[#172033] ring-1 ring-[#172033]/15'
             }`}
           />
-        </label>
-
-        {maintenant > 0 && quand && (
-          <span
-            className={`text-[12px] font-medium ${imminent ? '' : 'text-[#667085]'}`}
+        ) : (
+          <button
+            type="button"
+            onClick={() => setEdition(true)}
+            title={
+              quand
+                ? 'Modifier la date du rendez-vous'
+                : 'Ajouter la date du rendez-vous'
+            }
+            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
+              imminent
+                ? 'bg-white/10 text-white hover:bg-white/20'
+                : 'bg-[#f4f4f4] text-[#172033] ring-1 ring-black/5 ring-inset hover:bg-[#ececec]'
+            }`}
           >
-            {libelleQuand(quand, maintenant)}
-          </span>
+            {quand ? (
+              <>
+                <Pencil size={12} />
+                {maintenant > 0
+                  ? libelleQuand(quand, maintenant)
+                  : 'Modifier la date'}
+              </>
+            ) : (
+              <>
+                <CalendarPlus size={13} />
+                Ajouter la date du rendez-vous
+              </>
+            )}
+          </button>
         )}
 
         {!quand && prevu && (
@@ -216,28 +277,103 @@ function LeRendezVous({
   );
 }
 
+/**
+ * Un bloc de la préparation.
+ *
+ * Les numéros suivaient l'ordre du cahier des charges, pas l'ordre à l'écran :
+ * la mise en page en deux colonnes affichait 3 et 4 avant 1 et 2, et une fois
+ * empilée on lisait 3, 4, 1, 2, 5, 6. Un commercial qui voit cette suite se
+ * demande ce qu'il a raté.
+ *
+ * La préparation est donc une **seule colonne**, numérotée dans l'ordre où on
+ * la lit, avec une largeur de lecture. Les deux colonnes n'avaient de sens que
+ * pour garder les questions sous les yeux pendant l'échange ; c'est désormais
+ * le rôle du mode pendant.
+ */
 function Block({
   step,
   icon: Icon,
   title,
+  sousTitre,
   children,
 }: {
   step: number;
   icon: React.ComponentType<{ size?: number }>;
   title: string;
+  /** Ce que le commercial doit faire de ce bloc, quand ce n'est pas évident. */
+  sousTitre?: string;
   children: React.ReactNode;
 }) {
   return (
     <section className="min-w-0">
-      <h2 className="flex items-center gap-2 text-[12px] font-medium text-[#667085]">
-        <span className="grid size-4 shrink-0 place-items-center rounded-full bg-black/5 text-[10px] font-semibold text-[#172033] tabular-nums">
+      <h2 className="flex items-center gap-2 text-[13px] font-medium @5xl:text-[14px]">
+        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#172033] text-[11px] font-semibold text-white tabular-nums">
           {step}
         </span>
-        <Icon size={12} />
+        <Icon size={14} />
         {title}
       </h2>
+      {sousTitre && (
+        <p className="mt-1 ml-7 text-[12px] leading-relaxed text-[#667085]">
+          {sousTitre}
+        </p>
+      )}
       <div className="mt-2">{children}</div>
     </section>
+  );
+}
+
+/**
+ * Un signal, avec ce qui permet d'y accorder du crédit : constaté ou déduit,
+ * d'où il sort, et de quand il date.
+ *
+ * C'est la demande la plus importante de la revue : « quand ce sont des faits,
+ * il faut mettre les liens pour que la personne puisse vérifier ». Nos
+ * données ne portent pas d'URL — en inventer serait pire que de ne rien
+ * mettre. On donne donc la référence exacte : le système, la date, et
+ * l'identifiant de l'enregistrement, qui est ce qu'on tape dans Salesforce ou
+ * Pegasus pour retrouver la source. Le jour où l'intégration est réelle, cette
+ * référence devient un lien, et il n'y a qu'ici à changer.
+ */
+function Preuve({ signal }: { signal: Signal }) {
+  const nature = NATURE[signal.evidence_type] ?? NATURE.hypothese;
+  const constate = signal.evidence_type === 'fait';
+
+  return (
+    <li className="rounded-xl bg-white p-3">
+      <p className="text-[13px] leading-relaxed">
+        {datesEnLettres(signal.description)}
+      </p>
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        <span
+          title={nature.explication}
+          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+            constate ? 'bg-[#172033] text-white' : 'bg-[#f4f4f4] text-[#667085]'
+          }`}
+        >
+          {constate ? (
+            <Check size={11} strokeWidth={3} />
+          ) : (
+            <Sparkles size={11} />
+          )}
+          {nature.court}
+        </span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+          <Database size={11} />
+          {SOURCE_LABEL[signal.source_type] ?? signal.source_type}
+          {' · '}
+          {dateCourte(signal.source_date)}
+        </span>
+        {signal.confidence && (
+          <span className="rounded-full bg-[#f4f4f4] px-2 py-0.5 text-[11px] text-[#667085]">
+            {CONFIANCE[signal.confidence] ?? signal.confidence}
+          </span>
+        )}
+        <span className="ml-auto font-mono text-[10px] text-[#9aa3b2]">
+          {signal.id}
+        </span>
+      </div>
+    </li>
   );
 }
 
@@ -268,7 +404,9 @@ export default function PreparationDetail({
   const opportunity = detail?.opportunity;
   const piste = getPisteOfOpportunity(opportunityId);
   const attention = [
-    ...(context.blocker ? [context.blocker] : []),
+    ...(context.blocker
+      ? [mieuxDit(`blocker:${opportunityId}`, context.blocker)]
+      : []),
     ...context.missing,
   ];
 
@@ -291,18 +429,29 @@ export default function PreparationDetail({
       title={context.client.name}
       subtitle={`${context.opportunity.title} · ${context.client.sector}`}
       back={{ label: 'Mes préparations', onBack: closeDetail }}
+      // La catégorie répétait le titre du sujet affiché juste au-dessus
+      // (« Bouillon à teneur réduite en sel » et « Réduction de sel ») : on
+      // garde le titre, qui est le plus précis. Et les deux pastilles qui
+      // restent sont colorées selon leur niveau — une priorité haute et une
+      // priorité basse ne doivent pas se ressembler.
       pills={
         opportunity
           ? [
-              { label: `Priorité ${opportunity.priority}` },
+              {
+                label: `Priorité ${opportunity.priority}`,
+                tone: opportunity.priority === 'haute' ? 'fort' : 'neutre',
+              },
               ...(opportunity.estimated_potential
                 ? [
                     {
                       label: `Potentiel ${LEVEL_LABEL[opportunity.estimated_potential].toLowerCase()}`,
-                    },
+                      tone:
+                        opportunity.estimated_potential === 'elevee'
+                          ? 'bon'
+                          : 'neutre',
+                    } as const,
                   ]
                 : []),
-              { label: opportunity.category },
             ]
           : []
       }
@@ -327,101 +476,159 @@ export default function PreparationDetail({
         )}
       </div>
 
-      <div className="grid gap-4 @5xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] @5xl:gap-6">
-        <div className="flex min-w-0 flex-col gap-4 @5xl:order-1">
-          <Block step={3} icon={Target} title="Objectif de l’échange">
-            <p className="rounded-xl bg-[#f4f4f4] p-3 text-[13px] leading-relaxed">
-              {context.objective}
+      <div className="flex max-w-[760px] min-w-0 flex-col gap-5">
+        <Block
+          step={1}
+          icon={Building2}
+          title="Où en est ce client"
+          sousTitre="De quoi reprendre la conversation là où elle s’est arrêtée."
+        >
+          <div className="rounded-xl bg-white p-3.5">
+            <p className="text-[13px] leading-relaxed @5xl:text-[14px]">
+              {context.situation ??
+                opportunity?.description ??
+                context.opportunity.title}
             </p>
-          </Block>
 
-          <Block
-            step={4}
-            icon={Radar}
-            title={`Questions suggérées · ${context.questions.length}`}
-          >
-            <ol className="flex flex-col gap-2">
-              {context.questions.map((item, index) => (
-                <li key={item.question} className="rounded-xl bg-[#f4f4f4] p-3">
-                  <div className="flex gap-2.5">
-                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#E6F03C] text-[11px] font-semibold tabular-nums">
-                      {index + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[13px] leading-relaxed @5xl:text-[14px]">
-                        « {item.question} »
-                      </p>
-                      <p className="mt-2 border-l-2 border-[#E6F03C] pl-2.5 text-[12px] leading-relaxed text-[#667085]">
-                        {item.why}
-                      </p>
-                      {item.info_sought && (
-                        <span className="mt-2 inline-block rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-[#667085]">
-                          Cherche : {item.info_sought}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </li>
+            {context.projets.length > 0 && (
+              <p className="mt-2.5 text-[12px] leading-relaxed text-[#667085]">
+                <span className="font-medium text-[#172033]">
+                  Projets en cours :
+                </span>{' '}
+                {context.projets.join(', ')}.
+              </p>
+            )}
+
+            {context.besoins.length > 0 && (
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#667085]">
+                <span className="font-medium text-[#172033]">
+                  Besoins qu’il a déjà exprimés :
+                </span>{' '}
+                {context.besoins.join(' · ')}.
+              </p>
+            )}
+          </div>
+        </Block>
+
+        <Block
+          step={2}
+          icon={Radar}
+          title="Pourquoi GOR a remonté ce sujet"
+          sousTitre="Le raisonnement, puis chaque élément sur lequel il s’appuie."
+        >
+          <p className="rounded-xl bg-white p-3.5 text-[13px] leading-relaxed">
+            {mieuxDit(
+              `reasoning:${opportunityId}`,
+              raisonnement(
+                detail?.justification?.reasoning ??
+                  opportunity?.description ??
+                  context.opportunity.title,
+              ),
+            )}
+          </p>
+
+          {(context.faits.length > 0 || context.hypotheses.length > 0) && (
+            <ul className="mt-2 flex flex-col gap-2">
+              {[...context.faits, ...context.hypotheses].map((signal) => (
+                <Preuve key={signal.id} signal={signal} />
               ))}
-            </ol>
-          </Block>
-        </div>
+            </ul>
+          )}
+        </Block>
 
-        <div className="flex min-w-0 flex-col gap-4 @5xl:order-2">
-          <Block step={1} icon={Compass} title="Contexte client">
+        <Block
+          step={3}
+          icon={Target}
+          title="Ce que vous visez pendant l’échange"
+          sousTitre="L’objectif de ce rendez-vous précis, pas de la relation."
+        >
+          <p className="rounded-xl bg-white p-3.5 text-[13px] leading-relaxed @5xl:text-[14px]">
+            {context.objective}
+          </p>
+        </Block>
+
+        <Block
+          step={4}
+          icon={MessagesSquare}
+          title={`Les ${context.questions.length} questions à poser`}
+          sousTitre="Chacune dit pourquoi elle est là et ce que vous devez en rapporter."
+        >
+          <ol className="flex flex-col gap-2.5">
+            {context.questions.map((item, index) => (
+              <li key={item.question} className="rounded-xl bg-white p-3.5">
+                <div className="flex gap-3">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#E6F03C] text-[12px] font-semibold tabular-nums">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[14px] leading-snug @5xl:text-[15px]">
+                      {item.question}
+                    </p>
+
+                    <p className="mt-2.5 text-[12px] leading-relaxed text-[#667085]">
+                      <span className="font-medium text-[#172033]">
+                        Pourquoi cette question :
+                      </span>{' '}
+                      {mieuxDit(`why:${opportunityId}:${index}`, item.why)}
+                    </p>
+
+                    {item.info_sought && (
+                      <p className="mt-1.5 text-[12px] leading-relaxed text-[#667085]">
+                        <span className="font-medium text-[#172033]">
+                          À repartir avec :
+                        </span>{' '}
+                        {cherche(item.info_sought)}.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Block>
+
+        {attention.length > 0 && (
+          <Block
+            step={5}
+            icon={TriangleAlert}
+            title="Ce qui n’est pas encore établi"
+            sousTitre="À confirmer avant d’engager Givaudan sur quoi que ce soit."
+          >
             <ul className="flex flex-col gap-1.5">
-              {context.known.map((item) => (
+              {attention.map((item) => (
                 <li
                   key={item}
-                  className="rounded-lg bg-[#f4f4f4] px-2.5 py-2 text-[12px] leading-relaxed"
+                  className="flex gap-2 rounded-xl bg-white px-3 py-2.5 text-[13px] leading-relaxed"
                 >
-                  {item}
+                  <CircleHelp
+                    size={14}
+                    className="mt-0.5 shrink-0 text-[#667085]"
+                  />
+                  {pointAVerifier(item)}
                 </li>
               ))}
             </ul>
           </Block>
+        )}
 
-          <Block step={2} icon={Radar} title="Contexte de l’opportunité">
-            <p className="rounded-xl bg-[#f4f4f4] p-3 text-[12px] leading-relaxed">
-              {detail?.justification?.reasoning ??
-                opportunity?.description ??
-                context.opportunity.title}
-            </p>
-          </Block>
-
-          {attention.length > 0 && (
-            <Block step={5} icon={TriangleAlert} title="Points d’attention">
-              <ul className="flex flex-col gap-1.5">
-                {attention.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-2 rounded-lg bg-white px-2.5 py-2 text-[12px] leading-relaxed"
-                  >
-                    <CircleHelp
-                      size={13}
-                      className="mt-0.5 shrink-0 text-[#667085]"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Block>
-          )}
-
-          <Block
-            step={6}
-            icon={ArrowRight}
-            title="Approche commerciale suggérée"
-          >
-            <p className="rounded-xl bg-[#f4f4f4] p-3 text-[12px] leading-relaxed">
-              {opportunity?.next_action ?? piste?.approach}
-            </p>
-            <p className="mt-2 rounded-lg bg-white px-2.5 py-2 text-[11px] leading-relaxed text-[#667085]">
-              Aide à la préparation, pas une parole de Givaudan. Ce qui n’est
-              pas sourcé reste à vérifier avec le client.
-            </p>
-          </Block>
-        </div>
+        <Block
+          step={6}
+          icon={Compass}
+          title="Par où commencer"
+          sousTitre="Une façon d’ouvrir l’échange, à adapter à ce que vous connaissez du client."
+        >
+          <p className="rounded-xl bg-white p-3.5 text-[13px] leading-relaxed">
+            {mieuxDit(
+              `action:${opportunityId}`,
+              opportunity?.next_action ?? piste?.approach ?? '',
+            )}
+          </p>
+          <p className="mt-2 px-1 text-[11px] leading-relaxed text-[#9aa3b2]">
+            Cette préparation aide à poser les bonnes questions. Elle n’engage
+            pas Givaudan, et ce qui n’est pas marqué « constaté » reste à
+            vérifier avec le client.
+          </p>
+        </Block>
       </div>
     </EmbedFrame>
   );

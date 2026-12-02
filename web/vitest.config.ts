@@ -9,6 +9,9 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['lib/**/*.test.ts'],
+    // Les scripts hors ligne sont testés comme le reste : le garde-fou des
+    // reformulations est ce qui empêche une phrase inventée d'arriver devant
+    // un client, il n'a pas moins besoin de tests que l'interface.
+    include: ['lib/**/*.test.ts', 'scripts/**/*.test.mjs'],
   },
 });

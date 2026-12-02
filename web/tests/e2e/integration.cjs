@@ -210,13 +210,16 @@ const a = (condition, message) => {
 
   // --- la fiche d_une piste, en quatre sections ---------------------------
   await aside.locator('ul > li button').first().click();
-  await panel.locator('text=Conclusion et décision').first().waitFor();
+  await panel.locator('text=Ce que vous en faites').first().waitFor();
 
+  // Les cinq sections, dans l_ordre où un commercial décide. Elles étaient
+  // réparties en deux colonnes, donc numérotées 1, 3, 4 puis 2 à l_écran.
   for (const section of [
-    'Comprendre l’opportunité',
-    'Les éléments qui justifient cette piste',
+    'Ce que GOR a observé',
+    'Sur quoi il s’appuie',
     'Les clients concernés',
-    'Conclusion et décision',
+    'Ce qui reste à vérifier',
+    'Ce que vous en faites',
   ]) {
     a(
       (await panel.locator('text=' + section).count()) >= 1,
@@ -228,8 +231,16 @@ const a = (condition, message) => {
     'fiche : chaque preuve dit de quel système elle vient',
   );
   a(
-    (await panel.locator('text=Preuves').count()) >= 1,
-    'fiche : la solidité des preuves est dite à part de la pertinence',
+    (await panel
+      .locator('text=/Appuyé sur des faits|Partiellement confirmé|À confirmer/')
+      .count()) >= 1,
+    'fiche : la solidité est dite en clair, pas en jargon de cahier des charges',
+  );
+  // Chaque preuve doit porter de quoi aller la vérifier : la référence de
+  // l_enregistrement dans le système d_origine.
+  a(
+    (await panel.locator('text=/^sig-/').count()) >= 1,
+    'fiche : chaque preuve porte sa référence consultable',
   );
 
   // --- prendre en charge, choisir les clients, générer --------------------
@@ -258,12 +269,15 @@ const a = (condition, message) => {
   );
 
   await aside.locator('ul > li button').first().click();
-  await panel.locator('text=Objectif de l’échange').first().waitFor();
+  await panel.locator('text=Où en est ce client').first().waitFor();
+  // Les six blocs, dans l_ordre où on les lit. L_ordre compte autant que la
+  // présence : ils étaient numérotés 3, 4, 1, 2, 5, 6 à l_écran.
   for (const bloc of [
-    'Objectif de l’échange',
-    'Questions suggérées',
-    'Contexte client',
-    'Approche commerciale suggérée',
+    'Où en est ce client',
+    'Pourquoi GOR a remonté ce sujet',
+    'Ce que vous visez pendant l’échange',
+    'questions à poser',
+    'Par où commencer',
   ]) {
     a(
       (await panel.locator('text=' + bloc).count()) >= 1,
@@ -271,8 +285,12 @@ const a = (condition, message) => {
     );
   }
   a(
-    (await panel.locator('text=Cherche :').count()) >= 1,
-    'préparation : chaque question dit l_information qu_elle cherche',
+    (await panel.locator('text=À repartir avec :').count()) >= 1,
+    'préparation : chaque question dit ce qu_il faut en rapporter',
+  );
+  a(
+    (await panel.locator('text=Pourquoi cette question :').count()) >= 1,
+    'préparation : chaque question dit pourquoi elle est posée',
   );
 
   // --- l_après rendez-vous -------------------------------------------------
@@ -322,7 +340,7 @@ const a = (condition, message) => {
 
   // La reprise : on quitte l_écran et on revient, rien n_est perdu.
   await panel.locator('button:has-text("Revoir la préparation")').click();
-  await panel.locator('text=Objectif de l’échange').first().waitFor();
+  await panel.locator('text=Où en est ce client').first().waitFor();
   a(
     (await panel.locator('button:has-text("Reprendre le débrief")').count()) ===
       1,
@@ -361,6 +379,71 @@ const a = (condition, message) => {
     (await panel.locator('textarea').nth(2).inputValue()) === '',
     'l_enregistrement annulé ne laisse rien derrière lui',
   );
+  // --- la veille marché -----------------------------------------------------
+  // L_étage au-dessus : des entreprises hors portefeuille, repérées dans des
+  // sources publiques. Tout l_enjeu est la vérifiabilité — un prospect qu_on
+  // ne peut pas vérifier n_est pas un prospect.
+  await panel.locator('nav button:has-text("Veille")').first().click();
+  await page.waitForTimeout(400);
+
+  const prospects = aside.locator('ul > li button');
+  a(
+    (await prospects.count()) >= 3,
+    'veille : des entreprises hors portefeuille sont proposées',
+  );
+  a(
+    (await aside.locator('text=Hors portefeuille').count()) >= 1,
+    'veille : chaque carte dit que l_entreprise n_est pas dans le portefeuille',
+  );
+  a(
+    (await aside.locator('text=/vues et écartées/').count()) === 1,
+    'veille : ce que le moteur a refusé de remonter est affiché aussi',
+  );
+
+  await prospects.first().click();
+  await panel.locator('text=Ce qui a été publié').first().waitFor();
+
+  for (const section of [
+    'Ce qui a été publié',
+    'Pourquoi c’est pour Givaudan',
+    'Les 3 questions du premier appel',
+    'Par où commencer',
+  ]) {
+    a(
+      (await panel.locator('text=' + section).count()) >= 1,
+      'veille : section « ' + section + ' »',
+    );
+  }
+
+  // Le point qui fait la différence avec un générateur de listes : chaque
+  // signal s_ouvre sur la page qui l_a publié.
+  const sources = panel.locator('a[target="_blank"][href^="https://"]');
+  a(
+    (await sources.count()) >= 1,
+    'veille : chaque signal porte un lien externe qui s_ouvre',
+  );
+  a(
+    (await panel
+      .locator(
+        'text=/\\d+ (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) 20\\d\\d/',
+      )
+      .count()) >= 1,
+    'veille : les sources sont datées, en toutes lettres',
+  );
+
+  a(
+    (await panel.locator('text=À vérifier avant d’appeler').count()) === 1,
+    'veille : les réserves sont dites avant l_appel, pas découvertes pendant',
+  );
+  a(
+    (await panel.locator('text=/aucune donnée personnelle/i').count()) === 1,
+    'veille : l_absence de donnée personnelle est affirmée à l_écran',
+  );
+
+  // Et on revient au portefeuille sans rien casser.
+  await panel.locator('nav button:has-text("Préparations")').first().click();
+  await page.waitForTimeout(300);
+
   // --- pendant le rendez-vous ----------------------------------------------
   // Sur la seconde préparation, pour que le parcours du débrief seul reste
   // vérifiable de son côté.
@@ -370,15 +453,30 @@ const a = (condition, message) => {
     .click();
   await page.waitForTimeout(300);
   await aside.locator('ul > li button').nth(1).click();
-  await panel.locator('text=Objectif de l’échange').first().waitFor();
+  await panel.locator('text=Où en est ce client').first().waitFor();
 
   a(
     (await panel.locator('text=Le rendez-vous').count()) === 1,
     'pendant : la préparation porte le bloc du rendez-vous',
   );
 
+  // Le champ de date ne ressemblait pas à un champ : il n_y a plus qu_un
+  // bouton, qui dit ce qu_il fait, et le champ natif n_apparaît qu_au clic.
+  a(
+    (await panel.locator('input[type="datetime-local"]').count()) === 0,
+    'pendant : pas de champ brut tant qu_on ne demande pas à saisir la date',
+  );
+  const ajouter = panel.locator(
+    'button:has-text("Ajouter la date du rendez-vous")',
+  );
+  a(
+    (await ajouter.count()) === 1,
+    'pendant : le bouton d_ajout de date se voit',
+  );
+
+  await ajouter.click();
   const quand = panel.locator('input[type="datetime-local"]').first();
-  a((await quand.count()) === 1, 'pendant : l_heure du rendez-vous se saisit');
+  a((await quand.count()) === 1, 'pendant : le clic ouvre le champ de date');
 
   const dans15 = new Date(Date.now() + 15 * 60_000);
   const deux = (valeur) => String(valeur).padStart(2, '0');
@@ -387,10 +485,31 @@ const a = (condition, message) => {
       dans15.getDate(),
     )}T${deux(dans15.getHours())}:${deux(dans15.getMinutes())}`,
   );
+  // On ferme la saisie comme le ferait un commercial : en cliquant ailleurs.
+  await panel.locator('h1').first().click();
   await page.waitForTimeout(300);
+
+  // La date s_affichait deux fois : en chiffres dans le champ, en lettres à
+  // côté. Une seule, maintenant, et la saisie s_est refermée.
   a(
-    (await panel.locator('text=/Dans 1[45] minutes/').count()) === 1,
-    'pendant : le temps restant est affiché, pas la date brute',
+    (await panel.locator('input[type="datetime-local"]').count()) === 0,
+    'pendant : la saisie se referme une fois la date choisie',
+  );
+  const modifier = panel.locator(
+    'button[title="Modifier la date du rendez-vous"]',
+  );
+  a(
+    (await modifier.count()) === 1,
+    'pendant : le bouton propose ensuite de modifier la date',
+  );
+
+  // Et elle est écrite pour un humain : jamais « 17/12/2026 ».
+  const libelle = await modifier.innerText();
+  a(
+    /maintenant|Dans \d+ minutes|Aujourd’hui|Demain|\d+ (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)/.test(
+      libelle,
+    ) && !/\d{2}\/\d{2}\/\d{4}/.test(libelle),
+    'pendant : la date est écrite en toutes lettres (vu « ' + libelle + ' »)',
   );
 
   // Visio : la fenêtre flottante.
@@ -474,7 +593,7 @@ const a = (condition, message) => {
 
   // La reprise : on quitte, on revient, rien n_est perdu.
   await panel.locator('button:has-text("Revoir la préparation")').click();
-  await panel.locator('text=Objectif de l’échange').first().waitFor();
+  await panel.locator('text=Où en est ce client').first().waitFor();
   a(
     (await panel
       .locator('button:has-text("Reprendre le rendez-vous · 2/3")')
