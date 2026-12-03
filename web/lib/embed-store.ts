@@ -53,6 +53,13 @@ export const STATUT_CLASS: Record<Statut, string> = {
 /** Les trois vues du volet (§5.4). */
 export type Vue = 'explorer' | 'veille' | 'preparations' | 'historique';
 
+/**
+ * Les deux moitiés de la vue « Pistes » : ce qui touche les clients de
+ * Givaudan (le portefeuille), et ce qui vient d'entreprises hors portefeuille
+ * (les prospects). Un seul interrupteur, partagé par la colonne et la page.
+ */
+export type Segment = 'clients' | 'prospects';
+
 interface State {
   statuts: Record<string, Statut>;
   /** Clients retenus par piste, identifiés par leur opportunité. */
@@ -75,6 +82,8 @@ interface State {
   deblocage: string | null;
   /** L'écran d'explication est-il ouvert ? */
   aide: boolean;
+  /** Dans la vue « Pistes » : clients Givaudan ou prospects. */
+  segment: Segment;
 }
 
 const KEY = 'gor:etat';
@@ -90,6 +99,7 @@ const EMPTY: State = {
   prospect: null,
   deblocage: null,
   aide: false,
+  segment: 'clients',
 };
 
 let state: State = EMPTY;
@@ -195,6 +205,7 @@ export function openPiste(id: string) {
   write({
     ...state,
     vue: 'explorer',
+    segment: 'clients',
     piste: id,
     preparation: null,
     debrief: null,
@@ -257,9 +268,13 @@ export function openPendant(id: string) {
  * sources publiques. Même mécanique que les pistes, autre origine.
  */
 export function openProspect(id: string) {
+  // Ouvert depuis la vue « Pistes » (moitié prospects) ou depuis l'accueil,
+  // on reste dans les pistes : la navigation ne saute pas ailleurs.
+  const depuisPistes = state.vue === 'explorer';
   write({
     ...state,
-    vue: 'veille',
+    vue: depuisPistes ? 'explorer' : 'veille',
+    segment: depuisPistes ? 'prospects' : state.segment,
     piste: null,
     preparation: null,
     debrief: null,
@@ -300,6 +315,21 @@ export function ouvrirAide() {
 
 export function fermerAide() {
   write({ ...state, aide: false });
+}
+
+/** Basculer la vue « Pistes » entre clients Givaudan et prospects. */
+export function setSegment(segment: Segment) {
+  write({
+    ...state,
+    vue: 'explorer',
+    segment,
+    piste: null,
+    preparation: null,
+    debrief: null,
+    pendant: null,
+    prospect: null,
+    deblocage: null,
+  });
 }
 
 export function closeDetail() {

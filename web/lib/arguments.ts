@@ -71,7 +71,7 @@ const ENJEU: Record<string, { titre: string; detail: string }> = {
     titre:
       'Ce sont les notes de pois qui vous coûtent vos clients, pas le prix.',
     detail:
-      'Une protéine végétale apporte de l’amertume et des notes végétales que le consommateur identifie immédiatement. C’est le premier motif de non-réachat sur cette catégorie.',
+      'Une protéine végétale apporte de l’amertume et des notes végétales que le consommateur identifie immédiatement. Cela pèse sur le réachat : c’est une conséquence technique, pas une statistique de marché.',
   },
   'Reformulation sous contrainte': {
     titre:

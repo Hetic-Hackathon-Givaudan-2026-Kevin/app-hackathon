@@ -548,7 +548,7 @@ const a = (condition, message) => {
   // Sur la seconde préparation, pour que le parcours du débrief seul reste
   // vérifiable de son côté.
   await panel
-    .locator('nav button:has-text("Mes préparations")')
+    .locator('nav button:has-text("Préparations")')
     .first()
     .click();
   await page.waitForTimeout(300);

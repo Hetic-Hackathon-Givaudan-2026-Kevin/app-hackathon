@@ -343,8 +343,14 @@ function Preuve({ signal }: { signal: Signal }) {
   const constate = signal.evidence_type === 'fait';
 
   return (
-    <li className="rounded-[18px] bg-white p-3">
-      <p className="text-[13px] leading-relaxed">
+    <li
+      className={`rounded-[18px] p-3 ${
+        constate ? 'bg-white shadow-[inset_3px_0_0_#4fb24c]' : 'bg-white/50'
+      }`}
+    >
+      <p
+        className={`text-[13px] leading-relaxed ${constate ? '' : 'text-[#667085]'}`}
+      >
         {datesEnLettres(signal.description)}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -374,9 +380,26 @@ function Preuve({ signal }: { signal: Signal }) {
             {CONFIANCE[signal.confidence] ?? signal.confidence}
           </span>
         )}
-        <span className="ml-auto font-mono text-[10px] text-[#9aa3b2]">
-          {signal.id}
-        </span>
+        {constate && signal.url ? (
+          <a
+            href={signal.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={
+              signal.url_simule
+                ? 'Lien CRM de démonstration vers la fiche d’origine'
+                : 'Ouvrir la source publique'
+            }
+            className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] text-[#3b6fd4] underline"
+          >
+            {signal.id}
+            <ExternalLink size={10} />
+          </a>
+        ) : (
+          <span className="ml-auto font-mono text-[10px] text-[#9aa3b2]">
+            {signal.id}
+          </span>
+        )}
       </div>
     </li>
   );

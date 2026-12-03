@@ -224,7 +224,7 @@ export function convergence(nombreDeClients: number): string {
     return 'Un seul client concerné pour l’instant : traitez-le comme un cas particulier.';
   }
   if (nombreDeClients === 2) {
-    return 'Deux clients expriment le même besoin : le sujet se confirme.';
+    return 'Deux clients sont concernés par ce sujet : il mérite qu’on s’y arrête.';
   }
-  return `${nombreDeClients} clients expriment le même besoin : c’est un sujet de fond sur votre portefeuille.`;
+  return `${nombreDeClients} clients sont concernés par ce sujet : il revient souvent dans votre portefeuille.`;
 }

@@ -76,7 +76,7 @@ export function questionsDApproche(prospect: Prospect): QuestionApproche[] {
     {
       question:
         'Qui pilote le développement produit sur cette gamme, et qui valide le choix d’un arôme ?',
-      why: 'Un arôme se décide entre le développement, les achats et le marketing. Appeler la mauvaise personne coûte trois semaines.',
+      why: 'Un arôme se décide entre le développement, les achats et le marketing. Appeler la mauvaise personne fait perdre du temps.',
       cherche: 'Le nom de la fonction qui décide, et celle qui évalue.',
     },
     {

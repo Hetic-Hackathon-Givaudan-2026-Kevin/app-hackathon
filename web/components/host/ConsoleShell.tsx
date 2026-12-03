@@ -54,9 +54,6 @@ export default function ConsoleShell() {
         >
           <Radar size={15} className={open ? 'text-lime' : undefined} />
           GOR
-          <span className="rounded-full bg-lime px-1.5 text-[11px] font-semibold text-[#172033] tabular-nums">
-            3
-          </span>
         </button>
 
         <span className="inline-flex h-8 items-center gap-2 rounded px-3 text-[13px] text-slate-400">

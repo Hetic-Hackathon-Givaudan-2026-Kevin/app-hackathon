@@ -8,6 +8,7 @@ import {
   CircleHelp,
   Compass,
   Database,
+  ExternalLink,
   Radar,
   Sparkles,
   Users,
@@ -89,8 +90,14 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
   const constate = item.signal.evidence_type === 'fait';
 
   return (
-    <li className="rounded-[18px] bg-white p-3">
-      <p className="text-[13px] leading-relaxed">
+    <li
+      className={`rounded-[18px] p-3 ${
+        constate ? 'bg-white shadow-[inset_3px_0_0_#4fb24c]' : 'bg-white/50'
+      }`}
+    >
+      <p
+        className={`text-[13px] leading-relaxed ${constate ? '' : 'text-[#667085]'}`}
+      >
         {datesEnLettres(item.signal.description)}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -124,12 +131,29 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
             {CONFIANCE[item.signal.confidence] ?? item.signal.confidence}
           </span>
         )}
-        <span
-          title="La référence à retrouver dans le système d’origine"
-          className="ml-auto font-mono text-[10px] text-[#9aa3b2]"
-        >
-          {item.signal.id}
-        </span>
+        {item.signal.url ? (
+          <a
+            href={item.signal.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={
+              item.signal.url_simule
+                ? 'Lien CRM de démonstration vers la fiche d’origine'
+                : 'Ouvrir la source publique'
+            }
+            className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] text-[#3b6fd4] underline"
+          >
+            {item.signal.id}
+            <ExternalLink size={10} />
+          </a>
+        ) : (
+          <span
+            title="La référence à retrouver dans le système d’origine"
+            className="ml-auto font-mono text-[10px] text-[#9aa3b2]"
+          >
+            {item.signal.id}
+          </span>
+        )}
       </div>
     </li>
   );
@@ -244,7 +268,13 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
             {piste.clients.map((client) => (
               <li
                 key={client.opportunityId}
-                className="rounded-[18px] bg-white p-3"
+                // Les clients les plus concernés ressortent ; les autres
+                // restent lisibles, mais en retrait.
+                className={`rounded-[18px] p-3 ${
+                  client.pertinence === 'elevee'
+                    ? 'bg-white shadow-[0_0_0_1px_rgba(23,32,51,0.08)]'
+                    : 'bg-white/50'
+                }`}
               >
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="inline-flex items-center gap-1.5 text-[14px] font-medium">
@@ -296,7 +326,7 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
               {piste.toVerify.map((item) => (
                 <li
                   key={item}
-                  className="rounded-[18px] bg-white px-3 py-2.5 text-[13px] leading-relaxed"
+                  className="rounded-[18px] bg-white px-3 py-2.5 text-[13px] leading-relaxed shadow-[inset_3px_0_0_#f59e0b]"
                 >
                   {pointAVerifier(item)}
                 </li>

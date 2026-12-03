@@ -1,72 +1,72 @@
 [
   {
     "opportunity_id": "opp-1a",
-    "reasoning": "Le client a exprimé un intérêt pour une nouvelle catégorie de boissons (fait, issu d'un échange commercial). Cet intérêt s'inscrit dans son activité actuelle de boissons, ce qui rend plausible un besoin de développement aromatique. Le périmètre exact de la gamme n'est pas encore connu.",
+    "reasoning": "Le client a dit s'intéresser à une nouvelle catégorie de boissons. C'est dans la continuité de ce qu'il vend déjà : il aura sans doute besoin d'arômes. On ne sait pas encore quelle gamme exactement.",
     "to_verify": [
       "Faisabilité de « Nouvelle gamme de boissons fonctionnelles »"
     ]
   },
   {
     "opportunity_id": "opp-1b",
-    "reasoning": "Un projet existant et l'évolution du portefeuille du client laissent penser qu'une extension de la gamme aromatique est possible. Il s'agit d'une interprétation de l'IA : le client n'a pas formulé cette demande.",
+    "reasoning": "Le client a un projet en cours avec nous et sa gamme évolue : on pourrait lui proposer d'élargir sa gamme d'arômes. C'est une déduction de l'outil, le client n'a rien demandé.",
     "to_verify": []
   },
   {
     "opportunity_id": "opp-2a",
-    "reasoning": "Le client a posé une question sur les alternatives végétales (fait, demande du client). Une formulation végétale demande un travail spécifique sur le goût et la texture, ce qui relève de l'expertise de Givaudan. Le périmètre du besoin n'est pas défini.",
+    "reasoning": "Le client a posé une question sur les alternatives végétales. Une recette végétale demande un vrai travail sur le goût et la texture : c'est le métier de Givaudan. On ne sait pas encore ce qu'il veut exactement.",
     "to_verify": ["Faisabilité de « Développement d'une formulation végétale »"]
   },
   {
     "opportunity_id": "opp-2b",
-    "reasoning": "Un retour technique sur un projet précédent signale un point d'amélioration de la texture (fait). Y revenir peut ouvrir un nouveau projet, mais le client ne l'a pas encore demandé.",
+    "reasoning": "Sur un projet précédent, un test a montré que la texture pouvait être améliorée. En reparler peut ouvrir un nouveau projet, mais le client ne l'a pas encore demandé.",
     "to_verify": [
       "Potentiel de « Amélioration de la texture d'un produit » (non renseigné)"
     ]
   },
   {
     "opportunity_id": "opp-2c",
-    "reasoning": "Le client a communiqué une contrainte budgétaire (fait). Une revue de la formulation existante peut permettre d'ajuster le coût sans changer le produit. Le niveau de contrainte n'est pas chiffré.",
+    "reasoning": "Le client nous a dit que son budget était limité. Revoir la recette actuelle peut faire baisser le coût sans changer le produit. On ne connaît pas encore le montant à atteindre.",
     "to_verify": []
   },
   {
     "opportunity_id": "opp-3a",
-    "reasoning": "Une tendance de consommation laisse entrevoir une demande potentielle pour une nouvelle référence (hypothèse issue de la veille de marché). Aucune demande du distributeur ne la confirme à ce stade.",
+    "reasoning": "Une tendance de consommation pourrait donner envie à ce distributeur d'ajouter une référence. C'est une supposition tirée de la veille de marché : le distributeur n'a rien demandé.",
     "to_verify": [
       "Faisabilité de « Nouvelle référence aromatique pour une marque de distributeur »"
     ]
   },
   {
     "opportunity_id": "opp-4a",
-    "reasoning": "L'objectif de réduction du sucre a été évoqué lors du dernier échange (fait, compte rendu). Le client suit déjà plusieurs projets de boissons, où le goût doit être préservé malgré la réduction. L'objectif n'est pas chiffré.",
+    "reasoning": "Le client a parlé de réduire le sucre au dernier échange. Il a déjà plusieurs projets de boissons où le goût doit rester bon avec moins de sucre. Il n'a pas dit de combien il veut le réduire.",
     "to_verify": [
       "Faisabilité de « Réduction du sucre sur une gamme de boissons »"
     ]
   },
   {
     "opportunity_id": "opp-4b",
-    "reasoning": "Le client a demandé une étude sur la réduction du sel (fait, demande du client). Il a déjà un projet de snacks en cours, ce qui rend la demande cohérente avec son activité. Le niveau de réduction attendu est inconnu.",
+    "reasoning": "Le client a demandé une étude pour réduire le sel. Il a déjà un projet de snacks en cours avec nous, la demande est donc logique. On ne sait pas encore de combien il veut le réduire.",
     "to_verify": []
   },
   {
     "opportunity_id": "opp-4c",
-    "reasoning": "Les saveurs saisonnières suscitent un intérêt sur le marché (hypothèse issue de la veille). Le client n'a rien demandé à ce sujet : l'IA suggère simplement d'en parler.",
+    "reasoning": "Les saveurs de saison sont à la mode sur le marché. Le client n'a rien demandé : c'est seulement une idée à lui proposer.",
     "to_verify": []
   },
   {
     "opportunity_id": "opp-5a",
-    "reasoning": "Le client a posé une question sur les alternatives végétales (fait, demande du client). Comme il travaille sur des produits laitiers, cette piste a du sens pour lui. Ce n'est encore qu'une réflexion, sans projet défini.",
+    "reasoning": "Le client a posé une question sur les alternatives végétales. Comme il fabrique des produits laitiers, le sujet a du sens pour lui. Pour l'instant c'est une réflexion, pas un projet.",
     "to_verify": [
       "Faisabilité de « Alternative végétale à un produit laitier »"
     ]
   },
   {
     "opportunity_id": "opp-6a",
-    "reasoning": "Un retour technique récent signale une amertume à corriger sur une boisson (fait, projet en cours). Le masquage de goût fait partie des savoir-faire aromatiques courants. Les contraintes techniques de la formulation restent à préciser.",
+    "reasoning": "Un test technique récent a relevé une amertume à corriger sur une boisson. Masquer ce type de goût est un savoir-faire courant chez Givaudan. On ne sait pas encore ce qui peut être changé dans la recette.",
     "to_verify": []
   },
   {
     "opportunity_id": "opp-6b",
-    "reasoning": "De nouveaux profils de goût ont été évoqués lors du suivi d'un projet (hypothèse : le client n'a pas exprimé de demande ferme). Ils pourraient justifier une extension de la gamme de barres.",
+    "reasoning": "De nouveaux goûts ont été évoqués pendant le suivi d'un projet, sans demande ferme du client. Cela pourrait mener à de nouvelles barres dans sa gamme.",
     "to_verify": []
   },
   {
@@ -81,17 +81,17 @@
   },
   {
     "opportunity_id": "opp-8a",
-    "reasoning": "Le client a demandé une performance accrue du parfum sur un projet en cours (fait, demande du client). Cela peut s'étendre à d'autres produits de soin de la gamme. L'objectif de durée n'est pas précisé.",
+    "reasoning": "Au dernier échange, le client a annoncé une gamme de thés prêts à boire sans sucre. Retirer le sucre change le goût : Givaudan peut l'aider sur ce point. On ne connaît pas encore le calendrier ni le nombre de références.",
     "to_verify": []
   },
   {
     "opportunity_id": "opp-8b",
-    "reasoning": "Le marché montre un intérêt général pour les ingrédients d'origine naturelle (hypothèse issue de la veille). Le client ne s'est pas exprimé sur ce sujet : l'IA propose de vérifier si cela rejoint sa stratégie.",
+    "reasoning": "Le client a fait un bon retour sur notre échantillon de thé au yuzu. Cela peut ouvrir la porte à d'autres formats. Il n'a rien demandé de plus pour l'instant.",
     "to_verify": []
   },
   {
     "opportunity_id": "opp-9a",
-    "reasoning": "Le client a mentionné en passant un intérêt pour des saveurs inédites (hypothèse : signal faible, non confirmé). Il suit déjà des projets de boissons, ce qui rend le sujet plausible.",
+    "reasoning": "Le client a demandé des assaisonnements sans exhausteur de goût artificiel. On ne sait pas encore quels ingrédients il veut exclure.",
     "to_verify": ["Faisabilité de « Assaisonnements clean label »"]
   },
   {
@@ -111,17 +111,17 @@
   },
   {
     "opportunity_id": "opp-11a",
-    "reasoning": "Une négociation est en cours sur une nouvelle fragrance (fait, compte rendu). C'est le signal le plus avancé du compte : il justifie de clarifier le calendrier et le budget avant la proposition finale.",
+    "reasoning": "Le client veut dépendre moins du cacao. Une règle européenne contre la déforestation s'appliquera au cacao fin 2026 (source publique). On ne sait pas encore quelle part de cacao il veut remplacer.",
     "to_verify": ["Faisabilité de « Réduire la part de cacao »"]
   },
   {
     "opportunity_id": "opp-11b",
-    "reasoning": "Le client a évoqué l'idée de décliner un parfum en produits de soin (hypothèse : intérêt évoqué sans projet). Cette piste dépend de l'issue de la négociation en cours.",
+    "reasoning": "Le client a parlé de retours de distributeurs sur les colorants de ses bonbons. Ce n'est pas une demande ferme : à vérifier avant d'en parler.",
     "to_verify": []
   },
   {
     "opportunity_id": "opp-12a",
-    "reasoning": "Le positionnement végétal de la marque et ses projets en cours laissent penser qu'elle pourrait rechercher des parfums certifiés d'origine naturelle (hypothèse issue de l'historique). Aucune demande explicite n'a été reçue.",
+    "reasoning": "Le client a fait un retour mitigé sur notre échantillon de nuggets végétaux : le goût de pois chiche reste trop présent. Il faut comprendre ce qui lui a déplu.",
     "to_verify": []
   },
   {

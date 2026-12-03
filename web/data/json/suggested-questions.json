@@ -3,7 +3,7 @@
     "id": "q-opp-1a",
     "client_id": "1",
     "opportunity_id": "opp-1a",
-    "objective": "Comprendre les intentions du client concernant le développement d'une nouvelle gamme de boissons fonctionnelles et déterminer les contraintes associées.",
+    "objective": "Comprendre ce que le client veut lancer comme boissons fonctionnelles, et ce qui le limite (goût, budget, délais).",
     "blocker": "Le périmètre de la gamme fonctionnelle n'est pas défini.",
     "questions": [
       {
@@ -27,7 +27,7 @@
     "id": "q-opp-2a",
     "client_id": "2",
     "opportunity_id": "opp-2a",
-    "objective": "Confirmer le besoin et le périmètre d'une formulation végétale.",
+    "objective": "Savoir quel produit le client veut rendre végétal, et ce qu'il attend du goût et de la texture.",
     "blocker": "Le périmètre de la formulation végétale n'est pas défini.",
     "questions": [
       {
@@ -51,7 +51,7 @@
     "id": "q-opp-3a",
     "client_id": "3",
     "opportunity_id": "opp-3a",
-    "objective": "Sonder l'intérêt du distributeur pour une nouvelle référence aromatique et comprendre son processus de référencement.",
+    "objective": "Voir si le distributeur est intéressé par une nouvelle référence, et comprendre qui décide chez lui.",
     "blocker": "La demande du distributeur n'est pas confirmée.",
     "questions": [
       {
@@ -123,7 +123,7 @@
     "id": "q-opp-6a",
     "client_id": "6",
     "opportunity_id": "opp-6a",
-    "objective": "Confirmer le besoin de masquage d'amertume et définir un critère de réussite mesurable.",
+    "objective": "Savoir ce que le client veut corriger dans l'amertume, et comment il jugera que c'est réussi.",
     "blocker": "Le seuil d'amertume acceptable n'est pas défini.",
     "questions": [
       {
@@ -171,7 +171,7 @@
     "id": "q-opp-8a",
     "client_id": "8",
     "opportunity_id": "opp-8a",
-    "objective": "Fixer l'objectif de durée du parfum et les produits concernés.",
+    "objective": "Connaître la date de lancement de la gamme de thés sans sucre et le nombre de références.",
     "blocker": "L'objectif de durée du parfum n'est pas précisé.",
     "questions": [
       {
@@ -195,7 +195,7 @@
     "id": "q-opp-9a",
     "client_id": "9",
     "opportunity_id": "opp-9a",
-    "objective": "Confirmer ou écarter l'intérêt évoqué pour de nouvelles saveurs sans sucre.",
+    "objective": "Obtenir la liste des ingrédients que le client veut exclure de ses assaisonnements.",
     "blocker": "Un intérêt mentionné en passant, jamais confirmé.",
     "questions": [
       {
@@ -243,7 +243,7 @@
     "id": "q-opp-11a",
     "client_id": "11",
     "opportunity_id": "opp-11a",
-    "objective": "Clarifier le calendrier, le budget et les points restant à valider pour conclure la négociation.",
+    "objective": "Savoir quelle part de cacao le client veut remplacer, et pour quand.",
     "blocker": "Le calendrier et le budget de la négociation sont flous.",
     "questions": [
       {
@@ -267,7 +267,7 @@
     "id": "q-opp-12a",
     "client_id": "12",
     "opportunity_id": "opp-12a",
-    "objective": "Identifier les exigences de certification d'origine naturelle et les projets concernés.",
+    "objective": "Comprendre ce qui a déplu dans l'échantillon de nuggets, pour corriger le goût.",
     "blocker": "Les exigences de certification du client sont inconnues.",
     "questions": [
       {

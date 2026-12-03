@@ -67,7 +67,7 @@ export default function ListScreen({
 
       {summary ? (
         <div className="hidden min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 @3xl:block @5xl:p-10">
-          <PanelSummary summary={summary} summaries={data.summaries} />
+          <PanelSummary />
         </div>
       ) : (
         <div className="hidden min-h-0 flex-1 place-items-center p-8 @3xl:grid">

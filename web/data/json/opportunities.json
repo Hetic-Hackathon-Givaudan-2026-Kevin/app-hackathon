@@ -3,79 +3,79 @@
     "id": "opp-1a",
     "client_id": "1",
     "title": "Nouvelle gamme de boissons fonctionnelles",
-    "description": "Le client explore une nouvelle catégorie de boissons fonctionnelles.",
+    "description": "Le client a dit s'intéresser aux boissons fonctionnelles, une catégorie qu'il ne vend pas encore.",
     "category": "Nouvelle gamme",
     "status": "a_qualifier",
     "priority": "haute",
     "estimated_potential": "elevee",
     "feasibility": "a_confirmer",
     "complexity": "moyenne",
-    "next_action": "Organiser un échange sur les objectifs et contraintes de formulation."
+    "next_action": "Prendre rendez-vous pour connaître ses objectifs et ses contraintes de recette."
   },
   {
     "id": "opp-1b",
     "client_id": "1",
     "title": "Extension d'une gamme aromatique",
-    "description": "Un projet existant et l'évolution du portefeuille ouvrent la possibilité d'étendre une gamme aromatique.",
+    "description": "Le client a déjà un projet en cours avec nous. On pourrait lui proposer d'élargir sa gamme d'arômes, mais il ne l'a pas demandé.",
     "category": "Extension de gamme",
     "status": "detectee",
     "priority": "moyenne",
     "estimated_potential": "moyenne",
     "feasibility": "moyenne",
     "complexity": "faible",
-    "next_action": "Vérifier l'intérêt du client pour une extension de la gamme actuelle."
+    "next_action": "Lui demander s'il prévoit d'ajouter de nouveaux goûts à sa gamme actuelle."
   },
   {
     "id": "opp-2a",
     "client_id": "2",
     "title": "Développement d'une formulation végétale",
-    "description": "Le client s'intéresse aux alternatives végétales.",
+    "description": "Le client a demandé des informations sur les alternatives végétales.",
     "category": "Formulation végétale",
     "status": "a_qualifier",
     "priority": "haute",
     "estimated_potential": "elevee",
     "feasibility": "a_confirmer",
     "complexity": "elevee",
-    "next_action": "Confirmer le besoin et le périmètre de la formulation végétale."
+    "next_action": "Savoir quel produit il veut rendre végétal, et ce qu'il en attend."
   },
   {
     "id": "opp-2b",
     "client_id": "2",
     "title": "Amélioration de la texture d'un produit",
-    "description": "Un retour technique sur un projet précédent signale un point d'amélioration de la texture.",
+    "description": "Sur un projet précédent, un test technique a montré que la texture du produit pouvait être améliorée.",
     "category": "Amélioration produit",
     "status": "detectee",
     "priority": "moyenne",
     "estimated_potential": null,
     "feasibility": "moyenne",
     "complexity": "moyenne",
-    "next_action": "Revenir sur le retour technique du projet précédent avec le client."
+    "next_action": "Reparler avec le client de ce résultat de test."
   },
   {
     "id": "opp-2c",
     "client_id": "2",
     "title": "Optimisation d'une formulation existante",
-    "description": "Une contrainte budgétaire communiquée appelle une optimisation de la formulation.",
+    "description": "Le client nous a indiqué un budget serré : la recette doit être adaptée pour coûter moins cher.",
     "category": "Optimisation de formulation",
     "status": "detectee",
     "priority": "basse",
     "estimated_potential": "faible",
     "feasibility": "elevee",
     "complexity": "faible",
-    "next_action": "Proposer une revue de formulation compatible avec le budget."
+    "next_action": "Proposer de revoir la recette pour rester dans son budget."
   },
   {
     "id": "opp-3a",
     "client_id": "3",
     "title": "Nouvelle référence aromatique pour une marque de distributeur",
-    "description": "Une tendance de consommation laisse entrevoir une demande potentielle.",
+    "description": "Une tendance de consommation pourrait intéresser ce distributeur pour sa marque propre. Il n'a rien demandé pour l'instant.",
     "category": "Nouvelle référence",
     "status": "detectee",
     "priority": "moyenne",
     "estimated_potential": "moyenne",
     "feasibility": "a_confirmer",
     "complexity": "moyenne",
-    "next_action": "Présenter la tendance et sonder l'intérêt du distributeur."
+    "next_action": "Lui présenter la tendance et voir si le sujet l'intéresse."
   },
   {
     "id": "opp-4a",
@@ -107,53 +107,53 @@
     "id": "opp-4c",
     "client_id": "4",
     "title": "Nouvelle saveur saisonnière pour une boisson",
-    "description": "Les saveurs saisonnières suscitent un intérêt sur le marché.",
+    "description": "Les saveurs de saison sont à la mode sur le marché. Le client n'en a pas parlé.",
     "category": "Nouvelle saveur",
     "status": "detectee",
     "priority": "basse",
     "estimated_potential": "faible",
     "feasibility": "elevee",
     "complexity": "faible",
-    "next_action": "Présenter des pistes de saveurs lors du prochain point projet."
+    "next_action": "Proposer quelques idées de saveurs au prochain point projet."
   },
   {
     "id": "opp-5a",
     "client_id": "5",
     "title": "Alternative végétale à un produit laitier",
-    "description": "Le client s'interroge sur des alternatives végétales.",
+    "description": "Le client a demandé ce qui existe comme alternatives végétales.",
     "category": "Alternative végétale",
     "status": "a_qualifier",
     "priority": "haute",
     "estimated_potential": "elevee",
     "feasibility": "a_confirmer",
     "complexity": "elevee",
-    "next_action": "Qualifier l'intérêt du client pour une gamme végétale."
+    "next_action": "Savoir s'il envisage vraiment une gamme végétale."
   },
   {
     "id": "opp-6a",
     "client_id": "6",
     "title": "Masquage d'amertume sur une boisson enrichie en protéines",
-    "description": "Un retour technique signale une amertume à corriger.",
+    "description": "Un test technique a montré que la boisson est trop amère : ce goût doit être corrigé.",
     "category": "Masquage de goût",
     "status": "a_qualifier",
     "priority": "haute",
     "estimated_potential": "elevee",
     "feasibility": "moyenne",
     "complexity": "elevee",
-    "next_action": "Confirmer le besoin et les contraintes techniques de la formulation."
+    "next_action": "Savoir ce qu'il veut corriger, et ce qu'il ne peut pas changer dans sa recette."
   },
   {
     "id": "opp-6b",
     "client_id": "6",
     "title": "Extension de la gamme de barres protéinées",
-    "description": "De nouveaux profils de goût ont été évoqués en suivi de projet.",
+    "description": "Pendant le suivi d'un projet, le client a parlé de nouveaux goûts pour ses barres protéinées.",
     "category": "Extension de gamme",
     "status": "detectee",
     "priority": "moyenne",
     "estimated_potential": "moyenne",
     "feasibility": "elevee",
     "complexity": "faible",
-    "next_action": "Évoquer de nouveaux profils de goût lors du prochain suivi du projet."
+    "next_action": "Proposer de nouveaux goûts lors du prochain suivi du projet."
   },
   {
     "id": "opp-7a",
