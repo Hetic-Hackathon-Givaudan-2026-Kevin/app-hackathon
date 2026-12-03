@@ -345,7 +345,9 @@ function Preuve({ signal }: { signal: Signal }) {
   return (
     <li
       className={`rounded-[18px] p-3 ${
-        constate ? 'bg-white shadow-[inset_3px_0_0_#4fb24c]' : 'bg-white/50'
+        constate
+          ? 'bg-white shadow-[0_0_0_1px_rgba(23,32,51,0.08)]'
+          : 'bg-white/50'
       }`}
     >
       <p
