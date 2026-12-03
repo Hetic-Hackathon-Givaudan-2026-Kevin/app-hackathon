@@ -39,10 +39,11 @@ export interface AnalysisCounts {
   declassees: number;
 }
 
-// Six étapes en 2,4 secondes, puis 0,8 seconde pour l'onde de fin du radar :
-// un peu plus de 3 secondes en tout. Assez pour lire que GOR croise plusieurs
-// sources, pas assez pour faire attendre.
-const DELAY = 400;
+// Six étapes en 1,4 seconde, puis 0,25 seconde pour l'onde de fin du radar :
+// moins de 2 secondes en tout. On voit que GOR croise plusieurs sources sans
+// faire attendre quelqu'un qui ouvre le volet entre deux rendez-vous.
+const DELAY = 240;
+const FIN = 250;
 
 export default function Analysis({
   counts,
@@ -123,8 +124,8 @@ export default function Analysis({
     const end = setTimeout(() => {
       markAnalysed();
       onDone();
-      // Le temps de l'onde de fin du radar (0,8 s).
-    }, 800);
+      // Le temps de l'onde de fin du radar.
+    }, FIN);
     return () => clearTimeout(end);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done, onDone]);
@@ -141,7 +142,7 @@ export default function Analysis({
       initial={reduced ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={reduced ? undefined : { opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.15 }}
       role="status"
       aria-live="polite"
       aria-label="Analyse en cours"
@@ -176,7 +177,7 @@ export default function Analysis({
             <motion.div
               className="h-full rounded-full bg-lime"
               animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.12, ease: [0.22, 1, 0.36, 1] }}
             />
           </div>
 
@@ -191,8 +192,8 @@ export default function Analysis({
                   initial={reduced ? false : { opacity: 0, y: 6 }}
                   animate={{ opacity: state === 'waiting' ? 0.32 : 1, y: 0 }}
                   transition={{
-                    duration: 0.3,
-                    delay: reduced ? 0 : index * 0.05,
+                    duration: 0.15,
+                    delay: reduced ? 0 : index * 0.02,
                   }}
                   className={`flex shrink-0 items-center gap-2.5 rounded-[18px] px-3 py-2 transition-colors @5xl:py-2.5 ${
                     state === 'running' ? 'bg-white' : 'bg-white/55'

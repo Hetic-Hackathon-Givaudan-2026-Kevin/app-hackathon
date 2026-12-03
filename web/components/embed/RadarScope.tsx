@@ -47,7 +47,7 @@ export default function RadarScope({
       aria-hidden="true"
       initial={{ opacity: 0, scale: 0.7 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
       className="relative size-[88px] shrink-0 @5xl:size-[148px]"
     >
       {/* Le fond de l'écran : un disque à peine plus clair que le volet. */}
@@ -67,7 +67,7 @@ export default function RadarScope({
             strokeWidth={0.6}
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: 0.45, delay: index * 0.06 }}
+            transition={{ duration: 0.25, delay: index * 0.03 }}
           />
         ))}
         <line
@@ -99,10 +99,10 @@ export default function RadarScope({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.12 }}
             className="absolute inset-0"
           >
-            <div className="absolute inset-0 animate-[spin_1.1s_linear_infinite] rounded-full motion-reduce:animate-none">
+            <div className="absolute inset-0 animate-[spin_0.8s_linear_infinite] rounded-full motion-reduce:animate-none">
               <div
                 className="absolute inset-0 rounded-full"
                 style={{
@@ -142,7 +142,7 @@ export default function RadarScope({
             <motion.span
               initial={{ scale: 0.4, opacity: 0.7 }}
               animate={{ scale: 2.6, opacity: 0 }}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="absolute -top-[3px] -left-[3px] size-1.5 rounded-full ring-1 @5xl:-top-1 @5xl:-left-1 @5xl:size-2"
               style={{ ['--tw-ring-color' as string]: ACCENT }}
             />
@@ -159,7 +159,7 @@ export default function RadarScope({
         <motion.span
           initial={{ scale: 0.1, opacity: 0.8 }}
           animate={{ scale: 1.05, opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
           className="absolute inset-0 rounded-full ring-2"
           style={{ ['--tw-ring-color' as string]: ACCENT }}
         />

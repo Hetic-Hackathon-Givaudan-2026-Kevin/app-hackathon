@@ -92,7 +92,9 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
   return (
     <li
       className={`rounded-[18px] p-3 ${
-        constate ? 'bg-white shadow-[inset_3px_0_0_#4fb24c]' : 'bg-white/50'
+        constate
+          ? 'bg-white shadow-[0_0_0_1px_rgba(23,32,51,0.08)]'
+          : 'bg-white/50'
       }`}
     >
       <p
@@ -326,9 +328,14 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
               {piste.toVerify.map((item) => (
                 <li
                   key={item}
-                  className="rounded-[18px] bg-white px-3 py-2.5 text-[13px] leading-relaxed shadow-[inset_3px_0_0_#f59e0b]"
+                  className="flex items-start gap-2 rounded-[18px] bg-white px-3 py-2.5 text-[13px] leading-relaxed"
                 >
-                  {pointAVerifier(item)}
+                  <CircleHelp
+                    size={14}
+                    className="mt-[3px] shrink-0 text-[#d97706]"
+                    aria-hidden
+                  />
+                  <span>{pointAVerifier(item)}</span>
                 </li>
               ))}
             </ul>

@@ -248,7 +248,7 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
                 {(argument.preuve.nature === 'leur_annonce' ||
                   argument.preuve.nature === 'marche' ||
                   argument.preuve.nature === 'deja_fait') && (
-                  <p className="mt-2 border-l-2 border-lime pl-2.5 text-[12px] leading-relaxed text-[#667085]">
+                  <p className="mt-2 rounded-[12px] bg-black/[0.035] px-2.5 py-2 text-[12px] leading-relaxed text-[#667085]">
                     {datesEnLettres(argument.preuve.texte)}
                   </p>
                 )}
