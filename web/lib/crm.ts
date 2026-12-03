@@ -55,6 +55,10 @@ export interface Signal {
   source_date: string; // AAAA-MM-JJ
   confidence: Level | 'haute';
   evidence_type: EvidenceType;
+  /** Lien vers la source : page publique, ou fiche CRM (simulée en démo). */
+  url?: string;
+  /** Vrai quand le lien est un lien CRM de démonstration, pas une page réelle. */
+  url_simule?: boolean;
 }
 
 export interface ClientSummary {

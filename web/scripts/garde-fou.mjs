@@ -33,6 +33,15 @@ const NOMS_AUTORISES = new Set(['Givaudan', 'GOR']);
 const PREAMBULES =
   /^(voici|bien s[ûu]r|certainement|reformulation|voil[àa]|je propose|r[ée]ponse)\b/i;
 
+/**
+ * Les marqueurs de source. Un modèle qui écrit « selon la presse » ou colle un
+ * lien invente une attribution : la source d'un fait vit dans le champ `url`
+ * de la donnée, jamais dans une phrase réécrite. On les rejette donc s'ils ne
+ * figuraient pas déjà dans l'original.
+ */
+const MARQUEURS_SOURCE =
+  /https?:\/\/|www\.|\b(selon|d['’]après|source|rapporte|annonc[ée]|publi[ée])\b/gi;
+
 /** Les nombres, date ISO comprise, tels qu'un lecteur les reconnaît. */
 function nombres(texte) {
   return (texte.match(/\d+/g) ?? []).filter((valeur) => valeur.length > 0);
@@ -118,6 +127,16 @@ export function verifier(original, propose) {
     return {
       ok: false,
       raison: `nom propre inventé : ${nomsAjoutes.join(', ')}`,
+    };
+  }
+
+  const sourcesAjoutees = (texte.match(MARQUEURS_SOURCE) ?? []).filter(
+    (marqueur) => !original.toLowerCase().includes(marqueur.toLowerCase()),
+  );
+  if (sourcesAjoutees.length > 0) {
+    return {
+      ok: false,
+      raison: `source inventée : ${sourcesAjoutees.join(', ')}`,
     };
   }
 

@@ -133,8 +133,8 @@ describe('raisonnement', () => {
 describe('convergence', () => {
   it('distingue le cas isolé du sujet de fond', () => {
     expect(convergence(1)).toContain('cas particulier');
-    expect(convergence(2)).toContain('se confirme');
-    expect(convergence(5)).toContain('sujet de fond');
+    expect(convergence(2)).toContain('mérite qu’on s’y arrête');
+    expect(convergence(5)).toContain('revient souvent');
   });
 
   it('annonce le bon nombre de clients', () => {

@@ -547,10 +547,7 @@ const a = (condition, message) => {
   // --- pendant le rendez-vous ----------------------------------------------
   // Sur la seconde préparation, pour que le parcours du débrief seul reste
   // vérifiable de son côté.
-  await panel
-    .locator('nav button:has-text("Mes préparations")')
-    .first()
-    .click();
+  await panel.locator('nav button:has-text("Préparations")').first().click();
   await page.waitForTimeout(300);
   await aside.locator('ul > li button').nth(1).click();
   await panel.locator('text=Où en est ce client').first().waitFor();

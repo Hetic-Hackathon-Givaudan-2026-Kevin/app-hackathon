@@ -122,6 +122,7 @@ const CONSIGNE = [
   'Règles absolues :',
   '- N’ajoute AUCUNE information. Aucun chiffre, aucune date, aucun pourcentage, aucun nom de pays, de marque, de client ou de produit qui ne soit pas déjà dans la phrase d’origine.',
   '- Tu peux rendre explicite une conséquence déjà contenue dans la phrase. Tu ne peux pas en inventer une nouvelle.',
+  '- N’attribue RIEN à une source : pas de « selon… », pas de lien, pas de « publié… ». Les sources sont affichées à part par l’application.',
   '- Une à deux phrases, 300 caractères au maximum.',
   '- Français courant et concret, à la deuxième personne quand on s’adresse au commercial. Pas de jargon, pas de liste, pas de markdown.',
   '- Réponds uniquement par la phrase réécrite, sans préambule et sans guillemets.',

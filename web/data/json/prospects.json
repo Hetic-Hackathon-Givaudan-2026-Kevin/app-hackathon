@@ -5,7 +5,6 @@
     "Aucune donnée personnelle : on ne parle que d'entreprises et de leurs annonces publiques, jamais de personnes. C'est ce qui rend le filtre RGPD de Givaudan simple à appliquer.",
     "Les entrées de « ecartes » sont aussi importantes que les autres : elles montrent ce que GOR a vu et refusé de remonter, avec la raison."
   ],
-
   "prospects": [
     {
       "id": "pro-1",
@@ -57,7 +56,7 @@
           "url": "https://www.theplantbasemag.com/news/biomel-unveils-new-love-your-gut-protein-drink-range-expands-operations"
         }
       ],
-      "fit": "20 g de protéines végétales sans édulcorant artificiel, c'est le cas d'école du masquage : les notes de pois et l'amertume sont le premier frein à la réachat. Et un centre d'innovation qui ouvre, c'est une équipe de développement qui se constitue maintenant.",
+      "fit": "20 g de protéines végétales sans édulcorant artificiel, c'est le cas d'école du masquage : les notes de pois et l'amertume sont un frein au réachat. Et un centre d'innovation qui ouvre, c'est une équipe de développement qui se constitue maintenant.",
       "entry": "Le moment est rare : ils montent leur capacité de développement et élargissent leur distribution en même temps. Les prochains parfums se décident dans les mois qui viennent."
     },
     {
@@ -126,7 +125,7 @@
         {
           "what": "La presse spécialisée rapporte que les marques de sauces froides, dont Lesieur et Amora, s'adaptent et innovent face à la crise des œufs.",
           "source": "LSA",
-          "date": null,
+          "date": "2026-02-22",
           "url": "https://www.lsa-conso.fr/marche-des-sauces-froides-face-a-la-crise-des-ufs-les-marques-comme-lesieur-et-amora-s-adaptent-et-innovent,464437/"
         }
       ],
@@ -146,7 +145,7 @@
         {
           "what": "Lève 26 millions d'euros pour développer des marques alimentaires portées par des créateurs de contenu.",
           "source": "EU-Startups",
-          "date": "2025-02-01",
+          "date": "2025-02-12",
           "url": "https://www.eu-startups.com/2025/02/order-up-foodtech-lanch-bags-e26-million-to-scale-food-brands/"
         }
       ],
@@ -154,7 +153,6 @@
       "entry": "Signal le plus ancien de la liste : à recouper avant d'appeler. Si le modèle a tenu, le volume de lancements est leur contrainte principale."
     }
   ],
-
   "ecartes": [
     {
       "company": "Saltwell Group",
@@ -221,7 +219,6 @@
       "url": "https://www.eu-startups.com/2026/02/german-ai-foodtech-startup-foodforecast-raises-e8-million-to-tackle-ultra-fresh-food-wastage/"
     }
   ],
-
   "tendances": [
     {
       "what": "Réduire le sucre, le sel et les additifs ne suffit plus : il faut aussi tenir la conservation, la texture et le coût. La reformulation se joue désormais sur l'expérience complète, pas sur le remplacement d'un ingrédient.",
@@ -238,8 +235,9 @@
     {
       "what": "Sur le marché français, les soupes revoient leurs recettes pour reconquérir des consommateurs partis vers le fait-maison.",
       "source": "LSA",
-      "date": null,
-      "url": "https://www.lsa-conso.fr/marches/epicerie-salee/face-au-fait-maison-les-soupes-revoient-leurs-recettes-pour-reconquerir-les-consommateurs.2VLOJ6MANBJ4RDYYFUCN77DPBU.html"
+      "date": "2026-11-12",
+      "url": "https://www.lsa-conso.fr/marches/epicerie-salee/face-au-fait-maison-les-soupes-revoient-leurs-recettes-pour-reconquerir-les-consommateurs.2VLOJ6MANBJ4RDYYFUCN77DPBU.html",
+      "date_approx": true
     }
   ]
 }

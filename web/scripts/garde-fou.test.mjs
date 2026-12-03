@@ -118,3 +118,22 @@ describe('ce qu’on rejette', () => {
     expect(resultat.raison).toBe('identique à l’original');
   });
 });
+
+describe('les sources', () => {
+  it('rejette une attribution que l’original ne contenait pas', () => {
+    const resultat = verifier(
+      ORIGINAL,
+      'Selon la presse spécialisée, le budget n’a pas été abordé au rendez-vous du 05/11.',
+    );
+    expect(resultat.ok).toBe(false);
+    expect(resultat.raison).toMatch(/source inventée/);
+  });
+
+  it('rejette un lien ajouté', () => {
+    const resultat = verifier(
+      ORIGINAL,
+      'Le budget n’a pas été abordé le 05/11, voir https://exemple.com/budget.',
+    );
+    expect(resultat.ok).toBe(false);
+  });
+});

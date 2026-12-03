@@ -2,16 +2,18 @@
   {
     "id": "sig-1a",
     "opportunity_id": "opp-1a",
-    "description": "Intérêt exprimé pour une nouvelle catégorie.",
+    "description": "Le client a dit s'intéresser à une catégorie de boissons qu'il ne vend pas encore.",
     "source_type": "compte_rendu",
     "source_date": "2026-11-05",
     "confidence": "moyenne",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-1a/view#sig-1a",
+    "url_simule": true
   },
   {
     "id": "sig-1b",
     "opportunity_id": "opp-1b",
-    "description": "Projet existant et évolution du portefeuille.",
+    "description": "Le client a un projet en cours avec nous, et sa gamme évolue.",
     "source_type": "historique",
     "source_date": "2026-10-10",
     "confidence": "moyenne",
@@ -20,34 +22,40 @@
   {
     "id": "sig-2a",
     "opportunity_id": "opp-2a",
-    "description": "Demande concernant des alternatives végétales.",
+    "description": "Le client a demandé des informations sur les alternatives végétales.",
     "source_type": "demande_client",
     "source_date": "2026-11-04",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-2a/view#sig-2a",
+    "url_simule": true
   },
   {
     "id": "sig-2b",
     "opportunity_id": "opp-2b",
-    "description": "Retour technique sur un projet précédent.",
+    "description": "Un test sur un projet précédent a montré que la texture pouvait être améliorée.",
     "source_type": "historique",
     "source_date": "2026-10-22",
     "confidence": "moyenne",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-2b/view#sig-2b",
+    "url_simule": true
   },
   {
     "id": "sig-2c",
     "opportunity_id": "opp-2c",
-    "description": "Contrainte budgétaire communiquée.",
+    "description": "Le client a indiqué que son budget était limité.",
     "source_type": "compte_rendu",
     "source_date": "2026-10-09",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-2c/view#sig-2c",
+    "url_simule": true
   },
   {
     "id": "sig-3a",
     "opportunity_id": "opp-3a",
-    "description": "Tendance de consommation et demande potentielle.",
+    "description": "Une tendance de consommation pourrait créer une demande chez ce distributeur.",
     "source_type": "veille_marche",
     "source_date": "2026-11-02",
     "confidence": "faible",
@@ -60,7 +68,9 @@
     "source_type": "compte_rendu",
     "source_date": "2026-11-01",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-4a/view#sig-4a",
+    "url_simule": true
   },
   {
     "id": "sig-4b",
@@ -69,7 +79,9 @@
     "source_type": "demande_client",
     "source_date": "2026-10-14",
     "confidence": "moyenne",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-4b/view#sig-4b",
+    "url_simule": true
   },
   {
     "id": "sig-4c",
@@ -87,21 +99,25 @@
     "source_type": "demande_client",
     "source_date": "2026-10-30",
     "confidence": "moyenne",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-5a/view#sig-5a",
+    "url_simule": true
   },
   {
     "id": "sig-6a",
     "opportunity_id": "opp-6a",
-    "description": "Retour technique sur l'amertume d'une boisson.",
+    "description": "Un test technique a relevé une amertume sur la boisson.",
     "source_type": "projet",
     "source_date": "2026-10-28",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-6a/view#sig-6a",
+    "url_simule": true
   },
   {
     "id": "sig-6b",
     "opportunity_id": "opp-6b",
-    "description": "Intérêt pour de nouveaux goûts exprimé en suivi de projet.",
+    "description": "De nouveaux goûts ont été évoqués pendant le suivi du projet.",
     "source_type": "compte_rendu",
     "source_date": "2026-10-12",
     "confidence": "moyenne",
@@ -114,7 +130,9 @@
     "source_type": "demande_client",
     "source_date": "2026-11-03",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-7a/view#sig-7a",
+    "url_simule": true
   },
   {
     "id": "sig-7b",
@@ -132,7 +150,9 @@
     "source_type": "compte_rendu",
     "source_date": "2026-10-29",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-8a/view#sig-8a",
+    "url_simule": true
   },
   {
     "id": "sig-8b",
@@ -141,7 +161,9 @@
     "source_type": "projet",
     "source_date": "2026-10-02",
     "confidence": "moyenne",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-8b/view#sig-8b",
+    "url_simule": true
   },
   {
     "id": "sig-9a",
@@ -150,7 +172,9 @@
     "source_type": "demande_client",
     "source_date": "2026-10-24",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-9a/view#sig-9a",
+    "url_simule": true
   },
   {
     "id": "sig-9b",
@@ -164,11 +188,13 @@
   {
     "id": "sig-10a",
     "opportunity_id": "opp-10a",
-    "description": "Premier échange sur une poudre protéinée végétale.",
+    "description": "Premier échange avec le prospect sur une poudre de protéines végétales.",
     "source_type": "compte_rendu",
     "source_date": "2026-11-06",
     "confidence": "moyenne",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-10a/view#sig-10a",
+    "url_simule": true
   },
   {
     "id": "sig-10b",
@@ -186,7 +212,9 @@
     "source_type": "veille_marche",
     "source_date": "2026-01-20",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj",
+    "url_simule": false
   },
   {
     "id": "sig-11b",
@@ -204,7 +232,9 @@
     "source_type": "projet",
     "source_date": "2026-10-27",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-12a/view#sig-12a",
+    "url_simule": true
   },
   {
     "id": "sig-12b",
@@ -218,11 +248,13 @@
   {
     "id": "sig-13a",
     "opportunity_id": "opp-13a",
-    "description": "Problème de goût signalé après stockage.",
+    "description": "Le client a signalé que le goût change après quelques semaines de stockage.",
     "source_type": "demande_client",
     "source_date": "2026-10-18",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-13a/view#sig-13a",
+    "url_simule": true
   },
   {
     "id": "sig-13b",
@@ -240,7 +272,9 @@
     "source_type": "demande_client",
     "source_date": "2026-11-04",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-14a/view#sig-14a",
+    "url_simule": true
   },
   {
     "id": "sig-14b",
@@ -249,7 +283,9 @@
     "source_type": "veille_marche",
     "source_date": "2026-07-31",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+    "url_simule": false
   },
   {
     "id": "sig-15a",
@@ -258,7 +294,9 @@
     "source_type": "demande_client",
     "source_date": "2026-10-30",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-15a/view#sig-15a",
+    "url_simule": true
   },
   {
     "id": "sig-15b",
@@ -276,7 +314,9 @@
     "source_type": "veille_marche",
     "source_date": "2023-10-17",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/2055/oj",
+    "url_simule": false
   },
   {
     "id": "sig-16b",
@@ -294,7 +334,9 @@
     "source_type": "compte_rendu",
     "source_date": "2026-10-16",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-17a/view#sig-17a",
+    "url_simule": true
   },
   {
     "id": "sig-17b",
@@ -312,7 +354,9 @@
     "source_type": "demande_client",
     "source_date": "2026-11-02",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-18a/view#sig-18a",
+    "url_simule": true
   },
   {
     "id": "sig-18b",
@@ -330,7 +374,9 @@
     "source_type": "compte_rendu",
     "source_date": "2026-10-26",
     "confidence": "moyenne",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-19a/view#sig-19a",
+    "url_simule": true
   },
   {
     "id": "sig-19b",
@@ -348,7 +394,9 @@
     "source_type": "demande_client",
     "source_date": "2026-10-19",
     "confidence": "haute",
-    "evidence_type": "fait"
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-20a/view#sig-20a",
+    "url_simule": true
   },
   {
     "id": "sig-20b",

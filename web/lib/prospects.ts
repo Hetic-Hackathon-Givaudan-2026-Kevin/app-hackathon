@@ -63,6 +63,8 @@ export interface Tendance {
   what: string;
   source: string;
   date: string | null;
+  /** Vrai quand le jour exact n'a pas pu être confirmé (mois fiable seulement). */
+  date_approx?: boolean;
   url: string;
 }
 
@@ -102,7 +104,7 @@ const THEMES_PORTEURS: Record<string, string> = {
   'Réduction du sel':
     'Réduire le sel fait perdre le corps du produit : umami et modulation prennent le relais.',
   'Protéines végétales':
-    'Les notes végétales et l’amertume des protéines sont le premier frein au réachat.',
+    'Les notes végétales et l’amertume des protéines sont un frein au réachat.',
   'Reformulation sous contrainte':
     'Un ingrédient qu’on retire sous contrainte doit être remplacé vite, et sans perte de goût.',
   'Lancements rapides':

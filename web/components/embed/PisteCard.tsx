@@ -57,7 +57,9 @@ export default function PisteCard({ piste }: { piste: PisteSummary }) {
       className={`group block w-full rounded-[20px] p-3.5 text-left transition-all ${
         active
           ? 'bg-white shadow-[0_0_0_1.5px_#172033,0_10px_24px_-12px_rgba(23,32,51,0.35)]'
-          : 'bg-white/60 hover:bg-white'
+          : piste.pertinence === 'elevee'
+            ? 'bg-white/80 hover:bg-white'
+            : 'bg-white/45 hover:bg-white'
       }`}
     >
       <div className="flex items-center gap-1.5">

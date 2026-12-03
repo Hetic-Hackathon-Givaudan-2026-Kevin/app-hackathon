@@ -50,7 +50,7 @@ const ADJACENCES: Record<string, Adjacence[]> = {
     {
       categorie: 'Masquage de goût',
       parceQue:
-        'Les édulcorants laissent une amertume et une arrière-note en fin de bouche. C’est le sujet qui arrive juste après la réduction, et c’est souvent lui qui décide du réachat.',
+        'Les édulcorants laissent une amertume et une arrière-note en fin de bouche. C’est le sujet qui arrive juste après la réduction, et il pèse sur le réachat.',
       question:
         'Sur vos essais à teneur réduite, qu’est-ce que votre panel vous remonte en fin de bouche ?',
     },
@@ -109,7 +109,7 @@ const ADJACENCES: Record<string, Adjacence[]> = {
     {
       categorie: 'Extension de gamme',
       parceQue:
-        'Une gamme qui marche appelle des déclinaisons dans les douze mois. Le sujet se prépare avant le lancement, pas après.',
+        'Une gamme qui marche appelle souvent des déclinaisons. Le sujet se prépare avant le lancement, pas après.',
       question:
         'Au-delà du lancement, jusqu’où voulez-vous emmener cette gamme ?',
     },

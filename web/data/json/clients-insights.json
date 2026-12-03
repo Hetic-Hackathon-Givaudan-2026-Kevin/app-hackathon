@@ -2,7 +2,7 @@
   {
     "client_id": "1",
     "summary": {
-      "situation": "Client stratégique avec trois projets actifs et un échange récent sur une nouvelle gamme.",
+      "situation": "Client important : trois projets en cours, et un échange récent sur une nouvelle gamme.",
       "important_projects": [
         "Boisson pétillante aux agrumes",
         "Gamme de thés glacés",
@@ -13,11 +13,11 @@
         "Profils aromatiques naturels"
       ],
       "recent_signals": [
-        "Intérêt exprimé pour une nouvelle catégorie lors du dernier échange"
+        "Au dernier échange, il a dit s'intéresser à une nouvelle catégorie de boissons"
       ],
       "attention_points": [
-        "Objectifs et contraintes de formulation à confirmer",
-        "Opportunité sur la nouvelle gamme à qualifier"
+        "On ne connaît pas encore ses objectifs ni ses contraintes de recette",
+        "L'intérêt pour la nouvelle gamme reste à vérifier"
       ]
     },
     "history": [
@@ -42,7 +42,7 @@
   {
     "client_id": "2",
     "summary": {
-      "situation": "Client actif avec deux projets en cours et plusieurs pistes d'amélioration identifiées.",
+      "situation": "Client actif : deux projets en cours, et plusieurs points à améliorer repérés.",
       "important_projects": ["Sauce crémeuse", "Plat cuisiné"],
       "expressed_needs": [
         "Alternatives végétales",
@@ -50,11 +50,11 @@
       ],
       "recent_signals": [
         "Demande récente sur les alternatives végétales",
-        "Retour technique sur un projet précédent"
+        "Un test sur un projet précédent a montré que la texture pouvait être améliorée"
       ],
       "attention_points": [
-        "Contrainte budgétaire déjà communiquée",
-        "Faisabilité de la formulation végétale à confirmer"
+        "Le client a déjà dit que son budget était serré",
+        "Il faut vérifier avec les équipes techniques que la recette végétale est faisable"
       ]
     },
     "history": [
@@ -79,7 +79,7 @@
   {
     "client_id": "3",
     "summary": {
-      "situation": "Distributeur avec un projet actif et une première piste liée à une tendance de consommation.",
+      "situation": "Distributeur avec un projet en cours, et une première idée liée à une tendance de consommation.",
       "important_projects": ["Biscuits aromatisés marque distributeur"],
       "expressed_needs": [
         "Nouvelles références pour sa marque de distributeur"
@@ -88,7 +88,7 @@
         "Tendance de consommation relevée par la veille marché"
       ],
       "attention_points": [
-        "Signal à confirmer : il repose sur une veille et non sur une demande du client"
+        "À vérifier : l'idée vient d'une tendance du marché, pas d'une demande du client"
       ]
     },
     "history": [
@@ -109,7 +109,7 @@
   {
     "client_id": "4",
     "summary": {
-      "situation": "Client stratégique avec quatre projets actifs, centrés sur la réduction du sucre et du sel.",
+      "situation": "Client important : quatre projets en cours, surtout sur la réduction du sucre et du sel.",
       "important_projects": [
         "Boisson zéro sucre",
         "Gamme de chips à teneur réduite en sel",
@@ -124,8 +124,8 @@
         "Demande d'étude sur la réduction du sel"
       ],
       "attention_points": [
-        "Objectifs de réduction à confirmer avec le client",
-        "Deux opportunités à qualifier"
+        "Combien de sucre et de sel veut-il retirer ? À lui demander",
+        "Deux sujets à vérifier avec lui avant de proposer quoi que ce soit"
       ]
     },
     "history": [
@@ -157,7 +157,9 @@
         "Premières réflexions sur le végétal"
       ],
       "recent_signals": ["Question récente sur les alternatives végétales"],
-      "attention_points": ["Besoin végétal à qualifier avant toute proposition"]
+      "attention_points": [
+        "Vérifier ce qu'il veut vraiment faire en végétal avant de proposer quoi que ce soit"
+      ]
     },
     "history": [
       {
@@ -188,10 +190,10 @@
         "Profils de goût adaptés à la nutrition"
       ],
       "recent_signals": [
-        "Retour technique récent sur l'amertume d'une boisson"
+        "Un test technique récent a relevé une amertume sur une boisson"
       ],
       "attention_points": [
-        "Contraintes techniques de la formulation à confirmer"
+        "On ne sait pas encore ce qu'il peut ou ne peut pas changer dans sa recette"
       ]
     },
     "history": [

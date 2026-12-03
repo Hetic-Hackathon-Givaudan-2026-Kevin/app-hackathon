@@ -6,7 +6,13 @@ import { Moon } from 'lucide-react';
 import EmbedRail from '@/components/embed/EmbedRail';
 import PisteCard from '@/components/embed/PisteCard';
 import ProspectCard from '@/components/embed/ProspectCard';
-import { openDeblocage, statutOf, useGorState } from '@/lib/embed-store';
+import {
+  openDeblocage,
+  setSegment,
+  statutOf,
+  useGorState,
+} from '@/lib/embed-store';
+import type { Segment } from '@/lib/embed-store';
 import type { PisteSummary } from '@/lib/embed';
 import type { RailItem } from '@/components/embed/EmbedRail';
 import { RAISON_ECART, getEcartes, getProspects } from '@/lib/prospects';
@@ -43,6 +49,61 @@ function Empty({ text }: { text: string }) {
     <p className="rounded-[18px] bg-white/70 px-3 py-6 text-center text-[12px] leading-relaxed text-[#667085]">
       {text}
     </p>
+  );
+}
+
+function SegmentToggle({
+  segment,
+  clients,
+  prospects,
+}: {
+  segment: Segment;
+  clients: number;
+  prospects: number;
+}) {
+  const items: { key: Segment; label: string; count: number }[] = [
+    { key: 'clients', label: 'Clients Givaudan', count: clients },
+    { key: 'prospects', label: 'Prospects', count: prospects },
+  ];
+
+  // Collé en haut de la zone qui défile : on garde l'interrupteur sous la
+  // main même au bas d'une longue liste. Fond plein, sinon les cartes se
+  // voient au travers en passant dessous.
+  return (
+    <div className="sticky -top-3 z-10 -mx-3 -mt-3 mb-2 bg-canvas px-3 pt-3 pb-2">
+      <div
+        role="tablist"
+        aria-label="Type de pistes"
+        className="grid grid-cols-2 gap-0.5 rounded-full bg-black/5 p-0.5"
+      >
+        {items.map((item) => {
+          const active = segment === item.key;
+          return (
+            <button
+              key={item.key}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setSegment(item.key)}
+              className={`inline-flex min-w-0 items-center justify-center gap-1 rounded-full px-1.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-colors ${
+                active
+                  ? 'bg-[#172033] text-white shadow-[0_1px_2px_rgba(15,23,42,0.15)]'
+                  : 'text-[#667085] hover:text-[#172033]'
+              }`}
+            >
+              <span className="truncate">{item.label}</span>
+              <span
+                className={`shrink-0 rounded-full px-1.5 text-[10.5px] tabular-nums ${
+                  active ? 'bg-lime text-[#172033]' : 'bg-black/5'
+                }`}
+              >
+                {item.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -184,6 +245,47 @@ export default function ViewList({ data }: { data: ViewData }) {
     return <EmbedRail items={items} />;
   }
 
+  // La vue « Pistes » est coupée en deux : les clients de Givaudan (le
+  // portefeuille) d'un côté, les prospects (hors portefeuille) de l'autre.
+  // Les deux ne se lisent pas pareil : une piste client s'appuie sur des
+  // données internes, un prospect sur des annonces publiques.
+  const segmentToggle = view === 'explorer' && (
+    <SegmentToggle
+      segment={state.segment}
+      clients={
+        data.summaries.filter((summary) => {
+          const statut = statutOf(state, summary.id);
+          return statut === 'nouveau' || statut === 'consulte';
+        }).length
+      }
+      prospects={getProspects().length}
+    />
+  );
+
+  if (view === 'explorer' && state.segment === 'prospects') {
+    const prospects = getProspects();
+    return (
+      <>
+        {segmentToggle}
+        <p className="mb-2 px-0.5 text-[11px] leading-relaxed text-[#667085]">
+          Entreprises hors portefeuille, repérées dans des sources publiques.
+          Chaque signal porte sa source et son lien.
+        </p>
+        {prospects.length === 0 ? (
+          <Empty text="Aucun prospect retenu pour l’instant." />
+        ) : (
+          <ul className="flex flex-col gap-1.5">
+            {prospects.map((prospect, index) => (
+              <motion.li key={prospect.id} {...appear(index)}>
+                <ProspectCard prospect={prospect} />
+              </motion.li>
+            ))}
+          </ul>
+        )}
+      </>
+    );
+  }
+
   const kept = data.summaries.filter((summary) => {
     const statut = statutOf(state, summary.id);
     if (view === 'historique') {
@@ -197,6 +299,7 @@ export default function ViewList({ data }: { data: ViewData }) {
 
   return (
     <>
+      {segmentToggle}
       {view === 'explorer' && (
         <div className="mb-2 hidden flex-wrap gap-1 @3xl:flex">
           {FILTERS.map((item) => (

@@ -2,7 +2,6 @@
 
 import { useCallback } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { RotateCcw } from 'lucide-react';
 import Analysis from '@/components/embed/Analysis';
 import EmbedNav, { useNavCounts } from '@/components/embed/EmbedNav';
 import DebriefScreen from '@/components/embed/DebriefScreen';
@@ -14,7 +13,7 @@ import AideScreen from '@/components/embed/AideScreen';
 import PisteDetail from '@/components/embed/PisteDetail';
 import PreparationDetail from '@/components/embed/PreparationDetail';
 import ViewList from '@/components/embed/ViewList';
-import { markAnalysed, replayAnalysis, useGorState } from '@/lib/embed-store';
+import { markAnalysed, useGorState } from '@/lib/embed-store';
 import {
   analysisCounts,
   portfolioSummary,
@@ -89,7 +88,7 @@ const SCREENS: Record<
     },
   },
   veille: {
-    title: 'Veille marché',
+    title: 'Veille de marché',
     subtitle: `${VEILLE.retenus} entreprises hors portefeuille, ${VEILLE.signaux} signaux publics`,
     icon: 'veille',
     invitation: {
@@ -148,24 +147,20 @@ export default function EmbedChrome() {
             transition={{ duration: 0.25 }}
             className="flex min-h-0 min-w-0 flex-1"
           >
-            <aside className="hidden w-[320px] shrink-0 flex-col border-r border-black/5 @3xl:flex">
-              <div className="shrink-0 px-3 pt-3 pb-2">
-                <EmbedNav counts={navCounts} variant="full" />
+            {/*
+              La colonne de gauche : une barre de navigation horizontale et
+              compacte, puis la liste qui prend **toute** la hauteur restante.
+              La navigation empilée en quatre lignes mangeait le tiers de la
+              colonne, et la liste ne défilait plus que dans un mince
+              interstice.
+            */}
+            <aside className="hidden w-[340px] shrink-0 flex-col border-r border-black/5 @3xl:flex">
+              <div className="shrink-0 border-b border-black/5 px-3 pt-3 pb-2.5">
+                <EmbedNav counts={navCounts} variant="compact" />
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-1 pb-3">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-3 pb-4">
                 <ViewList data={DATA} />
-              </div>
-
-              <div className="shrink-0 px-3 py-2.5">
-                <button
-                  type="button"
-                  onClick={replayAnalysis}
-                  className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] text-[#667085] transition-colors hover:bg-white hover:text-[#172033]"
-                >
-                  <RotateCcw size={11} />
-                  Relancer l’analyse
-                </button>
               </div>
             </aside>
 
