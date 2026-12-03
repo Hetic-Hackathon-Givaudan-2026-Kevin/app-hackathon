@@ -53,7 +53,7 @@ function SourceLink({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      title="Ouvrir la source publique"
+      title="Vérifier la source"
       className="inline-flex min-w-0 items-center gap-1 text-[10.5px] text-[#3b6fd4] underline-offset-2 hover:underline"
     >
       <ExternalLink size={10} className="shrink-0" />

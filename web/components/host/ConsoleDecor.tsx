@@ -1,74 +1,100 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowDownRight,
   ArrowUpRight,
-  Building2,
+  Bell,
+  Briefcase,
+  CalendarDays,
   ChevronDown,
-  CircleQuestionMark,
-  Heart,
+  CircleHelp,
+  Cloud,
+  Grip,
   Home,
-  LineChart,
   MoreHorizontal,
+  Plus,
+  Radar,
   RefreshCw,
   Search,
   Settings,
-  ShoppingCart,
-  Sparkles,
-  Users,
+  Star,
+  Target,
 } from 'lucide-react';
 
 /**
  * Le décor : une console commerciale, volontairement inerte.
  *
- * Sa **structure** reprend celle de l'org de démonstration — rail d'icônes
- * vertical à gauche, barre de recherche en haut, en-tête de page avec ses
- * sous-onglets, et une barre d'utilitaires en bas. C'est cette disposition
- * qui rend la démonstration juste : GOR s'affiche là où il s'affichera
- * vraiment.
+ * Sa **structure** reprend celle d'une org Lightning : en-tête global avec
+ * recherche, favoris, aide, configuration et **cloche de notifications** ;
+ * barre de navigation avec le lanceur d'applications, le nom de l'application
+ * et ses onglets ; en-tête de page à pictogramme coloré ; cartes ; barre
+ * d'utilitaires en bas. C'est cette disposition qui rend la démonstration
+ * juste : GOR s'affiche là où il s'affichera vraiment.
  *
- * Son **habillage**, lui, est le nôtre : palette ardoise, pas de marque. La
- * palette de GOR étant anis, l'œil voit deux produits distincts dès que le
- * volet s'ouvre, ce qui est exactement ce que la démonstration doit faire
- * comprendre.
+ * Son **habillage**, lui, n'emprunte aucune marque : logo nuage générique,
+ * pas de nom de produit. Les comptes et les chiffres sont fictifs, et aucun
+ * montant n'est affiché.
+ *
+ * Seule la cloche est vivante : elle porte une notification par piste GOR
+ * nouvelle, et un clic ouvre le volet sur la piste.
  */
 
-/** Le nom affiché en haut. À remplacer par ce que tu veux montrer. */
-const BRAND = 'Ventes';
+export interface Notification {
+  id: string;
+  title: string;
+  clients: number;
+}
 
-const RAIL = [
-  { label: 'Accueil', icon: Home },
-  { label: 'Contacts', icon: Users },
-  { label: 'Comptes', icon: Building2 },
-  { label: 'Ventes', icon: LineChart, active: true },
-  { label: 'Service', icon: Heart },
-  { label: 'Marketing', icon: Search },
-  { label: 'Commerce', icon: ShoppingCart },
+const TABS = [
+  'Accueil',
+  'Opportunités',
+  'Comptes',
+  'Contacts',
+  'Prospects',
+  'Rapports',
+  'Tableaux de bord',
 ];
 
-const SUBTABS = ['Tableau de bord', 'Mes comptes', 'Premiers pas'];
-
 const KPIS = [
-  { label: 'Projets ouverts', value: '34', delta: '+5', up: true },
-  { label: 'Briefs en attente', value: '12', delta: '+3', up: true },
-  { label: 'Échantillons sans décision', value: '9', delta: '−2', up: false },
-  { label: 'Taux de réponse', value: '61 %', delta: '+4 pts', up: true },
+  {
+    label: 'Projets ouverts',
+    value: '34',
+    delta: '+5 ce mois',
+    tile: 'bg-[#ff9a3c]',
+    icon: Briefcase,
+  },
+  {
+    label: 'Briefs en attente',
+    value: '12',
+    delta: '+3 cette semaine',
+    tile: 'bg-[#7b5cf0]',
+    icon: Target,
+  },
+  {
+    label: 'Échantillons sans décision',
+    value: '9',
+    delta: '−2 cette semaine',
+    tile: 'bg-[#06a59a]',
+    icon: RefreshCw,
+  },
+  {
+    label: 'Taux de réponse aux briefs',
+    value: '61 %',
+    delta: '+4 pts',
+    tile: 'bg-[#0176d3]',
+    icon: ArrowUpRight,
+  },
 ];
 
 const STAGES = [
-  { label: 'Qualification', count: 34, share: 100 },
-  { label: 'Brief reçu', count: 24, share: 72 },
-  { label: 'Développement', count: 16, share: 46 },
-  { label: 'Proposition', count: 9, share: 28 },
-  { label: 'Référencement', count: 5, share: 15 },
+  { label: 'Qualification', count: 34, share: 100, color: '#0b5cab' },
+  { label: 'Brief reçu', count: 24, share: 72, color: '#0176d3' },
+  { label: 'Développement', count: 16, share: 46, color: '#1b96ff' },
+  { label: 'Proposition', count: 9, share: 28, color: '#57a3fd' },
+  { label: 'Référencement', count: 5, share: 15, color: '#06a59a' },
 ];
 
-const SOURCES = [
-  { label: 'Brief entrant', share: 42 },
-  { label: 'Relance commerciale', share: 27 },
-  { label: 'Veille marché', share: 19 },
-  { label: 'Salon professionnel', share: 12 },
-];
-
-type Tone = 'neutre' | 'cours' | 'attente';
+type Tone = 'neutre' | 'cours' | 'attente' | 'gagne';
 
 const ROWS: {
   account: string;
@@ -79,20 +105,20 @@ const ROWS: {
   due: string;
 }[] = [
   {
+    account: 'Maison Nova Drinks',
+    project: 'Extension de la gamme de thés glacés',
+    stage: 'Qualification',
+    tone: 'neutre',
+    owner: 'C. Lellouche',
+    due: '17 nov.',
+  },
+  {
     account: 'Alimenta Distribution',
     project: 'Gamme biscuits MDD',
     stage: 'Brief reçu',
     tone: 'attente',
     owner: 'C. Lellouche',
     due: '24 nov.',
-  },
-  {
-    account: 'Maison Nova Drinks',
-    project: 'Boissons fonctionnelles',
-    stage: 'Qualification',
-    tone: 'neutre',
-    owner: 'C. Lellouche',
-    due: '21 nov.',
   },
   {
     account: 'Nordic Food Industries',
@@ -113,246 +139,426 @@ const ROWS: {
   {
     account: 'Laiterie Valcombe',
     project: 'Texture d’un dessert',
-    stage: 'Proposition',
-    tone: 'cours',
+    stage: 'Référencement',
+    tone: 'gagne',
     owner: 'C. Lellouche',
     due: '08 nov.',
   },
 ];
 
 const TONE: Record<Tone, string> = {
-  neutre: 'bg-slate-100 text-slate-600',
-  cours: 'bg-emerald-50 text-emerald-700',
-  attente: 'bg-amber-50 text-amber-700',
+  neutre: 'bg-[#e5f1fd] text-[#0b5cab]',
+  cours: 'bg-[#efeafd] text-[#5b3cc4]',
+  attente: 'bg-[#fff1e5] text-[#b4570b]',
+  gagne: 'bg-[#e3f6f1] text-[#0d7a5f]',
 };
+
+const EVENTS = [
+  {
+    day: '17',
+    month: 'nov.',
+    title: 'Rendez-vous · Maison Nova Drinks',
+    detail: '10:00 · Extension de la gamme de thés glacés',
+  },
+  {
+    day: '19',
+    month: 'nov.',
+    title: 'Suivi projet · Alpinor Nutrition',
+    detail: '14:30 · Barres protéinées, nouveaux goûts',
+  },
+  {
+    day: '24',
+    month: 'nov.',
+    title: 'Revue de brief · Alimenta Distribution',
+    detail: '09:00 · Gamme biscuits MDD',
+  },
+];
+
+const TASKS = [
+  { label: 'Envoyer l’échantillon yuzu à Sakura Leaf Drinks', done: true },
+  { label: 'Mettre à jour le projet thés glacés dans Pegasus', done: false },
+  { label: 'Relancer Nordic Food sur le cahier des charges', done: false },
+];
 
 function Card({
   title,
+  icon: Icon,
+  tile,
   children,
 }: {
   title: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  tile: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="min-w-0 rounded-lg border border-slate-200 bg-white">
-      <header className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-2.5">
-        <h2 className="truncate text-[13px] font-semibold">{title}</h2>
-        <MoreHorizontal size={15} className="shrink-0 text-slate-400" />
+    <section className="min-w-0 overflow-hidden rounded-xl border border-[#e5e5e5] bg-white shadow-[0_2px_2px_rgba(0,0,0,0.04)]">
+      <header className="flex items-center gap-2.5 px-4 pt-3 pb-2">
+        <span
+          className={`grid size-6 shrink-0 place-items-center rounded-md text-white ${tile}`}
+        >
+          <Icon size={13} />
+        </span>
+        <h2 className="truncate text-[14px] font-semibold">{title}</h2>
+        <MoreHorizontal size={15} className="ml-auto shrink-0 text-[#706e6b]" />
       </header>
       {children}
     </section>
   );
 }
 
-export default function ConsoleDecor() {
+/** La cloche, avec une notification par piste nouvelle. */
+function Cloche({
+  notifications,
+  onOpenPiste,
+}: {
+  notifications: Notification[];
+  onOpenPiste: (id: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (event: MouseEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+    };
+    window.addEventListener('mousedown', onDown);
+    return () => window.removeEventListener('mousedown', onDown);
+  }, [open]);
+
   return (
-    <div className="flex min-h-screen bg-slate-100 pb-12 text-[13px] text-slate-900">
-      {/* Rail vertical : icônes seules en mobile, libellés dès que la place
-          le permet. C'est la disposition de l'org de démonstration. */}
-      <nav className="sticky top-0 flex h-dvh w-14 shrink-0 flex-col items-center gap-0.5 border-r border-slate-200 bg-white py-3 sm:w-[76px]">
-        {RAIL.map((item) => (
-          <span
-            key={item.label}
-            className={`flex w-full flex-col items-center gap-1 px-1 py-2 ${
-              item.active ? 'text-slate-900' : 'text-slate-400'
-            }`}
-          >
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-label={`Notifications : ${notifications.length}`}
+        className="relative grid size-8 place-items-center rounded-md text-[#706e6b] transition-colors hover:bg-[#f3f3f3] hover:text-[#181818]"
+      >
+        <Bell size={17} />
+        {notifications.length > 0 && (
+          <span className="absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-[#ea001e] px-1 text-[10px] leading-none font-semibold text-white tabular-nums">
+            {notifications.length}
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div className="absolute top-10 right-0 z-30 w-[340px] overflow-hidden rounded-xl border border-[#e5e5e5] bg-white shadow-[0_12px_32px_rgba(0,0,0,0.16)]">
+          <p className="border-b border-[#f0f0f0] px-4 py-2.5 text-[14px] font-semibold">
+            Notifications
+          </p>
+          {notifications.length === 0 ? (
+            <p className="px-4 py-6 text-center text-[#706e6b]">
+              Aucune nouvelle notification.
+            </p>
+          ) : (
+            <ul className="max-h-[320px] overflow-y-auto">
+              {notifications.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      onOpenPiste(item.id);
+                    }}
+                    className="flex w-full items-start gap-3 border-b border-[#f3f3f3] px-4 py-3 text-left transition-colors hover:bg-[#f8f6ff]"
+                  >
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#7b5cf0] to-[#ff3f80] text-white">
+                      <Radar size={15} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[13px] font-medium">
+                        Nouvelle piste : {item.title}
+                      </span>
+                      <span className="mt-0.5 block text-[12px] text-[#706e6b]">
+                        Givaudan Opportunity Radar · {item.clients} client
+                        {item.clients > 1 ? 's' : ''} concerné
+                        {item.clients > 1 ? 's' : ''}
+                      </span>
+                    </span>
+                    <i className="mt-1.5 ml-auto size-2 shrink-0 rounded-full bg-[#0176d3]" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function ConsoleDecor({
+  notifications,
+  onOpenPiste,
+}: {
+  notifications: Notification[];
+  onOpenPiste: (id: string) => void;
+}) {
+  return (
+    <div className="flex min-h-screen flex-col bg-[#f3f3f3] pb-12 text-[13px] text-[#181818]">
+      {/* En-tête global */}
+      <header className="sticky top-0 z-20 flex h-12 shrink-0 items-center gap-3 border-b border-[#e5e5e5] bg-white px-3 sm:px-4">
+        <span className="grid h-8 w-11 place-items-center rounded-md bg-gradient-to-br from-[#1b96ff] to-[#0b5cab] text-white">
+          <Cloud size={20} fill="currentColor" />
+        </span>
+
+        <div className="mx-auto hidden w-full max-w-xl items-center gap-2 rounded-md border border-[#c9c9c9] bg-white px-3 py-1.5 md:flex">
+          <Search size={14} className="shrink-0 text-[#706e6b]" />
+          <span className="text-[#706e6b]">Rechercher…</span>
+        </div>
+
+        <div className="ml-auto flex items-center gap-0.5 text-[#706e6b] md:ml-0">
+          <span className="hidden size-8 place-items-center sm:grid">
+            <Star size={17} />
+          </span>
+          <span className="hidden size-8 place-items-center sm:grid">
+            <Plus size={17} />
+          </span>
+          <span className="hidden size-8 place-items-center sm:grid">
+            <CircleHelp size={17} />
+          </span>
+          <span className="hidden size-8 place-items-center sm:grid">
+            <Settings size={17} />
+          </span>
+          <Cloche notifications={notifications} onOpenPiste={onOpenPiste} />
+          <span className="ml-1.5 grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#06a59a] to-[#0b5cab] text-[11px] font-semibold text-white">
+            CL
+          </span>
+        </div>
+      </header>
+
+      {/* Barre de navigation de l'application */}
+      <nav className="flex h-10 shrink-0 items-stretch border-b border-[#e5e5e5] bg-white px-2 shadow-[0_2px_3px_rgba(0,0,0,0.05)]">
+        <span className="grid w-9 place-items-center text-[#706e6b]">
+          <Grip size={18} />
+        </span>
+        <span className="flex items-center pr-4 pl-1 text-[16px] font-semibold">
+          Ventes
+        </span>
+        <div className="flex min-w-0 items-stretch overflow-x-auto">
+          {TABS.map((tab, index) => (
             <span
-              className={`grid size-8 place-items-center rounded-lg ${
-                item.active ? 'bg-slate-900 text-white' : ''
+              key={tab}
+              className={`flex shrink-0 items-center gap-1 border-b-[3px] px-3 whitespace-nowrap ${
+                index === 0
+                  ? 'border-[#0176d3] bg-[#f3f9ff] font-medium'
+                  : 'border-transparent text-[#444]'
               }`}
             >
-              <item.icon size={17} />
+              {tab}
+              {index > 0 && (
+                <ChevronDown size={12} className="text-[#706e6b]" />
+              )}
             </span>
-            <span className="hidden text-[10px] leading-none sm:block">
-              {item.label}
-            </span>
-          </span>
-        ))}
+          ))}
+        </div>
       </nav>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-3 sm:px-5">
-          <span className="text-[15px] font-semibold">{BRAND}</span>
+      {/* Le fond bleuté des pages Lightning */}
+      <div className="relative flex min-w-0 flex-1 flex-col">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#cfe6ff] via-[#e8f2fd] to-transparent" />
 
-          <div className="mx-auto hidden w-full max-w-xl items-center gap-2 rounded-full border border-slate-300 px-3 py-1.5 md:flex">
-            <Search size={14} className="shrink-0 text-slate-400" />
-            <span className="text-slate-400">Rechercher…</span>
-            <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-900 px-2.5 py-0.5 text-[12px] text-white">
-              <Sparkles size={11} />
-              Interroger
+        <div className="relative flex min-w-0 flex-col gap-3 p-3 sm:p-4">
+          {/* En-tête de page */}
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#e5e5e5] bg-white px-4 py-3 shadow-[0_2px_2px_rgba(0,0,0,0.04)]">
+            <span className="grid size-9 place-items-center rounded-lg bg-[#3ba755] text-white">
+              <Home size={18} />
             </span>
-          </div>
-
-          <div className="ml-auto flex items-center gap-3 text-slate-400 md:ml-0">
-            <Search size={16} className="md:hidden" />
-            <CircleQuestionMark size={16} className="hidden sm:block" />
-            <Settings size={16} className="hidden sm:block" />
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-slate-600 text-[11px] font-medium text-white">
-              CL
-            </span>
-          </div>
-        </header>
-
-        <div className="shrink-0 border-b border-slate-200 bg-white px-4 pt-3 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h1 className="text-[20px] leading-tight font-semibold sm:text-[22px]">
-              Performance commerciale
-            </h1>
-            <div className="flex flex-wrap items-center gap-2 text-[12px]">
-              <span className="hidden text-slate-500 sm:inline">
+            <div className="min-w-0">
+              <p className="text-[12px] text-[#706e6b]">Accueil</p>
+              <h1 className="text-[18px] leading-tight font-semibold">
+                Bonjour Chloé, voici votre semaine
+              </h1>
+            </div>
+            <div className="ml-auto flex flex-wrap items-center gap-2 text-[13px]">
+              <span className="hidden text-[#706e6b] sm:inline">
                 Mis à jour il y a 2 h
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded border border-slate-300 px-2.5 py-1 text-slate-700">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#c9c9c9] bg-white px-3 py-1 text-[#0176d3]">
                 <RefreshCw size={12} />
                 Actualiser
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded border border-slate-300 px-2.5 py-1 text-slate-700">
-                T4 2026
-                <ChevronDown size={12} />
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#0176d3] px-3 py-1 font-medium text-white">
+                Nouvelle opportunité
               </span>
             </div>
           </div>
 
-          <nav className="-mb-px flex gap-4 overflow-x-auto pt-2">
-            {SUBTABS.map((tab, index) => (
-              <span
-                key={tab}
-                className={`shrink-0 border-b-2 pb-2 whitespace-nowrap ${
-                  index === 0
-                    ? 'border-slate-900 font-semibold text-slate-900'
-                    : 'border-transparent text-slate-500'
-                }`}
-              >
-                {tab}
-              </span>
-            ))}
-          </nav>
-        </div>
-
-        <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5">
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             {KPIS.map((kpi) => (
               <div
                 key={kpi.label}
-                className="rounded-lg border border-slate-200 bg-white px-4 py-3"
+                className="flex items-start gap-3 rounded-xl border border-[#e5e5e5] bg-white px-4 py-3 shadow-[0_2px_2px_rgba(0,0,0,0.04)]"
               >
-                <p className="truncate text-[12px] text-slate-500">
-                  {kpi.label}
-                </p>
-                <div className="mt-1 flex items-baseline gap-2">
-                  <p className="text-[24px] leading-none font-semibold tabular-nums">
+                <span
+                  className={`grid size-8 shrink-0 place-items-center rounded-lg text-white ${kpi.tile}`}
+                >
+                  <kpi.icon size={15} />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-[12px] text-[#706e6b]">
+                    {kpi.label}
+                  </p>
+                  <p className="mt-0.5 text-[22px] leading-none font-semibold tabular-nums">
                     {kpi.value}
                   </p>
-                  <span
-                    className={`inline-flex items-center gap-0.5 text-[12px] ${
-                      kpi.up ? 'text-emerald-600' : 'text-slate-500'
-                    }`}
-                  >
-                    {kpi.up ? (
-                      <ArrowUpRight size={12} />
-                    ) : (
-                      <ArrowDownRight size={12} />
-                    )}
+                  <p className="mt-1 truncate text-[11px] text-[#2e844a]">
                     {kpi.delta}
-                  </span>
+                  </p>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="grid gap-3 xl:grid-cols-2">
-            <Card title="Pipeline par étape">
-              <ul className="flex flex-col gap-3 px-4 py-3.5">
-                {STAGES.map((stage) => (
-                  <li key={stage.label}>
-                    <div className="flex items-baseline justify-between text-[12px]">
-                      <span className="text-slate-600">{stage.label}</span>
-                      <span className="text-slate-500 tabular-nums">
-                        {stage.count} · {stage.share} %
-                      </span>
-                    </div>
-                    <div className="mt-1 h-1.5 rounded-full bg-slate-100">
-                      <div
-                        className="h-1.5 rounded-full bg-slate-400"
-                        style={{ width: `${stage.share}%` }}
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+          <div className="grid gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div className="flex min-w-0 flex-col gap-3">
+              <Card
+                title="Opportunités récentes"
+                icon={Briefcase}
+                tile="bg-[#ff9a3c]"
+              >
+                <div className="max-w-full overflow-x-auto">
+                  <table className="w-full min-w-[44rem] border-collapse">
+                    <thead>
+                      <tr className="border-y border-[#e5e5e5] bg-[#f3f3f3] text-left text-[12px] text-[#444]">
+                        <th className="px-4 py-1.5 font-medium">Compte</th>
+                        <th className="px-4 py-1.5 font-medium">Opportunité</th>
+                        <th className="px-4 py-1.5 font-medium">Étape</th>
+                        <th className="px-4 py-1.5 font-medium">
+                          Propriétaire
+                        </th>
+                        <th className="px-4 py-1.5 font-medium">Échéance</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {ROWS.map((row) => (
+                        <tr
+                          key={row.account}
+                          className="border-b border-[#f0f0f0] last:border-0 hover:bg-[#f3f9ff]"
+                        >
+                          <td className="px-4 py-2 whitespace-nowrap text-[#0176d3]">
+                            {row.account}
+                          </td>
+                          <td className="px-4 py-2 whitespace-nowrap text-[#0176d3]">
+                            {row.project}
+                          </td>
+                          <td className="px-4 py-2">
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${TONE[row.tone]}`}
+                            >
+                              {row.stage}
+                            </span>
+                          </td>
+                          <td className="px-4 py-2 whitespace-nowrap text-[#444]">
+                            {row.owner}
+                          </td>
+                          <td className="px-4 py-2 whitespace-nowrap text-[#444] tabular-nums">
+                            {row.due}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="border-t border-[#f0f0f0] py-2 text-center text-[#0176d3]">
+                  Afficher tout
+                </p>
+              </Card>
 
-            <Card title="Origine des opportunités">
-              <ul className="flex flex-col gap-2.5 px-4 py-3.5">
-                {SOURCES.map((source) => (
-                  <li
-                    key={source.label}
-                    className="flex items-center justify-between gap-3"
-                  >
-                    <span className="truncate text-slate-600">
-                      {source.label}
-                    </span>
-                    <span className="flex shrink-0 items-center gap-2">
-                      <span className="hidden h-1.5 w-24 rounded-full bg-slate-100 sm:block">
+              <Card
+                title="Pipeline par étape"
+                icon={Target}
+                tile="bg-[#0176d3]"
+              >
+                <ul className="flex flex-col gap-3 px-4 pt-1 pb-4">
+                  {STAGES.map((stage) => (
+                    <li
+                      key={stage.label}
+                      className="grid grid-cols-[110px_1fr_64px] items-center gap-3"
+                    >
+                      <span className="truncate text-[12px] text-[#444]">
+                        {stage.label}
+                      </span>
+                      <span className="h-3 rounded-full bg-[#f3f3f3]">
                         <span
-                          className="block h-1.5 rounded-full bg-slate-400"
-                          style={{ width: `${source.share}%` }}
+                          className="block h-3 rounded-full"
+                          style={{
+                            width: `${stage.share}%`,
+                            background: stage.color,
+                          }}
                         />
                       </span>
-                      <span className="w-9 text-right text-[12px] text-slate-500 tabular-nums">
-                        {source.share} %
+                      <span className="text-right text-[12px] text-[#706e6b] tabular-nums">
+                        {stage.count} · {stage.share} %
                       </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </div>
-
-          <Card title="Opportunités récentes">
-            <div className="max-w-full overflow-x-auto">
-              <table className="w-full min-w-[46rem] border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 text-left text-[12px] text-slate-500">
-                    <th className="px-4 py-2 font-medium">Compte</th>
-                    <th className="px-4 py-2 font-medium">Projet</th>
-                    <th className="px-4 py-2 font-medium">Étape</th>
-                    <th className="px-4 py-2 font-medium">Responsable</th>
-                    <th className="px-4 py-2 font-medium">Échéance</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ROWS.map((row) => (
-                    <tr
-                      key={row.account}
-                      className="border-b border-slate-100 last:border-0"
-                    >
-                      <td className="px-4 py-2.5 font-medium whitespace-nowrap text-slate-900">
-                        {row.account}
-                      </td>
-                      <td className="px-4 py-2.5 whitespace-nowrap text-slate-600">
-                        {row.project}
-                      </td>
-                      <td className="px-4 py-2.5">
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${TONE[row.tone]}`}
-                        >
-                          {row.stage}
-                        </span>
-                      </td>
-                      <td className="px-4 py-2.5 whitespace-nowrap text-slate-600">
-                        {row.owner}
-                      </td>
-                      <td className="px-4 py-2.5 whitespace-nowrap text-slate-500 tabular-nums">
-                        {row.due}
-                      </td>
-                    </tr>
+                    </li>
                   ))}
-                </tbody>
-              </table>
+                </ul>
+              </Card>
             </div>
-          </Card>
+
+            <div className="flex min-w-0 flex-col gap-3">
+              <Card
+                title="Événements à venir"
+                icon={CalendarDays}
+                tile="bg-[#cb65ff]"
+              >
+                <ul className="flex flex-col px-4 pb-3">
+                  {EVENTS.map((event) => (
+                    <li
+                      key={event.title}
+                      className="flex gap-3 border-b border-[#f3f3f3] py-2.5 last:border-0"
+                    >
+                      <span className="grid w-11 shrink-0 place-items-center rounded-lg bg-[#f3f9ff] py-1 text-center leading-tight">
+                        <span className="text-[16px] font-semibold text-[#0b5cab]">
+                          {event.day}
+                        </span>
+                        <span className="text-[10px] text-[#706e6b]">
+                          {event.month}
+                        </span>
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium text-[#0176d3]">
+                          {event.title}
+                        </span>
+                        <span className="block truncate text-[12px] text-[#706e6b]">
+                          {event.detail}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+
+              <Card title="Mes tâches" icon={RefreshCw} tile="bg-[#06a59a]">
+                <ul className="flex flex-col gap-2 px-4 pb-4">
+                  {TASKS.map((task) => (
+                    <li key={task.label} className="flex items-start gap-2.5">
+                      <span
+                        className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded border ${
+                          task.done
+                            ? 'border-[#0176d3] bg-[#0176d3] text-[10px] text-white'
+                            : 'border-[#c9c9c9]'
+                        }`}
+                      >
+                        {task.done ? '✓' : ''}
+                      </span>
+                      <span
+                        className={
+                          task.done ? 'text-[#706e6b] line-through' : ''
+                        }
+                      >
+                        {task.label}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </div>
+          </div>
         </div>
       </div>
     </div>

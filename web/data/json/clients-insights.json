@@ -13,7 +13,8 @@
         "Profils aromatiques naturels"
       ],
       "recent_signals": [
-        "Au dernier échange, il a dit s'intéresser à une nouvelle catégorie de boissons"
+        "Au dernier échange, il a dit s'intéresser à une nouvelle catégorie de boissons",
+        "Il a demandé de nouveaux goûts pour sa gamme de thés glacés en 2027"
       ],
       "attention_points": [
         "On ne connaît pas encore ses objectifs ni ses contraintes de recette",
@@ -24,6 +25,10 @@
       {
         "date": "2026-11-05",
         "event": "Échange commercial sur une nouvelle gamme"
+      },
+      {
+        "date": "2026-10-28",
+        "event": "Gamme de thés glacés lancée : trois arômes validés"
       },
       {
         "date": "2026-10-20",

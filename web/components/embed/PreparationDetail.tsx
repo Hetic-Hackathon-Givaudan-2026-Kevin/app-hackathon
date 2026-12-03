@@ -4,7 +4,6 @@ import { useState } from 'react';
 import {
   ArrowRight,
   Building2,
-  ExternalLink,
   Lightbulb,
   CalendarClock,
   CalendarPlus,
@@ -12,7 +11,6 @@ import {
   CheckCheck,
   CircleHelp,
   Compass,
-  Database,
   MessagesSquare,
   Pencil,
   Play,
@@ -25,6 +23,7 @@ import {
 } from 'lucide-react';
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import CopyPreparation from '@/components/embed/CopyPreparation';
+import { SystemePill, VerifierSource } from '@/components/embed/SourcePreuve';
 import { getCopilotContext } from '@/lib/copilot';
 import { LEVEL_LABEL, SOURCE_LABEL, getOpportunityDetail } from '@/lib/crm';
 import type { Signal } from '@/lib/crm';
@@ -371,32 +370,21 @@ function Preuve({ signal }: { signal: Signal }) {
           )}
           {nature.court}
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085]">
-          <Database size={11} />
-          {SOURCE_LABEL[signal.source_type] ?? signal.source_type}
-          {' · '}
-          {dateCourte(signal.source_date)}
-        </span>
+        <SystemePill
+          sourceType={signal.source_type}
+          detail={`${SOURCE_LABEL[signal.source_type] ?? signal.source_type} · ${dateCourte(signal.source_date)}`}
+        />
         {signal.confidence && (
           <span className="rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085]">
             {CONFIANCE[signal.confidence] ?? signal.confidence}
           </span>
         )}
         {constate && signal.url ? (
-          <a
-            href={signal.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={
-              signal.url_simule
-                ? 'Lien CRM de démonstration vers la fiche d’origine'
-                : 'Ouvrir la source publique'
-            }
-            className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] text-[#3b6fd4] underline"
-          >
-            {signal.id}
-            <ExternalLink size={10} />
-          </a>
+          <VerifierSource
+            url={signal.url}
+            simule={signal.url_simule}
+            className="ml-auto"
+          />
         ) : (
           <span className="ml-auto font-mono text-[10px] text-[#9aa3b2]">
             {signal.id}
@@ -665,15 +653,13 @@ export default function PreparationDetail({
                   </p>
 
                   {besoin.appui && (
-                    <a
-                      href={besoin.appui.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
-                    >
-                      <ExternalLink size={11} />
-                      Le marché va dans ce sens · {besoin.appui.source}
-                    </a>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                      <SystemePill
+                        systeme="veille"
+                        detail={`Le marché va dans ce sens · ${besoin.appui.source}`}
+                      />
+                      <VerifierSource url={besoin.appui.url} />
+                    </div>
                   )}
                 </li>
               ))}

@@ -68,8 +68,9 @@ const a = (condition, message) => {
     'bandeau de simulation présent',
   );
   a(
-    (await page.locator('section[aria-label="Opportunity Radar"]').count()) ===
-      0,
+    (await page
+      .locator('section[aria-label="Givaudan Opportunity Radar"]')
+      .count()) === 0,
     'volet fermé au départ',
   );
 
@@ -92,7 +93,9 @@ const a = (condition, message) => {
   await barGor.click();
   await page.waitForTimeout(900);
 
-  const panel = page.locator('section[aria-label="Opportunity Radar"]');
+  const panel = page.locator(
+    'section[aria-label="Givaudan Opportunity Radar"]',
+  );
   a((await panel.count()) === 1, 'volet ouvert au clic');
 
   let box = await panel.boundingBox();
@@ -262,11 +265,11 @@ const a = (condition, message) => {
       .count()) >= 1,
     'fiche : la solidité est dite en clair, pas en jargon de cahier des charges',
   );
-  // Chaque preuve doit porter de quoi aller la vérifier : la référence de
-  // l_enregistrement dans le système d_origine.
+  // Chaque preuve doit porter de quoi aller la vérifier : un lien vers
+  // l_enregistrement dans le système d_origine, toujours le même libellé.
   a(
-    (await panel.locator('text=/^sig-/').count()) >= 1,
-    'fiche : chaque preuve porte sa référence consultable',
+    (await panel.locator('a:has-text("Vérifier la source")').count()) >= 1,
+    'fiche : chaque preuve porte un lien « Vérifier la source »',
   );
 
   // --- prendre en charge, choisir les clients, générer --------------------

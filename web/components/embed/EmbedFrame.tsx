@@ -60,7 +60,7 @@ export default function EmbedFrame({
                 key={pill.label}
                 className={`rounded-full px-2 py-0.5 text-[11px] ${
                   pill.tone === 'fort'
-                    ? 'bg-lime font-medium text-[#172033]'
+                    ? 'bg-gradient-to-r from-[#7b5cf0] to-[#ff3f80] font-medium text-white'
                     : pill.tone === 'bon'
                       ? 'bg-white font-medium text-[#172033]'
                       : 'bg-white text-[#667085]'

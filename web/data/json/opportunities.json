@@ -16,14 +16,14 @@
     "id": "opp-1b",
     "client_id": "1",
     "title": "Extension d'une gamme aromatique",
-    "description": "Le client a déjà un projet en cours avec nous. On pourrait lui proposer d'élargir sa gamme d'arômes, mais il ne l'a pas demandé.",
+    "description": "Les trois premiers arômes de sa gamme de thés glacés sont validés, et le client a demandé de nouveaux goûts pour 2027. C'est le moment de lui proposer d'élargir la gamme.",
     "category": "Extension de gamme",
-    "status": "detectee",
-    "priority": "moyenne",
-    "estimated_potential": "moyenne",
-    "feasibility": "moyenne",
+    "status": "a_qualifier",
+    "priority": "haute",
+    "estimated_potential": "elevee",
+    "feasibility": "elevee",
     "complexity": "faible",
-    "next_action": "Lui demander s'il prévoit d'ajouter de nouveaux goûts à sa gamme actuelle."
+    "next_action": "Présenter trois déclinaisons de goût pour la gamme de thés glacés au rendez-vous du 17 novembre."
   },
   {
     "id": "opp-2a",

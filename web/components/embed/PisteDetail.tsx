@@ -8,7 +8,6 @@ import {
   CircleHelp,
   Compass,
   Database,
-  ExternalLink,
   Radar,
   Sparkles,
   Users,
@@ -26,20 +25,24 @@ import {
   datesEnLettres,
   pointAVerifier,
 } from '@/lib/phrases';
-import {
-  ORIGIN_LABEL,
-  ORIGIN_SYSTEM,
-  PERTINENCE_LABEL,
-  getPiste,
-} from '@/lib/pistes';
+import { ORIGIN_LABEL, PERTINENCE_LABEL, getPiste } from '@/lib/pistes';
 import type { Origin, PisteEvidence } from '@/lib/pistes';
 import { mieuxDit } from '@/lib/reformulations';
+import { SystemePill, VerifierSource } from '@/components/embed/SourcePreuve';
+
+/** Un type de source représentatif de chaque origine, pour sa couleur. */
+const SOURCE_OF: Record<Origin, string> = {
+  historique: 'historique',
+  commercial: 'compte_rendu',
+  technique: 'projet',
+  marche: 'veille_marche',
+};
 
 const ORIGINS: Origin[] = ['historique', 'commercial', 'technique', 'marche'];
 
 /** Pertinence : trois niveaux qui doivent se distinguer sans être lus. */
 const PERTINENCE_CLASS: Record<string, string> = {
-  elevee: 'bg-lime text-[#172033]',
+  elevee: 'bg-gradient-to-r from-[#7b5cf0] to-[#ff3f80] text-white',
   moyenne: 'bg-white text-[#667085]',
   faible: 'bg-white text-[#9aa3b2]',
 };
@@ -122,32 +125,21 @@ function EvidenceItem({ item }: { item: PisteEvidence }) {
           <Building2 size={11} />
           {item.clientName}
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085]">
-          <Database size={11} />
-          {SOURCE_LABEL[item.signal.source_type] ?? item.signal.source_type}
-          {' · '}
-          {dateLongue(item.signal.source_date)}
-        </span>
+        <SystemePill
+          sourceType={item.signal.source_type}
+          detail={`${SOURCE_LABEL[item.signal.source_type] ?? item.signal.source_type} · ${dateLongue(item.signal.source_date)}`}
+        />
         {item.signal.confidence && (
           <span className="rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085]">
             {CONFIANCE[item.signal.confidence] ?? item.signal.confidence}
           </span>
         )}
         {item.signal.url ? (
-          <a
-            href={item.signal.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={
-              item.signal.url_simule
-                ? 'Lien CRM de démonstration vers la fiche d’origine'
-                : 'Ouvrir la source publique'
-            }
-            className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] text-[#3b6fd4] underline"
-          >
-            {item.signal.id}
-            <ExternalLink size={10} />
-          </a>
+          <VerifierSource
+            url={item.signal.url}
+            simule={item.signal.url_simule}
+            className="ml-auto"
+          />
         ) : (
           <span
             title="La référence à retrouver dans le système d’origine"
@@ -241,10 +233,7 @@ export default function PisteDetail({ pisteId }: { pisteId: string }) {
                     <h3 className="text-[12px] font-medium">
                       {ORIGIN_LABEL[origin]}
                     </h3>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] text-[#667085]">
-                      <Database size={10} />
-                      {ORIGIN_SYSTEM[origin]}
-                    </span>
+                    <SystemePill sourceType={SOURCE_OF[origin]} />
                     <span className="ml-auto text-[11px] text-[#9aa3b2] tabular-nums">
                       {items.length} élément{items.length > 1 ? 's' : ''}
                     </span>

@@ -3,7 +3,6 @@
 import {
   ArrowRight,
   Building2,
-  ExternalLink,
   Globe,
   MessagesSquare,
   Moon,
@@ -11,6 +10,7 @@ import {
 } from 'lucide-react';
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import CopyPreparation from '@/components/embed/CopyPreparation';
+import { SystemePill, VerifierSource } from '@/components/embed/SourcePreuve';
 import { closeDetail, openPreparation } from '@/lib/embed-store';
 import { datesEnLettres, dateLongue } from '@/lib/phrases';
 import { raisonDeRappeler, situationBloquee } from '@/lib/ponts';
@@ -115,18 +115,13 @@ export default function DeblocageDetail({
                 <p className="text-[13px] leading-relaxed">
                   {datesEnLettres(levier.what)}
                 </p>
-                <a
-                  href={levier.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
-                >
-                  <ExternalLink size={11} />
-                  {levier.source}
-                  {levier.date
-                    ? ` · ${dateLongue(levier.date)}`
-                    : ' · date non précisée'}
-                </a>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <SystemePill
+                    systeme="veille"
+                    detail={`${levier.source} · ${levier.date ? dateLongue(levier.date) : 'date non précisée'}`}
+                  />
+                  <VerifierSource url={levier.url} className="ml-auto" />
+                </div>
               </li>
             ))}
           </ul>

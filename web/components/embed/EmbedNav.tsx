@@ -114,7 +114,7 @@ export default function EmbedNav({
               aria-current={active ? 'page' : undefined}
               className={`flex min-w-0 flex-auto items-center justify-center gap-1 rounded-full px-1.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-colors ${
                 active
-                  ? 'bg-white text-[#172033] shadow-[0_1px_2px_rgba(15,23,42,0.08)]'
+                  ? 'bg-[#172033] text-white shadow-[0_2px_6px_-2px_rgba(23,32,51,0.5)]'
                   : 'text-[#667085] hover:text-[#172033]'
               }`}
             >

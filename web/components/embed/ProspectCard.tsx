@@ -37,7 +37,7 @@ export default function ProspectCard({
         <span
           className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
             prospect.pertinence === 'elevee'
-              ? 'bg-lime text-[#172033]'
+              ? 'bg-gradient-to-r from-[#7b5cf0] to-[#ff3f80] text-white'
               : 'bg-black/5 text-[#667085]'
           }`}
         >

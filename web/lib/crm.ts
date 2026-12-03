@@ -162,6 +162,20 @@ export function getOpportunityDetail(id: string): OpportunityDetail | null {
   };
 }
 
+/** Un signal et ce qu'il concerne, pour la fiche source simulée. */
+export function getSignalDetail(
+  id: string,
+): { signal: Signal; detail: OpportunityDetail } | null {
+  const signal = signals.find((item) => item.id === id);
+  if (!signal) return null;
+  const detail = getOpportunityDetail(signal.opportunity_id);
+  return detail ? { signal, detail } : null;
+}
+
+export function getSignalIds(): string[] {
+  return signals.map((signal) => signal.id);
+}
+
 export function getClientIds(): string[] {
   return clients.map((client) => client.id);
 }

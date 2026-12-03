@@ -24,6 +24,35 @@
     ]
   },
   {
+    "id": "q-opp-1b",
+    "client_id": "1",
+    "opportunity_id": "opp-1b",
+    "objective": "Repartir avec le nombre de goûts visés, le calendrier de mise en rayon et le budget, pour lancer le brief d'extension de la gamme de thés glacés.",
+    "blocker": "Le client veut de nouveaux goûts, mais ni le volume ni le calendrier ne sont connus.",
+    "questions": [
+      {
+        "question": "Combien de nouveaux goûts voulez-vous ajouter à votre gamme de thés glacés en 2027, et lesquels vendez-vous le mieux aujourd'hui ?",
+        "why": "Le client a demandé de nouveaux goûts le 5 novembre, sans en préciser le nombre : c'est ce qui dimensionne le brief.",
+        "info_sought": "Besoin réel"
+      },
+      {
+        "question": "Pour quelle date voulez-vous ces nouveaux goûts en rayon ?",
+        "why": "La base est prête côté Atlas : le calendrier décide si l'on part d'arômes existants ou d'un développement.",
+        "info_sought": "Calendrier"
+      },
+      {
+        "question": "Quel budget avez-vous prévu pour cette extension, par rapport aux trois premiers arômes ?",
+        "why": "Le budget n'a jamais été abordé pour l'extension ; sans lui, impossible de proposer le bon niveau de développement.",
+        "info_sought": "Contraintes budgétaires"
+      },
+      {
+        "question": "Qui valide le choix des goûts chez vous, et sur quels critères ?",
+        "why": "Les critères de décision n'apparaissent dans aucun compte rendu : c'est ce qui fait perdre un projet en fin de course.",
+        "info_sought": "Critères de décision"
+      }
+    ]
+  },
+  {
     "id": "q-opp-2a",
     "client_id": "2",
     "opportunity_id": "opp-2a",

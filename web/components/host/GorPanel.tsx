@@ -104,26 +104,36 @@ export default function GorPanel({
         animate={{ opacity: 1, y: 0 }}
         exit={reduced ? undefined : { opacity: 0, y: 16 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        aria-label="Opportunity Radar"
+        aria-label="Givaudan Opportunity Radar"
         aria-modal={expanded}
         role={expanded ? 'dialog' : undefined}
         className={`z-50 flex flex-col overflow-hidden rounded-[24px] border border-black/5 bg-canvas shadow-[0_18px_40px_rgba(15,23,42,0.28)] ${
           expanded ? overlay : docked
         }`}
       >
-        <header className="flex h-11 shrink-0 items-center gap-2 border-b border-black/5 px-3.5 text-[#172033]">
+        <header className="relative flex h-12 shrink-0 items-center gap-2 overflow-hidden bg-[#172033] px-3.5 text-white">
+          {/* Un halo coloré sous le titre : la signature de GOR, qui le
+              distingue de la console autour au premier coup d'œil. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-90"
+            style={{
+              background:
+                'radial-gradient(60% 140% at 0% 0%, rgba(123,92,240,0.55), transparent 70%), radial-gradient(50% 160% at 100% 100%, rgba(255,63,128,0.45), transparent 70%)',
+            }}
+          />
           {/* La marque : un petit radar rose, le même que sur la carte
               « Relancer l'analyse » de l'accueil. */}
           <span
             aria-hidden="true"
-            className="size-[18px] shrink-0 rounded-full"
+            className="relative size-[20px] shrink-0 rounded-full"
             style={{
               background:
                 'radial-gradient(circle, #ff3f80 0 2.5px, transparent 3px), radial-gradient(circle, transparent 5px, #ff86ae 5.5px 6.5px, transparent 7px), radial-gradient(circle, #ffd5e2 0 9px)',
             }}
           />
-          <h2 className="text-[14px] font-medium tracking-[-0.02em]">
-            Opportunity Radar
+          <h2 className="relative truncate text-[14px] font-medium tracking-[-0.02em]">
+            Givaudan Opportunity Radar
           </h2>
           {/* Juste à côté du nom : la question que se pose tout le monde en
               découvrant l'outil. Elle doit être là où on la cherche, pas dans
@@ -131,16 +141,18 @@ export default function GorPanel({
           <button
             type="button"
             onClick={ouvrirAide}
-            className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085] shadow-[0_0_0_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-white hover:text-[#172033]"
+            aria-label="À quoi ça sert ?"
+            className="relative inline-flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[11px] text-white/85 transition-colors hover:bg-white/25 hover:text-white"
           >
-            <CircleQuestionMark size={11} />À quoi ça sert ?
+            <CircleQuestionMark size={11} />
+            {expanded && <span>À quoi ça sert ?</span>}
           </button>
-          <div className="ml-auto flex items-center gap-0.5">
+          <div className="relative ml-auto flex shrink-0 items-center gap-0.5">
             <button
               type="button"
               onClick={onToggleExpand}
               aria-label={expanded ? 'Réduire le volet' : 'Agrandir le volet'}
-              className="hidden rounded-full p-1.5 text-[#667085] transition-colors hover:bg-white hover:text-[#172033] sm:block"
+              className="hidden rounded-full p-1.5 text-white/70 transition-colors hover:bg-white/15 hover:text-white sm:block"
             >
               {expanded ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
             </button>
@@ -148,7 +160,7 @@ export default function GorPanel({
               type="button"
               onClick={onClose}
               aria-label="Réduire dans la barre"
-              className="rounded-full p-1.5 text-[#667085] transition-colors hover:bg-white hover:text-[#172033]"
+              className="rounded-full p-1.5 text-white/70 transition-colors hover:bg-white/15 hover:text-white"
             >
               <Minus size={13} />
             </button>
@@ -156,7 +168,7 @@ export default function GorPanel({
               type="button"
               onClick={onClose}
               aria-label="Fermer le volet"
-              className="rounded-full p-1.5 text-[#667085] transition-colors hover:bg-white hover:text-[#172033]"
+              className="rounded-full p-1.5 text-white/70 transition-colors hover:bg-white/15 hover:text-white"
             >
               <X size={13} />
             </button>

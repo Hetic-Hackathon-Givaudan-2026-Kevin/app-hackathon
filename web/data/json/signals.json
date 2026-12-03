@@ -7,17 +7,41 @@
     "source_date": "2026-11-05",
     "confidence": "moyenne",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-1a/view#sig-1a",
+    "url": "/source/sig-1a",
     "url_simule": true
   },
   {
     "id": "sig-1b",
     "opportunity_id": "opp-1b",
-    "description": "Le client a un projet en cours avec nous, et sa gamme évolue.",
+    "description": "Le projet « Gamme de thés glacés » est passé au statut « Lancé » : le client a validé les trois premiers arômes.",
     "source_type": "historique",
-    "source_date": "2026-10-10",
-    "confidence": "moyenne",
-    "evidence_type": "hypothese"
+    "source_date": "2026-10-28",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "/source/sig-1b",
+    "url_simule": true
+  },
+  {
+    "id": "sig-1b2",
+    "opportunity_id": "opp-1b",
+    "description": "Au rendez-vous du 5 novembre, le client a demandé des propositions de nouveaux goûts pour élargir sa gamme de thés glacés en 2027.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-11-05",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "/source/sig-1b2",
+    "url_simule": true
+  },
+  {
+    "id": "sig-1b3",
+    "opportunity_id": "opp-1b",
+    "description": "Les essais de stabilité de la base thé glacé sont conformes : elle accepte de nouvelles notes sans reprendre la formulation.",
+    "source_type": "projet",
+    "source_date": "2026-10-22",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "/source/sig-1b3",
+    "url_simule": true
   },
   {
     "id": "sig-2a",
@@ -27,7 +51,7 @@
     "source_date": "2026-11-04",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-2a/view#sig-2a",
+    "url": "/source/sig-2a",
     "url_simule": true
   },
   {
@@ -38,7 +62,7 @@
     "source_date": "2026-10-22",
     "confidence": "moyenne",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-2b/view#sig-2b",
+    "url": "/source/sig-2b",
     "url_simule": true
   },
   {
@@ -49,7 +73,7 @@
     "source_date": "2026-10-09",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-2c/view#sig-2c",
+    "url": "/source/sig-2c",
     "url_simule": true
   },
   {
@@ -69,7 +93,7 @@
     "source_date": "2026-11-01",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-4a/view#sig-4a",
+    "url": "/source/sig-4a",
     "url_simule": true
   },
   {
@@ -80,7 +104,7 @@
     "source_date": "2026-10-14",
     "confidence": "moyenne",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-4b/view#sig-4b",
+    "url": "/source/sig-4b",
     "url_simule": true
   },
   {
@@ -100,7 +124,7 @@
     "source_date": "2026-10-30",
     "confidence": "moyenne",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-5a/view#sig-5a",
+    "url": "/source/sig-5a",
     "url_simule": true
   },
   {
@@ -111,17 +135,19 @@
     "source_date": "2026-10-28",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-6a/view#sig-6a",
+    "url": "/source/sig-6a",
     "url_simule": true
   },
   {
     "id": "sig-6b",
     "opportunity_id": "opp-6b",
-    "description": "De nouveaux goûts ont été évoqués pendant le suivi du projet.",
+    "description": "Le compte rendu de suivi du projet note que le client veut de nouveaux goûts pour ses barres protéinées.",
     "source_type": "compte_rendu",
     "source_date": "2026-10-12",
     "confidence": "moyenne",
-    "evidence_type": "hypothese"
+    "evidence_type": "fait",
+    "url": "/source/sig-6b",
+    "url_simule": true
   },
   {
     "id": "sig-7a",
@@ -131,7 +157,7 @@
     "source_date": "2026-11-03",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-7a/view#sig-7a",
+    "url": "/source/sig-7a",
     "url_simule": true
   },
   {
@@ -151,7 +177,7 @@
     "source_date": "2026-10-29",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-8a/view#sig-8a",
+    "url": "/source/sig-8a",
     "url_simule": true
   },
   {
@@ -162,7 +188,7 @@
     "source_date": "2026-10-02",
     "confidence": "moyenne",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-8b/view#sig-8b",
+    "url": "/source/sig-8b",
     "url_simule": true
   },
   {
@@ -173,7 +199,7 @@
     "source_date": "2026-10-24",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-9a/view#sig-9a",
+    "url": "/source/sig-9a",
     "url_simule": true
   },
   {
@@ -193,7 +219,7 @@
     "source_date": "2026-11-06",
     "confidence": "moyenne",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-10a/view#sig-10a",
+    "url": "/source/sig-10a",
     "url_simule": true
   },
   {
@@ -233,7 +259,7 @@
     "source_date": "2026-10-27",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-12a/view#sig-12a",
+    "url": "/source/sig-12a",
     "url_simule": true
   },
   {
@@ -253,7 +279,7 @@
     "source_date": "2026-10-18",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-13a/view#sig-13a",
+    "url": "/source/sig-13a",
     "url_simule": true
   },
   {
@@ -273,7 +299,7 @@
     "source_date": "2026-11-04",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-14a/view#sig-14a",
+    "url": "/source/sig-14a",
     "url_simule": true
   },
   {
@@ -295,7 +321,7 @@
     "source_date": "2026-10-30",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-15a/view#sig-15a",
+    "url": "/source/sig-15a",
     "url_simule": true
   },
   {
@@ -335,7 +361,7 @@
     "source_date": "2026-10-16",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-17a/view#sig-17a",
+    "url": "/source/sig-17a",
     "url_simule": true
   },
   {
@@ -355,7 +381,7 @@
     "source_date": "2026-11-02",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-18a/view#sig-18a",
+    "url": "/source/sig-18a",
     "url_simule": true
   },
   {
@@ -375,7 +401,7 @@
     "source_date": "2026-10-26",
     "confidence": "moyenne",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-19a/view#sig-19a",
+    "url": "/source/sig-19a",
     "url_simule": true
   },
   {
@@ -395,7 +421,7 @@
     "source_date": "2026-10-19",
     "confidence": "haute",
     "evidence_type": "fait",
-    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-20a/view#sig-20a",
+    "url": "/source/sig-20a",
     "url_simule": true
   },
   {

@@ -8,8 +8,12 @@
   },
   {
     "opportunity_id": "opp-1b",
-    "reasoning": "Le client a un projet en cours avec nous et sa gamme évolue : on pourrait lui proposer d'élargir sa gamme d'arômes. C'est une déduction de l'outil, le client n'a rien demandé.",
-    "to_verify": []
+    "reasoning": "Trois faits se rejoignent : la gamme de thés glacés est lancée (Pegasus), le client a demandé de nouveaux goûts (Salesforce) et la base technique les accepte sans reformulation (Atlas). La piste est solide ; le volume et le calendrier restent à confirmer.",
+    "to_verify": [
+      "Le nombre de nouveaux goûts visés pour 2027",
+      "Le calendrier de mise en rayon",
+      "Le budget prévu pour l'extension"
+    ]
   },
   {
     "opportunity_id": "opp-2a",

@@ -11,6 +11,17 @@ import {
   useGorState,
 } from '@/lib/embed-store';
 import type { PisteSummary } from '@/lib/embed';
+import type { Origin } from '@/lib/pistes';
+import { SYSTEME } from '@/lib/systemes';
+import type { Systeme } from '@/lib/systemes';
+
+/** L'outil de chaque origine, pour afficher d'où viennent les preuves. */
+const OUTIL: [Origin, Systeme][] = [
+  ['historique', 'pegasus'],
+  ['commercial', 'salesforce'],
+  ['technique', 'atlas'],
+  ['marche', 'veille'],
+];
 
 /**
  * Une carte de piste, telle que la décrit la §6.2 : le titre, deux à trois
@@ -25,7 +36,8 @@ import type { PisteSummary } from '@/lib/embed';
  */
 
 const PERTINENCE_CLASS: Record<string, string> = {
-  elevee: 'bg-lime text-[#172033]',
+  elevee:
+    'bg-gradient-to-r from-[#7b5cf0] to-[#ff3f80] text-white shadow-[0_2px_6px_-2px_rgba(255,63,128,0.6)]',
   moyenne: 'bg-black/5 text-[#172033]',
   faible: 'bg-black/5 text-[#667085]',
 };
@@ -94,7 +106,27 @@ export default function PisteCard({ piste }: { piste: PisteSummary }) {
         {piste.description}
       </p>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#667085]">
+      {/* D'où viennent les preuves : un point de couleur par outil. */}
+      <div className="mt-2.5 flex flex-wrap items-center gap-1">
+        {OUTIL.filter(([origin]) => piste.origins[origin] > 0).map(
+          ([origin, systeme]) => (
+            <span
+              key={origin}
+              className={`inline-flex items-center gap-1 rounded-full px-1.5 py-px text-[10.5px] font-medium ${SYSTEME[systeme].pastille}`}
+            >
+              <i
+                className={`size-1.5 rounded-full ${SYSTEME[systeme].point}`}
+              />
+              {SYSTEME[systeme].nom}
+              <span className="tabular-nums opacity-70">
+                {piste.origins[origin]}
+              </span>
+            </span>
+          ),
+        )}
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#667085]">
         <span className="inline-flex items-center gap-1 font-medium text-[#172033]">
           <Users size={11} />
           {piste.clients} client{piste.clients > 1 ? 's' : ''}

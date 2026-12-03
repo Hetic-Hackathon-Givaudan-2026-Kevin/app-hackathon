@@ -6,13 +6,13 @@ import {
   Building2,
   CircleAlert,
   Compass,
-  ExternalLink,
   Globe,
   MessagesSquare,
   Target,
 } from 'lucide-react';
 import EmbedFrame from '@/components/embed/EmbedFrame';
 import CopyPreparation from '@/components/embed/CopyPreparation';
+import { SystemePill, VerifierSource } from '@/components/embed/SourcePreuve';
 import { closeDetail, openPreparation } from '@/lib/embed-store';
 import { dateLongue, datesEnLettres } from '@/lib/phrases';
 import { PERTINENCE_LABEL } from '@/lib/pistes';
@@ -128,18 +128,13 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
                 className="rounded-[18px] bg-white p-3.5"
               >
                 <p className="text-[13px] leading-relaxed">{signal.what}</p>
-                <a
-                  href={signal.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
-                >
-                  <ExternalLink size={11} />
-                  {signal.source}
-                  {signal.date
-                    ? ` · ${dateLongue(signal.date)}`
-                    : ' · date non précisée'}
-                </a>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <SystemePill
+                    systeme="veille"
+                    detail={`${signal.source} · ${signal.date ? dateLongue(signal.date) : 'date non précisée'}`}
+                  />
+                  <VerifierSource url={signal.url} className="ml-auto" />
+                </div>
               </li>
             ))}
           </ul>
@@ -216,15 +211,13 @@ export default function ProspectDetail({ prospectId }: { prospectId: string }) {
 
                   {(argument.preuve.nature === 'leur_annonce' ||
                     argument.preuve.nature === 'marche') && (
-                    <a
-                      href={argument.preuve.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#172033] transition-colors hover:bg-[#ececec]"
-                    >
-                      <ExternalLink size={11} />
-                      {argument.preuve.source}
-                    </a>
+                    <>
+                      <SystemePill
+                        systeme="veille"
+                        detail={argument.preuve.source}
+                      />
+                      <VerifierSource url={argument.preuve.url} />
+                    </>
                   )}
 
                   {argument.preuve.nature === 'deja_fait' && (
