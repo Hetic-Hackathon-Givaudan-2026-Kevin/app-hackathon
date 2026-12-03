@@ -42,11 +42,6 @@ export default function ConsoleShell() {
 
   return (
     <>
-      <p className="bg-amber-50 px-4 py-1.5 text-center text-xs text-amber-900 sm:px-6">
-        Environnement CRM simulé, pour montrer où GOR s’affiche. L’intégration
-        réelle est dans la vidéo de démonstration.
-      </p>
-
       <ConsoleDecor
         notifications={nouvelles.map((summary) => ({
           id: summary.id,

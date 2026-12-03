@@ -64,8 +64,8 @@ const a = (condition, message) => {
   const urlDepart = page.url();
 
   a(
-    (await page.locator('text=Environnement CRM simulé').count()) === 1,
-    'bandeau de simulation présent',
+    (await page.locator('button[aria-label^="GOR,"]').count()) === 1,
+    'élément GOR présent dans la barre d’utilitaires',
   );
   a(
     (await page
