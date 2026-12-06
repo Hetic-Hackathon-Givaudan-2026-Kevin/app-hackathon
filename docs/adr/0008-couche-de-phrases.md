@@ -1,8 +1,8 @@
 # 8. Une couche de phrases, plutôt que des données réécrites
 
-Statut : acceptée
-Date : 2026-12-02
-Décideurs : l'équipe Tech
+- Statut : acceptée
+- Date : 2026-12-02
+- Décideurs : l'équipe Tech
 
 ## Contexte
 
@@ -20,6 +20,20 @@ illisible :
 Un commercial qui lit ça ne sait pas ce qu'on attend de lui. Et c'est le coeur
 du produit : GOR ne vend pas une détection, il vend un commercial mieux
 préparé.
+
+## Options
+
+1. **Réécrire les textes dans les données.** Le plus direct à lire ensuite.
+   Mais les JSON viennent de l'équipe Data : les réécrire ici créerait deux
+   vérités et un conflit à chaque livraison.
+2. **Un modèle de langage dans le chemin de rendu.** Traite tous les cas, y
+   compris ceux qu'on n'a pas prévus. Mais ajoute un point de rupture sur le
+   seul écran qui doit toujours fonctionner, et fait attendre quelqu'un qui
+   sort de réunion.
+3. **Des gabarits pour les champs à vocabulaire fermé, un modèle hors ligne
+   pour le texte réellement libre.** Gratuit et identique à chaque affichage
+   là où les valeurs sont dénombrables ; relu une fois pour de bon là où
+   elles ne le sont pas. Demande de maintenir une table de gabarits.
 
 ## Décision
 
