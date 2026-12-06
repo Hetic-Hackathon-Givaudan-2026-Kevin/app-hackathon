@@ -1,0 +1,32 @@
+# Ce que Docker ne doit jamais recopier depuis la machine de développement.
+#
+# Docker lit le `.dockerignore` **à la racine du contexte de construction**,
+# et le contexte ici est `web/` : celui de la racine du dépôt ne s'applique
+# donc pas à cette image. Sans ce fichier, `COPY . .` embarque le
+# `node_modules` de ta machine — avec ses binaires compilés pour ton système —
+# par-dessus celui de l'image, et la construction casse de façon illisible.
+
+node_modules
+.next
+out
+
+.git
+.gitignore
+
+# Sorties de test et caches
+coverage
+*.tsbuildinfo
+.eslintcache
+
+# Secrets : ils arrivent par l'environnement, jamais par l'image
+.env
+.env.*
+!.env.example
+
+# Inutile dans l'image
+README.md
+AGENTS.md
+Dockerfile
+.dockerignore
+tests
+.vercel

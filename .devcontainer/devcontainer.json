@@ -1,37 +1,39 @@
 {
-  "name": "Hackathon",
-  // VS Code démarre toute la stack, puis s'attache au service « dev »
-  "dockerComposeFile": ["../compose.yaml"],
-  "service": "dev",
-  "workspaceFolder": "/workspace",
-  "shutdownAction": "stopCompose",
-  "remoteUser": "node",
+  "name": "app-hackathon",
 
-  // Outils en plus de l'image : ici, la CLI GitHub (gh)
+  // On construit depuis le Dockerfile voisin — Node 24 sur Debian trixie,
+  // avec le client psql et le miroir Debian français. Avant, ce fichier
+  // pointait une image Node 20 toute faite et ce Dockerfile ne servait à
+  // rien : le conteneur n'avait donc ni psql, ni la même version de Node que
+  // l'intégration continue.
+  "build": { "dockerfile": "Dockerfile" },
+
   "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/python:1":{}
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
   },
 
-  // Les mêmes extensions et réglages pour toute l'équipe
+  "forwardPorts": [3000],
+
+  // L'application vit dans `web/` : il n'y a pas de package.json à la racine.
+  // On entre dans le dossier plutôt que d'utiliser `--dir` : Corepack cherche
+  // le champ `packageManager` dans le répertoire courant, et lancé depuis la
+  // racine il ne le trouverait pas — il prendrait alors sa version par défaut
+  // de pnpm, qui refuserait ensuite de s'aligner sur celle du projet.
+  "postCreateCommand": "corepack enable && cd web && pnpm install --frozen-lockfile",
+
   "customizations": {
     "vscode": {
       "extensions": [
-        "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
-        "github.vscode-pull-request-github"
+        "dbaeumer.vscode-eslint",
+        "bradlc.vscode-tailwindcss"
       ],
       "settings": {
-        "editor.formatOnSave": true,
         "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" }
+        "editor.formatOnSave": true,
+        "eslint.workingDirectories": ["web"],
+        "tailwindCSS.experimental.configFile": "web/app/globals.css"
       }
     }
-  },
-
-  // L'API, le front, et PostgreSQL pour un client comme TablePlus
-  "forwardPorts": [3000, 5173, "db:5432"],
-
-   // Une fois, à la création : les dépendances, et le fichier .env local
-  "postCreateCommand": "git config --global --add safe.directory /workspace && npm ci && (test -f api/.env || cp api/.env.example api/.env)"
+  }
 }

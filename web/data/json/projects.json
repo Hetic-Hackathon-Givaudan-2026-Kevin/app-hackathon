@@ -1,0 +1,322 @@
+[
+  {
+    "id": "proj-1a",
+    "client_id": "1",
+    "name": "Boisson pétillante aux agrumes",
+    "description": "Formulation d'une boisson pétillante au profil agrumes.",
+    "status": "actif",
+    "start_date": "2026-10-10"
+  },
+  {
+    "id": "proj-1b",
+    "client_id": "1",
+    "name": "Gamme de thés glacés",
+    "description": "Arômes naturels pour une gamme de thés glacés.",
+    "status": "actif",
+    "start_date": "2026-06-15"
+  },
+  {
+    "id": "proj-1c",
+    "client_id": "1",
+    "name": "Sirop premium",
+    "description": "Travail sur le profil aromatique d'un sirop haut de gamme.",
+    "status": "actif",
+    "start_date": "2026-03-02"
+  },
+  {
+    "id": "proj-2a",
+    "client_id": "2",
+    "name": "Sauce crémeuse",
+    "description": "Amélioration de la texture d'une sauce crémeuse.",
+    "status": "actif",
+    "start_date": "2026-05-12"
+  },
+  {
+    "id": "proj-2b",
+    "client_id": "2",
+    "name": "Plat cuisiné",
+    "description": "Optimisation de la recette d'un plat cuisiné.",
+    "status": "actif",
+    "start_date": "2026-08-20"
+  },
+  {
+    "id": "proj-3a",
+    "client_id": "3",
+    "name": "Biscuits aromatisés marque distributeur",
+    "description": "Gamme de biscuits aromatisés pour une marque de distributeur.",
+    "status": "actif",
+    "start_date": "2026-09-14"
+  },
+  {
+    "id": "proj-4a",
+    "client_id": "4",
+    "name": "Boisson énergisante",
+    "description": "Travail sur le profil aromatique d'une boisson énergisante.",
+    "start_date": "2026-04-06",
+    "status": "actif"
+  },
+  {
+    "id": "proj-4b",
+    "client_id": "4",
+    "name": "Snack salé",
+    "description": "Exhausteur de goût pour un snack salé.",
+    "start_date": "2026-05-18",
+    "status": "actif"
+  },
+  {
+    "id": "proj-4c",
+    "client_id": "4",
+    "name": "Boisson zéro sucre",
+    "description": "Masquage de l'amertume d'une boisson sans sucre.",
+    "start_date": "2026-07-13",
+    "status": "actif"
+  },
+  {
+    "id": "proj-4d",
+    "client_id": "4",
+    "name": "Gamme de chips à teneur réduite en sel",
+    "description": "Arômes pour une gamme de chips moins salée.",
+    "start_date": "2026-09-07",
+    "status": "actif"
+  },
+  {
+    "id": "proj-5a",
+    "client_id": "5",
+    "name": "Dessert lacté",
+    "description": "Profil vanille pour un dessert lacté.",
+    "start_date": "2026-06-08",
+    "status": "actif"
+  },
+  {
+    "id": "proj-5b",
+    "client_id": "5",
+    "name": "Yaourt à boire",
+    "description": "Arôme fruits rouges pour un yaourt à boire.",
+    "start_date": "2026-09-21",
+    "status": "actif"
+  },
+  {
+    "id": "proj-6a",
+    "client_id": "6",
+    "name": "Boisson nutritionnelle",
+    "description": "Masquage de goût pour une boisson nutritionnelle.",
+    "start_date": "2026-03-23",
+    "status": "actif"
+  },
+  {
+    "id": "proj-6b",
+    "client_id": "6",
+    "name": "Barre protéinée",
+    "description": "Profil chocolat pour une barre protéinée.",
+    "start_date": "2026-06-29",
+    "status": "actif"
+  },
+  {
+    "id": "proj-6c",
+    "client_id": "6",
+    "name": "Céréales infantiles",
+    "description": "Arôme vanille pour des céréales infantiles.",
+    "start_date": "2026-09-02",
+    "status": "actif"
+  },
+  {
+    "id": "proj-7a",
+    "client_id": "7",
+    "name": "Bouillon de volaille",
+    "description": "Exhausteur de goût naturel pour un bouillon de volaille.",
+    "status": "actif",
+    "start_date": "2026-04-14"
+  },
+  {
+    "id": "proj-7b",
+    "client_id": "7",
+    "name": "Mélange d'épices tajine",
+    "description": "Profil aromatique pour un mélange d'épices prêt à l'emploi.",
+    "status": "actif",
+    "start_date": "2026-07-01"
+  },
+  {
+    "id": "proj-8a",
+    "client_id": "8",
+    "name": "Thé vert au yuzu",
+    "description": "Arôme naturel de yuzu pour un thé vert prêt à boire.",
+    "status": "actif",
+    "start_date": "2026-03-10"
+  },
+  {
+    "id": "proj-8b",
+    "client_id": "8",
+    "name": "Thé noir pêche",
+    "description": "Profil pêche pour un thé noir en bouteille.",
+    "status": "actif",
+    "start_date": "2026-05-22"
+  },
+  {
+    "id": "proj-8c",
+    "client_id": "8",
+    "name": "Thé oolong premium",
+    "description": "Notes florales pour un oolong haut de gamme.",
+    "status": "actif",
+    "start_date": "2026-09-05"
+  },
+  {
+    "id": "proj-9a",
+    "client_id": "9",
+    "name": "Chips saveur chimichurri",
+    "description": "Assaisonnement chimichurri pour une gamme de chips.",
+    "status": "actif",
+    "start_date": "2026-05-12"
+  },
+  {
+    "id": "proj-9b",
+    "client_id": "9",
+    "name": "Biscuits apéritifs",
+    "description": "Profil fromage pour des biscuits apéritifs.",
+    "status": "actif",
+    "start_date": "2026-08-18"
+  },
+  {
+    "id": "proj-11a",
+    "client_id": "11",
+    "name": "Biscuit fourré chocolat",
+    "description": "Arôme chocolat pour la crème d'un biscuit fourré.",
+    "status": "actif",
+    "start_date": "2026-02-16"
+  },
+  {
+    "id": "proj-11b",
+    "client_id": "11",
+    "name": "Bonbons aux fruits",
+    "description": "Arômes fruits rouges pour des bonbons gélifiés.",
+    "status": "actif",
+    "start_date": "2026-06-03"
+  },
+  {
+    "id": "proj-12a",
+    "client_id": "12",
+    "name": "Nuggets végétaux",
+    "description": "Profil grillé pour des nuggets à base de pois chiche.",
+    "status": "actif",
+    "start_date": "2026-04-08"
+  },
+  {
+    "id": "proj-12b",
+    "client_id": "12",
+    "name": "Burger végétal épicé",
+    "description": "Arôme épicé pour un burger végétal.",
+    "status": "actif",
+    "start_date": "2026-08-25"
+  },
+  {
+    "id": "proj-13a",
+    "client_id": "13",
+    "name": "Lassi à la mangue",
+    "description": "Arôme mangue pour une boisson lactée.",
+    "status": "actif",
+    "start_date": "2026-03-30"
+  },
+  {
+    "id": "proj-13b",
+    "client_id": "13",
+    "name": "Dessert à la cardamome",
+    "description": "Profil cardamome pour un dessert lacté.",
+    "status": "actif",
+    "start_date": "2026-07-14"
+  },
+  {
+    "id": "proj-14a",
+    "client_id": "14",
+    "name": "Eau de parfum boisée",
+    "description": "Création d'une eau de parfum boisée ambrée.",
+    "status": "actif",
+    "start_date": "2026-09-15"
+  },
+  {
+    "id": "proj-14b",
+    "client_id": "14",
+    "name": "Bougie parfumée",
+    "description": "Déclinaison du parfum signature en bougie.",
+    "status": "actif",
+    "start_date": "2026-05-06"
+  },
+  {
+    "id": "proj-15a",
+    "client_id": "15",
+    "name": "Sérum hydratant",
+    "description": "Parfum léger pour un sérum visage.",
+    "status": "actif",
+    "start_date": "2026-04-20"
+  },
+  {
+    "id": "proj-15b",
+    "client_id": "15",
+    "name": "Crème de nuit",
+    "description": "Parfum floral discret pour une crème de nuit.",
+    "status": "actif",
+    "start_date": "2026-08-11"
+  },
+  {
+    "id": "proj-16a",
+    "client_id": "16",
+    "name": "Nettoyant multi-usages",
+    "description": "Parfum citron frais pour un nettoyant multi-usages.",
+    "status": "actif",
+    "start_date": "2026-03-02"
+  },
+  {
+    "id": "proj-16b",
+    "client_id": "16",
+    "name": "Désodorisant d'intérieur",
+    "description": "Parfum lavande pour un désodorisant.",
+    "status": "actif",
+    "start_date": "2026-06-29"
+  },
+  {
+    "id": "proj-17a",
+    "client_id": "17",
+    "name": "Shampoing à la noix de coco",
+    "description": "Parfum noix de coco pour un shampoing.",
+    "status": "actif",
+    "start_date": "2026-02-09"
+  },
+  {
+    "id": "proj-17b",
+    "client_id": "17",
+    "name": "Gel douche agrumes",
+    "description": "Parfum agrumes pour un gel douche.",
+    "status": "actif",
+    "start_date": "2026-07-20"
+  },
+  {
+    "id": "proj-18a",
+    "client_id": "18",
+    "name": "Dentifrice blancheur",
+    "description": "Arôme menthe douce pour un dentifrice blancheur.",
+    "status": "actif",
+    "start_date": "2026-04-27"
+  },
+  {
+    "id": "proj-18b",
+    "client_id": "18",
+    "name": "Bain de bouche",
+    "description": "Arôme menthe et eucalyptus pour un bain de bouche.",
+    "status": "actif",
+    "start_date": "2026-08-04"
+  },
+  {
+    "id": "proj-20a",
+    "client_id": "20",
+    "name": "Adoucissant fleur de coton",
+    "description": "Parfum fleur de coton pour un adoucissant.",
+    "status": "actif",
+    "start_date": "2026-01-26"
+  },
+  {
+    "id": "proj-20b",
+    "client_id": "20",
+    "name": "Lessive concentrée",
+    "description": "Parfum frais pour une lessive concentrée.",
+    "status": "actif",
+    "start_date": "2026-06-08"
+  }
+]

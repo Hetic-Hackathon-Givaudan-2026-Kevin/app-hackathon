@@ -1,0 +1,2948 @@
+[
+  {
+    "identite": {
+      "id": "1",
+      "name": "Maison Nova Drinks",
+      "sector": "Boissons",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "France",
+      "account_manager": "KAM A (fictif)",
+      "relationship_status": "Client stratégique",
+      "last_updated": "05/11/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 3,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client stratégique avec trois projets actifs et un échange récent sur une nouvelle gamme.",
+      "important_projects": [
+        "Boisson pétillante aux agrumes",
+        "Gamme de thés glacés",
+        "Sirop premium"
+      ],
+      "expressed_needs": [
+        "Explorer une nouvelle catégorie de boissons",
+        "Profils aromatiques naturels"
+      ],
+      "recent_signals": [
+        "Intérêt exprimé pour une nouvelle catégorie lors du dernier échange"
+      ],
+      "attention_points": [
+        "Objectifs et contraintes de formulation à confirmer",
+        "Opportunité sur la nouvelle gamme à qualifier"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-11-05",
+        "event": "Échange commercial sur une nouvelle gamme"
+      },
+      {
+        "date": "2026-10-20",
+        "event": "Envoi d'un échantillon"
+      },
+      {
+        "date": "2026-10-10",
+        "event": "Projet de formulation lancé"
+      },
+      {
+        "date": "2026-09-18",
+        "event": "Rendez-vous de cadrage sur l'évolution du portefeuille"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-1a",
+        "client_id": "1",
+        "name": "Boisson pétillante aux agrumes",
+        "description": "Formulation d'une boisson pétillante au profil agrumes.",
+        "status": "actif",
+        "start_date": "2026-10-10"
+      },
+      {
+        "id": "proj-1b",
+        "client_id": "1",
+        "name": "Gamme de thés glacés",
+        "description": "Arômes naturels pour une gamme de thés glacés.",
+        "status": "actif",
+        "start_date": "2026-06-15"
+      },
+      {
+        "id": "proj-1c",
+        "client_id": "1",
+        "name": "Sirop premium",
+        "description": "Travail sur le profil aromatique d'un sirop haut de gamme.",
+        "status": "actif",
+        "start_date": "2026-03-02"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-1a",
+        "client_id": "1",
+        "title": "Nouvelle gamme de boissons fonctionnelles",
+        "description": "Le client explore une nouvelle catégorie de boissons fonctionnelles.",
+        "category": "Nouvelle gamme",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "moyenne",
+        "next_action": "Organiser un échange sur les objectifs et contraintes de formulation.",
+        "signaux": [
+          {
+            "id": "sig-1a",
+            "opportunity_id": "opp-1a",
+            "description": "Intérêt exprimé pour une nouvelle catégorie.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-11-05",
+            "confidence": "moyenne",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-1b",
+        "client_id": "1",
+        "title": "Extension d'une gamme aromatique",
+        "description": "Un projet existant et l'évolution du portefeuille ouvrent la possibilité d'étendre une gamme aromatique.",
+        "category": "Extension de gamme",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "moyenne",
+        "complexity": "faible",
+        "next_action": "Vérifier l'intérêt du client pour une extension de la gamme actuelle.",
+        "signaux": [
+          {
+            "id": "sig-1b",
+            "opportunity_id": "opp-1b",
+            "description": "Projet existant et évolution du portefeuille.",
+            "source_type": "historique",
+            "source_date": "2026-10-10",
+            "confidence": "moyenne",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Pour cette nouvelle gamme de boissons fonctionnelles, quel bénéfice voulez-vous mettre en avant en priorité (énergie, détente, immunité…) ?",
+        "pourquoi": "Le dernier échange confirme l'intérêt, mais pas le bénéfice visé : c'est la base du brief pour les équipes de création.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-1a"
+      },
+      {
+        "question": "Quel budget prévisionnel avez-vous prévu pour ce lancement ?",
+        "pourquoi": "Le budget n'a pas été évoqué lors du rendez-vous du 05/11 ; sans lui, impossible de choisir entre une solution existante et un développement spécifique.",
+        "information_recherchee": "Contraintes budgétaires",
+        "lien": "opp-1a"
+      },
+      {
+        "question": "Souhaitez-vous que vos prochains produits reprennent les profils naturels de vos thés glacés, ou partir sur une nouvelle signature aromatique ?",
+        "pourquoi": "L'extension de gamme est une hypothèse tirée de l'historique : la question vérifie l'intérêt sans l'affirmer.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-1b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Nouvelle gamme de boissons fonctionnelles »",
+      "Hypothèse à vérifier : Projet existant et évolution du portefeuille.",
+      "Objectifs et contraintes de formulation à confirmer",
+      "Opportunité sur la nouvelle gamme à qualifier"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "générées par IA (Claude) avec prompt_fiche_client.md, à relire par l'équipe Data",
+      "source": "jeu de données Tech (clients.json, projects.json, opportunities.json, signals.json, clients-insights.json)"
+    }
+  },
+  {
+    "identite": {
+      "id": "2",
+      "name": "Nordic Food Industries",
+      "sector": "Agroalimentaire",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "Danemark",
+      "account_manager": "KAM B (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "04/11/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 3,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif avec deux projets en cours et plusieurs pistes d'amélioration identifiées.",
+      "important_projects": [
+        "Sauce crémeuse",
+        "Plat cuisiné"
+      ],
+      "expressed_needs": [
+        "Alternatives végétales",
+        "Meilleure texture sur un produit existant"
+      ],
+      "recent_signals": [
+        "Demande récente sur les alternatives végétales",
+        "Retour technique sur un projet précédent"
+      ],
+      "attention_points": [
+        "Contrainte budgétaire déjà communiquée",
+        "Faisabilité de la formulation végétale à confirmer"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-11-04",
+        "event": "Demande d'alternatives végétales reçue"
+      },
+      {
+        "date": "2026-10-22",
+        "event": "Retour technique sur la texture d'un produit"
+      },
+      {
+        "date": "2026-10-09",
+        "event": "Contrainte budgétaire communiquée en rendez-vous"
+      },
+      {
+        "date": "2026-08-20",
+        "event": "Lancement du projet d'optimisation de recette"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-2a",
+        "client_id": "2",
+        "name": "Sauce crémeuse",
+        "description": "Amélioration de la texture d'une sauce crémeuse.",
+        "status": "actif",
+        "start_date": "2026-05-12"
+      },
+      {
+        "id": "proj-2b",
+        "client_id": "2",
+        "name": "Plat cuisiné",
+        "description": "Optimisation de la recette d'un plat cuisiné.",
+        "status": "actif",
+        "start_date": "2026-08-20"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-2a",
+        "client_id": "2",
+        "title": "Développement d'une formulation végétale",
+        "description": "Le client s'intéresse aux alternatives végétales.",
+        "category": "Formulation végétale",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Confirmer le besoin et le périmètre de la formulation végétale.",
+        "signaux": [
+          {
+            "id": "sig-2a",
+            "opportunity_id": "opp-2a",
+            "description": "Demande concernant des alternatives végétales.",
+            "source_type": "demande_client",
+            "source_date": "2026-11-04",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-2b",
+        "client_id": "2",
+        "title": "Amélioration de la texture d'un produit",
+        "description": "Un retour technique sur un projet précédent signale un point d'amélioration de la texture.",
+        "category": "Amélioration produit",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": null,
+        "feasibility": "moyenne",
+        "complexity": "moyenne",
+        "next_action": "Revenir sur le retour technique du projet précédent avec le client.",
+        "signaux": [
+          {
+            "id": "sig-2b",
+            "opportunity_id": "opp-2b",
+            "description": "Retour technique sur un projet précédent.",
+            "source_type": "historique",
+            "source_date": "2026-10-22",
+            "confidence": "moyenne",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-2c",
+        "client_id": "2",
+        "title": "Optimisation d'une formulation existante",
+        "description": "Une contrainte budgétaire communiquée appelle une optimisation de la formulation.",
+        "category": "Optimisation de formulation",
+        "status": "detectee",
+        "priority": "basse",
+        "estimated_potential": "faible",
+        "feasibility": "elevee",
+        "complexity": "faible",
+        "next_action": "Proposer une revue de formulation compatible avec le budget.",
+        "signaux": [
+          {
+            "id": "sig-2c",
+            "opportunity_id": "opp-2c",
+            "description": "Contrainte budgétaire communiquée.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-10-09",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Pour la formulation végétale, quels critères de goût et de texture sont non négociables pour vous ?",
+        "pourquoi": "Le besoin végétal est confirmé sur deux produits, mais la faisabilité dépend de ces critères.",
+        "information_recherchee": "Contraintes techniques",
+        "lien": "opp-2a"
+      },
+      {
+        "question": "Sur la sauce crémeuse, qu'est-ce qui ne vous a pas convenu dans la texture lors du dernier essai ?",
+        "pourquoi": "Le retour technique du 22/10 existe, mais son contenu précis n'est pas documenté.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-2b"
+      },
+      {
+        "question": "Quel coût cible devons-nous respecter pour la revue de votre formulation existante ?",
+        "pourquoi": "Une contrainte budgétaire a été communiquée le 09/10, sans montant : il faut un chiffre pour proposer une solution compatible.",
+        "information_recherchee": "Contraintes budgétaires",
+        "lien": "opp-2c"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Développement d'une formulation végétale »",
+      "Potentiel de « Amélioration de la texture d'un produit » (non renseigné)",
+      "Contrainte budgétaire déjà communiquée",
+      "Faisabilité de la formulation végétale à confirmer"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "générées par IA (Claude) avec prompt_fiche_client.md, à relire par l'équipe Data",
+      "source": "jeu de données Tech (clients.json, projects.json, opportunities.json, signals.json, clients-insights.json)"
+    }
+  },
+  {
+    "identite": {
+      "id": "3",
+      "name": "Alimenta Distribution",
+      "sector": "Distribution alimentaire",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "Espagne",
+      "account_manager": "KAM C (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "02/11/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 1,
+      "opportunites_detectees": 1,
+      "opportunites_a_qualifier": 0
+    },
+    "synthese": {
+      "situation": "Distributeur avec un projet actif et une première piste liée à une tendance de consommation.",
+      "important_projects": [
+        "Biscuits aromatisés marque distributeur"
+      ],
+      "expressed_needs": [
+        "Nouvelles références pour sa marque de distributeur"
+      ],
+      "recent_signals": [
+        "Tendance de consommation relevée par la veille marché"
+      ],
+      "attention_points": [
+        "Signal à confirmer : il repose sur une veille et non sur une demande du client"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-11-02",
+        "event": "Tendance de consommation relevée par la veille marché"
+      },
+      {
+        "date": "2026-10-15",
+        "event": "Point de suivi sur le projet de gamme"
+      },
+      {
+        "date": "2026-09-14",
+        "event": "Lancement du projet de marque distributeur"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-3a",
+        "client_id": "3",
+        "name": "Biscuits aromatisés marque distributeur",
+        "description": "Gamme de biscuits aromatisés pour une marque de distributeur.",
+        "status": "actif",
+        "start_date": "2026-09-14"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-3a",
+        "client_id": "3",
+        "title": "Nouvelle référence aromatique pour une marque de distributeur",
+        "description": "Une tendance de consommation laisse entrevoir une demande potentielle.",
+        "category": "Nouvelle référence",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "a_confirmer",
+        "complexity": "moyenne",
+        "next_action": "Présenter la tendance et sonder l'intérêt du distributeur.",
+        "signaux": [
+          {
+            "id": "sig-3a",
+            "opportunity_id": "opp-3a",
+            "description": "Tendance de consommation et demande potentielle.",
+            "source_type": "veille_marche",
+            "source_date": "2026-11-02",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Quelles nouvelles saveurs vos clients en magasin vous demandent-ils le plus en ce moment ?",
+        "pourquoi": "L'opportunité repose sur une veille de marché, pas sur une demande du client : la question vérifie si le besoin existe vraiment.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-3a"
+      },
+      {
+        "question": "Quel prix de vente visez-vous pour une nouvelle référence de votre marque distributeur ?",
+        "pourquoi": "Le prix cible a été demandé le 02/11, sans réponse : il conditionne le choix de l'arôme.",
+        "information_recherchee": "Contraintes budgétaires",
+        "lien": "opp-3a"
+      },
+      {
+        "question": "Qui décide du lancement d'une nouvelle référence chez vous, et selon quels critères ?",
+        "pourquoi": "Aucune information sur le processus de décision du distributeur.",
+        "information_recherchee": "Critères de décision",
+        "lien": "opp-3a"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Nouvelle référence aromatique pour une marque de distributeur »",
+      "Hypothèse à vérifier : Tendance de consommation et demande potentielle.",
+      "Signal à confirmer : il repose sur une veille et non sur une demande du client"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "générées par IA (Claude) avec prompt_fiche_client.md, à relire par l'équipe Data",
+      "source": "jeu de données Tech (clients.json, projects.json, opportunities.json, signals.json, clients-insights.json)"
+    }
+  },
+  {
+    "identite": {
+      "id": "4",
+      "name": "Sunvale Brands",
+      "sector": "Boissons & Snacks",
+      "division": "Taste & Wellbeing",
+      "region": "Amérique du Nord",
+      "country": "États-Unis",
+      "account_manager": "KAM A (fictif)",
+      "relationship_status": "Client stratégique",
+      "last_updated": "01/11/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 4,
+      "opportunites_detectees": 3,
+      "opportunites_a_qualifier": 2
+    },
+    "synthese": {
+      "situation": "Client stratégique avec quatre projets actifs, centrés sur la réduction du sucre et du sel.",
+      "important_projects": [
+        "Boisson zéro sucre",
+        "Gamme de chips à teneur réduite en sel",
+        "Boisson énergisante"
+      ],
+      "expressed_needs": [
+        "Réduire le sucre sans dégrader le goût",
+        "Réduire le sel sur les snacks"
+      ],
+      "recent_signals": [
+        "Objectif de réduction du sucre évoqué récemment",
+        "Demande d'étude sur la réduction du sel"
+      ],
+      "attention_points": [
+        "Objectifs de réduction à confirmer avec le client",
+        "Deux opportunités à qualifier"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-11-01",
+        "event": "Échange sur la réduction du sucre d'une gamme de boissons"
+      },
+      {
+        "date": "2026-10-14",
+        "event": "Demande d'étude sur la réduction du sel"
+      },
+      {
+        "date": "2026-09-07",
+        "event": "Lancement du projet de chips à teneur réduite en sel"
+      },
+      {
+        "date": "2026-07-13",
+        "event": "Début du projet de boisson zéro sucre"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-4a",
+        "client_id": "4",
+        "name": "Boisson énergisante",
+        "description": "Travail sur le profil aromatique d'une boisson énergisante.",
+        "start_date": "2026-04-06",
+        "status": "actif"
+      },
+      {
+        "id": "proj-4b",
+        "client_id": "4",
+        "name": "Snack salé",
+        "description": "Exhausteur de goût pour un snack salé.",
+        "start_date": "2026-05-18",
+        "status": "actif"
+      },
+      {
+        "id": "proj-4c",
+        "client_id": "4",
+        "name": "Boisson zéro sucre",
+        "description": "Masquage de l'amertume d'une boisson sans sucre.",
+        "start_date": "2026-07-13",
+        "status": "actif"
+      },
+      {
+        "id": "proj-4d",
+        "client_id": "4",
+        "name": "Gamme de chips à teneur réduite en sel",
+        "description": "Arômes pour une gamme de chips moins salée.",
+        "start_date": "2026-09-07",
+        "status": "actif"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-4a",
+        "client_id": "4",
+        "title": "Réduction du sucre sur une gamme de boissons",
+        "description": "Un objectif de réduction du sucre a été évoqué pour une gamme de boissons.",
+        "category": "Réduction de sucre",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Confirmer les objectifs de réduction de sucre et les contraintes de goût.",
+        "signaux": [
+          {
+            "id": "sig-4a",
+            "opportunity_id": "opp-4a",
+            "description": "Objectif de réduction du sucre évoqué lors du dernier échange.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-11-01",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-4b",
+        "client_id": "4",
+        "title": "Snacks à teneur réduite en sel",
+        "description": "Le client a demandé une étude sur la réduction du sel.",
+        "category": "Réduction de sel",
+        "status": "a_qualifier",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "moyenne",
+        "complexity": "moyenne",
+        "next_action": "Qualifier le niveau de réduction attendu avec l'équipe produit du client.",
+        "signaux": [
+          {
+            "id": "sig-4b",
+            "opportunity_id": "opp-4b",
+            "description": "Demande d'étude sur la réduction du sel.",
+            "source_type": "demande_client",
+            "source_date": "2026-10-14",
+            "confidence": "moyenne",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-4c",
+        "client_id": "4",
+        "title": "Nouvelle saveur saisonnière pour une boisson",
+        "description": "Les saveurs saisonnières suscitent un intérêt sur le marché.",
+        "category": "Nouvelle saveur",
+        "status": "detectee",
+        "priority": "basse",
+        "estimated_potential": "faible",
+        "feasibility": "elevee",
+        "complexity": "faible",
+        "next_action": "Présenter des pistes de saveurs lors du prochain point projet.",
+        "signaux": [
+          {
+            "id": "sig-4c",
+            "opportunity_id": "opp-4c",
+            "description": "Tendance aux saveurs saisonnières observée sur le marché.",
+            "source_type": "veille_marche",
+            "source_date": "2026-10-05",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Quel taux de réduction du sucre visez-vous, et sur quelles boissons en priorité ?",
+        "pourquoi": "L'intention est confirmée depuis le 01/11, mais l'objectif chiffré reste à obtenir.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-4a"
+      },
+      {
+        "question": "Comment allez-vous valider que le goût reste acceptable après la réduction (tests consommateurs, panel interne) ?",
+        "pourquoi": "Le critère de réussite conditionne le niveau de complexité technique du projet.",
+        "information_recherchee": "Critères de décision",
+        "lien": "opp-4a"
+      },
+      {
+        "question": "Pour vos snacks, quel niveau de réduction du sel attendez-vous, et pour quelle échéance ?",
+        "pourquoi": "La demande d'étude du 14/10 ne précise ni l'objectif ni le calendrier.",
+        "information_recherchee": "Calendrier",
+        "lien": "opp-4b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Réduction du sucre sur une gamme de boissons »",
+      "Hypothèse à vérifier : Tendance aux saveurs saisonnières observée sur le marché.",
+      "Objectifs de réduction à confirmer avec le client",
+      "Deux opportunités à qualifier"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "générées par IA (Claude) avec prompt_fiche_client.md, à relire par l'équipe Data",
+      "source": "jeu de données Tech (clients.json, projects.json, opportunities.json, signals.json, clients-insights.json)"
+    }
+  },
+  {
+    "identite": {
+      "id": "5",
+      "name": "Laiterie Valcombe",
+      "sector": "Produits laitiers",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "France",
+      "account_manager": "KAM D (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "30/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 1,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif avec deux projets en cours et une question récente sur le végétal.",
+      "important_projects": [
+        "Dessert lacté",
+        "Yaourt à boire"
+      ],
+      "expressed_needs": [
+        "Profils aromatiques adaptés aux produits laitiers",
+        "Premières réflexions sur le végétal"
+      ],
+      "recent_signals": [
+        "Question récente sur les alternatives végétales"
+      ],
+      "attention_points": [
+        "Besoin végétal à qualifier avant toute proposition"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-30",
+        "event": "Question du client sur les alternatives végétales"
+      },
+      {
+        "date": "2026-10-08",
+        "event": "Retour sur l'échantillon d'arôme fruits rouges"
+      },
+      {
+        "date": "2026-09-21",
+        "event": "Lancement du projet de yaourt à boire"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-5a",
+        "client_id": "5",
+        "name": "Dessert lacté",
+        "description": "Profil vanille pour un dessert lacté.",
+        "start_date": "2026-06-08",
+        "status": "actif"
+      },
+      {
+        "id": "proj-5b",
+        "client_id": "5",
+        "name": "Yaourt à boire",
+        "description": "Arôme fruits rouges pour un yaourt à boire.",
+        "start_date": "2026-09-21",
+        "status": "actif"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-5a",
+        "client_id": "5",
+        "title": "Alternative végétale à un produit laitier",
+        "description": "Le client s'interroge sur des alternatives végétales.",
+        "category": "Alternative végétale",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Qualifier l'intérêt du client pour une gamme végétale.",
+        "signaux": [
+          {
+            "id": "sig-5a",
+            "opportunity_id": "opp-5a",
+            "description": "Question posée sur les alternatives végétales.",
+            "source_type": "demande_client",
+            "source_date": "2026-10-30",
+            "confidence": "moyenne",
+            "evidence_type": "fait"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Si vous lanciez une première référence végétale, sur quel produit de votre gamme commenceriez-vous ?",
+        "pourquoi": "L'intérêt est exploratoire et aucun projet n'est défini : il faut un point de départ concret.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-5a"
+      },
+      {
+        "question": "Qu'est-ce qui vous retient aujourd'hui de lancer un projet végétal (goût, texture, coût, demande des consommateurs) ?",
+        "pourquoi": "Identifier le frein principal permet de savoir où Givaudan peut aider.",
+        "information_recherchee": "Contraintes techniques",
+        "lien": "opp-5a"
+      },
+      {
+        "question": "Votre retour sur l'échantillon d'arôme fruits rouges du yaourt à boire est-il positif, et que faudrait-il ajuster ?",
+        "pourquoi": "Un retour sur l'échantillon a eu lieu le 08/10, mais son contenu n'est pas documenté ; le projet en cours conditionne la relation.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "proj-5b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Alternative végétale à un produit laitier »",
+      "Besoin végétal à qualifier avant toute proposition"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "générées par IA (Claude) avec prompt_fiche_client.md, à relire par l'équipe Data",
+      "source": "jeu de données Tech (clients.json, projects.json, opportunities.json, signals.json, clients-insights.json)"
+    }
+  },
+  {
+    "identite": {
+      "id": "6",
+      "name": "Alpinor Nutrition",
+      "sector": "Nutrition",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "Suisse",
+      "account_manager": "KAM E (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "28/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 3,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif avec trois projets dans le domaine de la nutrition.",
+      "important_projects": [
+        "Boisson nutritionnelle",
+        "Barre protéinée",
+        "Céréales infantiles"
+      ],
+      "expressed_needs": [
+        "Masquer l'amertume des protéines",
+        "Profils de goût adaptés à la nutrition"
+      ],
+      "recent_signals": [
+        "Retour technique récent sur l'amertume d'une boisson"
+      ],
+      "attention_points": [
+        "Contraintes techniques de la formulation à confirmer"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-28",
+        "event": "Retour technique sur l'amertume de la boisson nutritionnelle"
+      },
+      {
+        "date": "2026-10-12",
+        "event": "Point de suivi du projet de barre protéinée"
+      },
+      {
+        "date": "2026-09-02",
+        "event": "Lancement du projet de céréales infantiles"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-6a",
+        "client_id": "6",
+        "name": "Boisson nutritionnelle",
+        "description": "Masquage de goût pour une boisson nutritionnelle.",
+        "start_date": "2026-03-23",
+        "status": "actif"
+      },
+      {
+        "id": "proj-6b",
+        "client_id": "6",
+        "name": "Barre protéinée",
+        "description": "Profil chocolat pour une barre protéinée.",
+        "start_date": "2026-06-29",
+        "status": "actif"
+      },
+      {
+        "id": "proj-6c",
+        "client_id": "6",
+        "name": "Céréales infantiles",
+        "description": "Arôme vanille pour des céréales infantiles.",
+        "start_date": "2026-09-02",
+        "status": "actif"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-6a",
+        "client_id": "6",
+        "title": "Masquage d'amertume sur une boisson enrichie en protéines",
+        "description": "Un retour technique signale une amertume à corriger.",
+        "category": "Masquage de goût",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "moyenne",
+        "complexity": "elevee",
+        "next_action": "Confirmer le besoin et les contraintes techniques de la formulation.",
+        "signaux": [
+          {
+            "id": "sig-6a",
+            "opportunity_id": "opp-6a",
+            "description": "Retour technique sur l'amertume d'une boisson.",
+            "source_type": "projet",
+            "source_date": "2026-10-28",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-6b",
+        "client_id": "6",
+        "title": "Extension de la gamme de barres protéinées",
+        "description": "De nouveaux profils de goût ont été évoqués en suivi de projet.",
+        "category": "Extension de gamme",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "faible",
+        "next_action": "Évoquer de nouveaux profils de goût lors du prochain suivi du projet.",
+        "signaux": [
+          {
+            "id": "sig-6b",
+            "opportunity_id": "opp-6b",
+            "description": "Intérêt pour de nouveaux goûts exprimé en suivi de projet.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-10-12",
+            "confidence": "moyenne",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Quelles contraintes d'étiquetage devons-nous respecter pour masquer l'amertume de la boisson protéinée (arômes naturels uniquement, allergènes) ?",
+        "pourquoi": "Le besoin est confirmé sur une protéine de pois ; il manque les contraintes réglementaires de la formulation.",
+        "information_recherchee": "Contraintes techniques",
+        "lien": "opp-6a"
+      },
+      {
+        "question": "À quelle date souhaitez-vous disposer de la version reformulée de la boisson ?",
+        "pourquoi": "Aucun calendrier n'est connu pour cette opportunité à priorité haute.",
+        "information_recherchee": "Calendrier",
+        "lien": "opp-6a"
+      },
+      {
+        "question": "Quels nouveaux profils de goût envisagez-vous pour élargir votre gamme de barres protéinées ?",
+        "pourquoi": "L'intérêt pour de nouveaux goûts est une hypothèse issue d'un suivi de projet : la question le vérifie.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-6b"
+      }
+    ],
+    "a_confirmer": [
+      "Hypothèse à vérifier : Intérêt pour de nouveaux goûts exprimé en suivi de projet.",
+      "Contraintes techniques de la formulation à confirmer"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "générées par IA (Claude) avec prompt_fiche_client.md, à relire par l'équipe Data",
+      "source": "jeu de données Tech (clients.json, projects.json, opportunities.json, signals.json, clients-insights.json)"
+    }
+  },
+  {
+    "identite": {
+      "id": "7",
+      "name": "Safran & Sel Maroc",
+      "sector": "Plats préparés et bouillons",
+      "division": "Taste & Wellbeing",
+      "region": "Afrique et Moyen-Orient",
+      "country": "Maroc",
+      "account_manager": "KAM F (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "03/11/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif avec deux projets sur les bouillons et une demande récente sur la réduction du sel.",
+      "important_projects": [
+        "Bouillon de volaille",
+        "Mélange d'épices tajine"
+      ],
+      "expressed_needs": [
+        "Réduire le sel des bouillons sans perdre le goût",
+        "Profils d'épices adaptés au marché local"
+      ],
+      "recent_signals": [
+        "Demande d'étude sur un bouillon moins salé"
+      ],
+      "attention_points": [
+        "Niveau de réduction du sel non chiffré",
+        "Budget du projet épices à confirmer"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-11-03",
+        "event": "Demande d'étude sur un bouillon moins salé"
+      },
+      {
+        "date": "2026-09-20",
+        "event": "Rencontre sur un salon professionnel"
+      },
+      {
+        "date": "2026-07-01",
+        "event": "Lancement du projet de mélange d'épices"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-7a",
+        "client_id": "7",
+        "name": "Bouillon de volaille",
+        "description": "Exhausteur de goût naturel pour un bouillon de volaille.",
+        "status": "actif",
+        "start_date": "2026-04-14"
+      },
+      {
+        "id": "proj-7b",
+        "client_id": "7",
+        "name": "Mélange d'épices tajine",
+        "description": "Profil aromatique pour un mélange d'épices prêt à l'emploi.",
+        "status": "actif",
+        "start_date": "2026-07-01"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-7a",
+        "client_id": "7",
+        "title": "Bouillon à teneur réduite en sel",
+        "description": "Le client veut réduire le sel de sa gamme de bouillons.",
+        "category": "Réduction de sel",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "moyenne",
+        "next_action": "Obtenir l'objectif de réduction et les marchés visés.",
+        "signaux": [
+          {
+            "id": "sig-7a",
+            "opportunity_id": "opp-7a",
+            "description": "Demande d'étude sur un bouillon moins salé.",
+            "source_type": "demande_client",
+            "source_date": "2026-11-03",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-7b",
+        "client_id": "7",
+        "title": "Gamme d'épices pour la restauration",
+        "description": "La restauration pourrait être un nouveau débouché.",
+        "category": "Nouvelle gamme",
+        "status": "detectee",
+        "priority": "basse",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "faible",
+        "next_action": "Demander si la restauration fait partie des cibles.",
+        "signaux": [
+          {
+            "id": "sig-7b",
+            "opportunity_id": "opp-7b",
+            "description": "Intérêt possible pour la restauration évoqué en salon professionnel.",
+            "source_type": "veille_marche",
+            "source_date": "2026-09-20",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "De combien voulez-vous réduire le sel de vos bouillons, et sur quels produits d'abord ?",
+        "pourquoi": "La demande du 03/11 ne chiffre pas l'objectif de réduction.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-7a"
+      },
+      {
+        "question": "Comment jugerez-vous que le goût reste acceptable après la réduction ?",
+        "pourquoi": "Le critère de réussite fixe la difficulté technique du projet.",
+        "information_recherchee": "Critères de décision",
+        "lien": "opp-7a"
+      },
+      {
+        "question": "La restauration fait-elle partie de vos cibles pour les mélanges d'épices ?",
+        "pourquoi": "Cette piste vient d'un salon et n'est pas confirmée.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-7b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Bouillon à teneur réduite en sel »",
+      "Hypothèse à vérifier : Intérêt possible pour la restauration évoqué en salon professionnel.",
+      "Niveau de réduction du sel non chiffré",
+      "Budget du projet épices à confirmer"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "8",
+      "name": "Sakura Leaf Drinks",
+      "sector": "Boissons",
+      "division": "Taste & Wellbeing",
+      "region": "Asie-Pacifique",
+      "country": "Japon",
+      "account_manager": "KAM G (fictif)",
+      "relationship_status": "Client stratégique",
+      "last_updated": "29/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 3,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client stratégique sur les thés prêts à boire, qui prépare une gamme sans sucre.",
+      "important_projects": [
+        "Thé vert au yuzu",
+        "Thé noir pêche",
+        "Thé oolong premium"
+      ],
+      "expressed_needs": [
+        "Thés prêts à boire sans sucre ajouté",
+        "Notes florales naturelles"
+      ],
+      "recent_signals": [
+        "Annonce interne d'une gamme sans sucre",
+        "Retour positif sur un échantillon de thé au yuzu"
+      ],
+      "attention_points": [
+        "Calendrier de lancement de la gamme sans sucre inconnu"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-29",
+        "event": "Échange sur une future gamme sans sucre"
+      },
+      {
+        "date": "2026-10-02",
+        "event": "Retour positif sur l'échantillon de thé au yuzu"
+      },
+      {
+        "date": "2026-09-05",
+        "event": "Lancement du projet de thé oolong"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-8a",
+        "client_id": "8",
+        "name": "Thé vert au yuzu",
+        "description": "Arôme naturel de yuzu pour un thé vert prêt à boire.",
+        "status": "actif",
+        "start_date": "2026-03-10"
+      },
+      {
+        "id": "proj-8b",
+        "client_id": "8",
+        "name": "Thé noir pêche",
+        "description": "Profil pêche pour un thé noir en bouteille.",
+        "status": "actif",
+        "start_date": "2026-05-22"
+      },
+      {
+        "id": "proj-8c",
+        "client_id": "8",
+        "name": "Thé oolong premium",
+        "description": "Notes florales pour un oolong haut de gamme.",
+        "status": "actif",
+        "start_date": "2026-09-05"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-8a",
+        "client_id": "8",
+        "title": "Gamme de thés sans sucre",
+        "description": "Le client prépare une gamme de thés prêts à boire sans sucre.",
+        "category": "Réduction de sucre",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "moyenne",
+        "complexity": "elevee",
+        "next_action": "Confirmer le calendrier et le nombre de références.",
+        "signaux": [
+          {
+            "id": "sig-8a",
+            "opportunity_id": "opp-8a",
+            "description": "Le client a annoncé une gamme sans sucre lors du dernier échange.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-10-29",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-8b",
+        "client_id": "8",
+        "title": "Extension du thé au yuzu",
+        "description": "Le bon retour sur l'échantillon pourrait mener à d'autres formats.",
+        "category": "Extension de gamme",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "faible",
+        "next_action": "Proposer deux variantes du profil yuzu.",
+        "signaux": [
+          {
+            "id": "sig-8b",
+            "opportunity_id": "opp-8b",
+            "description": "Retour positif sur l'échantillon de thé au yuzu.",
+            "source_type": "projet",
+            "source_date": "2026-10-02",
+            "confidence": "moyenne",
+            "evidence_type": "fait"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Quand souhaitez-vous lancer votre gamme de thés sans sucre, et avec combien de références ?",
+        "pourquoi": "L'annonce du 29/10 ne donne ni date ni nombre de produits.",
+        "information_recherchee": "Calendrier",
+        "lien": "opp-8a"
+      },
+      {
+        "question": "Quels édulcorants ou quelles contraintes de formulation avez-vous déjà retenus ?",
+        "pourquoi": "Le masquage du goût dépend de l'édulcorant choisi.",
+        "information_recherchee": "Contraintes techniques",
+        "lien": "opp-8a"
+      },
+      {
+        "question": "Pour quels formats envisagez-vous de décliner le thé au yuzu ?",
+        "pourquoi": "Le retour sur l'échantillon est positif, mais la suite n'est pas définie.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-8b"
+      }
+    ],
+    "a_confirmer": [
+      "Calendrier de lancement de la gamme sans sucre inconnu"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "9",
+      "name": "Pampalinda Snacks",
+      "sector": "Snacks",
+      "division": "Taste & Wellbeing",
+      "region": "Amérique latine",
+      "country": "Argentine",
+      "account_manager": "KAM H (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "24/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif sur les chips et les biscuits apéritifs, intéressé par des saveurs régionales.",
+      "important_projects": [
+        "Chips saveur chimichurri",
+        "Biscuits apéritifs"
+      ],
+      "expressed_needs": [
+        "Saveurs régionales pour des chips",
+        "Assaisonnements sans exhausteur artificiel"
+      ],
+      "recent_signals": [
+        "Demande d'assaisonnements « clean label »"
+      ],
+      "attention_points": [
+        "Contraintes de prix de revient non connues"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-24",
+        "event": "Demande d'assaisonnements clean label"
+      },
+      {
+        "date": "2026-09-30",
+        "event": "Point projet sur les chips chimichurri"
+      },
+      {
+        "date": "2026-08-18",
+        "event": "Lancement du projet de biscuits apéritifs"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-9a",
+        "client_id": "9",
+        "name": "Chips saveur chimichurri",
+        "description": "Assaisonnement chimichurri pour une gamme de chips.",
+        "status": "actif",
+        "start_date": "2026-05-12"
+      },
+      {
+        "id": "proj-9b",
+        "client_id": "9",
+        "name": "Biscuits apéritifs",
+        "description": "Profil fromage pour des biscuits apéritifs.",
+        "status": "actif",
+        "start_date": "2026-08-18"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-9a",
+        "client_id": "9",
+        "title": "Assaisonnements clean label",
+        "description": "Le client veut des assaisonnements sans exhausteur artificiel.",
+        "category": "Naturalité",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "moyenne",
+        "next_action": "Obtenir la liste des ingrédients à exclure.",
+        "signaux": [
+          {
+            "id": "sig-9a",
+            "opportunity_id": "opp-9a",
+            "description": "Demande d'assaisonnements « clean label ».",
+            "source_type": "demande_client",
+            "source_date": "2026-10-24",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-9b",
+        "client_id": "9",
+        "title": "Saveurs régionales pour l'export",
+        "description": "Des saveurs régionales pourraient servir à l'export.",
+        "category": "Nouvelle saveur",
+        "status": "detectee",
+        "priority": "basse",
+        "estimated_potential": "faible",
+        "feasibility": "elevee",
+        "complexity": "faible",
+        "next_action": "Demander quels pays sont visés à l'export.",
+        "signaux": [
+          {
+            "id": "sig-9b",
+            "opportunity_id": "opp-9b",
+            "description": "Le client a évoqué l'export vers des pays voisins.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-09-30",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Quels ingrédients voulez-vous exclure de vos assaisonnements ?",
+        "pourquoi": "La demande « clean label » du 24/10 ne précise pas la liste.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-9a"
+      },
+      {
+        "question": "Quel prix de revient maximal visez-vous pour ces assaisonnements ?",
+        "pourquoi": "Le prix de revient est absent des données.",
+        "information_recherchee": "Contraintes budgétaires",
+        "lien": "opp-9a"
+      },
+      {
+        "question": "Vers quels pays pensez-vous exporter, et avec quelles saveurs ?",
+        "pourquoi": "L'export a été évoqué, sans pays ni calendrier.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-9b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Assaisonnements clean label »",
+      "Hypothèse à vérifier : Le client a évoqué l'export vers des pays voisins.",
+      "Contraintes de prix de revient non connues"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "10",
+      "name": "Verdeviva Nutrição",
+      "sector": "Compléments nutritionnels",
+      "division": "Taste & Wellbeing",
+      "region": "Amérique latine",
+      "country": "Brésil",
+      "account_manager": "KAM I (fictif)",
+      "relationship_status": "Prospect",
+      "last_updated": "06/11/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 0,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Prospect sur les boissons protéinées, premier contact établi lors d'un salon.",
+      "important_projects": [],
+      "expressed_needs": [
+        "Masquer l'amertume des protéines végétales"
+      ],
+      "recent_signals": [
+        "Premier échange sur une poudre protéinée végétale"
+      ],
+      "attention_points": [
+        "Aucun projet en cours",
+        "Décideur côté client inconnu"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-11-06",
+        "event": "Premier échange après le salon"
+      },
+      {
+        "date": "2026-10-15",
+        "event": "Rencontre sur un salon nutrition"
+      }
+    ],
+    "projets": [],
+    "opportunites": [
+      {
+        "id": "opp-10a",
+        "client_id": "10",
+        "title": "Poudre protéinée végétale",
+        "description": "Le prospect veut masquer l'amertume d'une poudre de protéine de pois.",
+        "category": "Masquage de goût",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "moyenne",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Identifier le décideur et le volume visé.",
+        "signaux": [
+          {
+            "id": "sig-10a",
+            "opportunity_id": "opp-10a",
+            "description": "Premier échange sur une poudre protéinée végétale.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-11-06",
+            "confidence": "moyenne",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-10b",
+        "client_id": "10",
+        "title": "Boisson prête à boire enrichie",
+        "description": "Une boisson prête à boire pourrait suivre la poudre.",
+        "category": "Nouvelle gamme",
+        "status": "detectee",
+        "priority": "basse",
+        "estimated_potential": "moyenne",
+        "feasibility": "moyenne",
+        "complexity": "moyenne",
+        "next_action": "Vérifier l'intérêt lors du prochain échange.",
+        "signaux": [
+          {
+            "id": "sig-10b",
+            "opportunity_id": "opp-10b",
+            "description": "Les boissons protéinées prêtes à boire progressent au Brésil selon la veille.",
+            "source_type": "veille_marche",
+            "source_date": "2026-08-15",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Qui décidera du choix du fournisseur d'arômes pour cette poudre ?",
+        "pourquoi": "Le décideur côté client n'est pas connu.",
+        "information_recherchee": "Critères de décision",
+        "lien": "opp-10a"
+      },
+      {
+        "question": "Quelles protéines utilisez-vous, et à quelle dose par portion ?",
+        "pourquoi": "L'amertume dépend du type et de la dose de protéine.",
+        "information_recherchee": "Contraintes techniques",
+        "lien": "opp-10a"
+      },
+      {
+        "question": "Une boisson prête à boire fait-elle partie de vos projets ?",
+        "pourquoi": "Cette piste vient seulement de la veille de marché.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-10b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Poudre protéinée végétale »",
+      "Hypothèse à vérifier : Les boissons protéinées prêtes à boire progressent au Brésil selon la veille.",
+      "Aucun projet en cours",
+      "Décideur côté client inconnu"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "11",
+      "name": "Cukiernia Mazowia",
+      "sector": "Confiserie et biscuits",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "Pologne",
+      "account_manager": "KAM J (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "21/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif en confiserie, préoccupé par l'origine de son cacao.",
+      "important_projects": [
+        "Biscuit fourré chocolat",
+        "Bonbons aux fruits"
+      ],
+      "expressed_needs": [
+        "Arômes chocolat avec moins de cacao",
+        "Traçabilité des ingrédients"
+      ],
+      "recent_signals": [
+        "Question sur l'origine du cacao et la réglementation européenne"
+      ],
+      "attention_points": [
+        "Part de cacao à remplacer non connue"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-21",
+        "event": "Question sur l'origine du cacao"
+      },
+      {
+        "date": "2026-09-12",
+        "event": "Point projet sur les bonbons aux fruits"
+      },
+      {
+        "date": "2026-06-03",
+        "event": "Lancement du projet de bonbons aux fruits"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-11a",
+        "client_id": "11",
+        "name": "Biscuit fourré chocolat",
+        "description": "Arôme chocolat pour la crème d'un biscuit fourré.",
+        "status": "actif",
+        "start_date": "2026-02-16"
+      },
+      {
+        "id": "proj-11b",
+        "client_id": "11",
+        "name": "Bonbons aux fruits",
+        "description": "Arômes fruits rouges pour des bonbons gélifiés.",
+        "status": "actif",
+        "start_date": "2026-06-03"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-11a",
+        "client_id": "11",
+        "title": "Réduire la part de cacao",
+        "description": "Le client cherche à réduire sa dépendance au cacao.",
+        "category": "Approvisionnement",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Chiffrer la part de cacao à remplacer.",
+        "signaux": [
+          {
+            "id": "sig-11a",
+            "opportunity_id": "opp-11a",
+            "description": "Règlement (UE) 2023/1115 (déforestation) : obligations pour le cacao à partir du 30/12/2026 pour les grandes entreprises (source publique).",
+            "source_type": "veille_marche",
+            "source_date": "2026-01-20",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-11b",
+        "client_id": "11",
+        "title": "Bonbons sans colorant artificiel",
+        "description": "Le client pourrait revoir les colorants de ses bonbons.",
+        "category": "Naturalité",
+        "status": "detectee",
+        "priority": "basse",
+        "estimated_potential": "faible",
+        "feasibility": "moyenne",
+        "complexity": "faible",
+        "next_action": "Demander si les colorants sont un sujet.",
+        "signaux": [
+          {
+            "id": "sig-11b",
+            "opportunity_id": "opp-11b",
+            "description": "Le client a mentionné des retours de distributeurs sur les colorants.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-09-12",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Quelle part du cacao de votre biscuit fourré souhaitez-vous remplacer ?",
+        "pourquoi": "La question du 21/10 ne chiffre pas l'objectif.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-11a"
+      },
+      {
+        "question": "Comment vous préparez-vous aux nouvelles règles sur l'origine du cacao ?",
+        "pourquoi": "Le règlement européen s'applique fin 2026 et peut accélérer le projet.",
+        "information_recherchee": "Calendrier",
+        "lien": "opp-11a"
+      },
+      {
+        "question": "Les colorants de vos bonbons posent-ils un problème à vos distributeurs ?",
+        "pourquoi": "Ce point n'a été évoqué qu'une fois, sans détail.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-11b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Réduire la part de cacao »",
+      "Hypothèse à vérifier : Le client a mentionné des retours de distributeurs sur les colorants.",
+      "Part de cacao à remplacer non connue"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "12",
+      "name": "Ganga Green Foods",
+      "sector": "Alternatives végétales",
+      "division": "Taste & Wellbeing",
+      "region": "Asie-Pacifique",
+      "country": "Inde",
+      "account_manager": "KAM F (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "27/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif sur les alternatives végétales à la viande, en forte croissance.",
+      "important_projects": [
+        "Nuggets végétaux",
+        "Burger végétal épicé"
+      ],
+      "expressed_needs": [
+        "Goût « grillé » pour des produits végétaux",
+        "Masquer le goût de légumineuse"
+      ],
+      "recent_signals": [
+        "Retour mitigé sur un échantillon de nuggets végétaux"
+      ],
+      "attention_points": [
+        "Raisons du retour mitigé à comprendre"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-27",
+        "event": "Retour mitigé sur l'échantillon de nuggets"
+      },
+      {
+        "date": "2026-09-18",
+        "event": "Point commercial trimestriel"
+      },
+      {
+        "date": "2026-08-25",
+        "event": "Lancement du projet de burger épicé"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-12a",
+        "client_id": "12",
+        "name": "Nuggets végétaux",
+        "description": "Profil grillé pour des nuggets à base de pois chiche.",
+        "status": "actif",
+        "start_date": "2026-04-08"
+      },
+      {
+        "id": "proj-12b",
+        "client_id": "12",
+        "name": "Burger végétal épicé",
+        "description": "Arôme épicé pour un burger végétal.",
+        "status": "actif",
+        "start_date": "2026-08-25"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-12a",
+        "client_id": "12",
+        "title": "Masquer le goût de légumineuse",
+        "description": "Le goût de pois chiche reste trop présent selon le client.",
+        "category": "Masquage de goût",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "moyenne",
+        "complexity": "elevee",
+        "next_action": "Comprendre ce qui a déplu dans l'échantillon.",
+        "signaux": [
+          {
+            "id": "sig-12a",
+            "opportunity_id": "opp-12a",
+            "description": "Retour mitigé sur l'échantillon de nuggets végétaux.",
+            "source_type": "projet",
+            "source_date": "2026-10-27",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-12b",
+        "client_id": "12",
+        "title": "Gamme pour la restauration rapide",
+        "description": "Le client pourrait fournir des chaînes de restauration rapide.",
+        "category": "Nouveau marché",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "moyenne",
+        "next_action": "Vérifier l'existence d'un appel d'offres.",
+        "signaux": [
+          {
+            "id": "sig-12b",
+            "opportunity_id": "opp-12b",
+            "description": "Rumeur d'un appel d'offres d'une chaîne de restauration rapide.",
+            "source_type": "veille_marche",
+            "source_date": "2026-09-18",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Qu'est-ce qui vous a déplu dans le dernier échantillon de nuggets ?",
+        "pourquoi": "Le retour du 27/10 est mitigé, sans détail.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-12a"
+      },
+      {
+        "question": "Comment testez-vous le goût de vos produits avant de valider un arôme ?",
+        "pourquoi": "La méthode de validation conditionne les prochains essais.",
+        "information_recherchee": "Critères de décision",
+        "lien": "opp-12a"
+      },
+      {
+        "question": "Travaillez-vous sur un projet pour la restauration rapide ?",
+        "pourquoi": "Cette piste vient d'une rumeur de marché.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-12b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Gamme pour la restauration rapide »",
+      "Hypothèse à vérifier : Rumeur d'un appel d'offres d'une chaîne de restauration rapide.",
+      "Raisons du retour mitigé à comprendre"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "13",
+      "name": "Kaveri Dairy Foods",
+      "sector": "Produits laitiers",
+      "division": "Taste & Wellbeing",
+      "region": "Asie-Pacifique",
+      "country": "Inde",
+      "account_manager": "KAM G (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "18/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif sur les boissons lactées aromatisées et les desserts.",
+      "important_projects": [
+        "Lassi à la mangue",
+        "Dessert à la cardamome"
+      ],
+      "expressed_needs": [
+        "Arômes de fruits locaux (mangue, cardamome)",
+        "Stabilité du goût à température ambiante"
+      ],
+      "recent_signals": [
+        "Problème de goût après stockage sur une boisson à la mangue"
+      ],
+      "attention_points": [
+        "Conditions de stockage exactes inconnues"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-18",
+        "event": "Signalement d'un problème de goût après stockage"
+      },
+      {
+        "date": "2026-07-14",
+        "event": "Lancement du projet de dessert à la cardamome"
+      },
+      {
+        "date": "2026-03-30",
+        "event": "Lancement du projet de lassi"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-13a",
+        "client_id": "13",
+        "name": "Lassi à la mangue",
+        "description": "Arôme mangue pour une boisson lactée.",
+        "status": "actif",
+        "start_date": "2026-03-30"
+      },
+      {
+        "id": "proj-13b",
+        "client_id": "13",
+        "name": "Dessert à la cardamome",
+        "description": "Profil cardamome pour un dessert lacté.",
+        "status": "actif",
+        "start_date": "2026-07-14"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-13a",
+        "client_id": "13",
+        "title": "Stabilité du goût de la boisson mangue",
+        "description": "Le goût de mangue faiblit après quelques semaines.",
+        "category": "Stabilité",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "moyenne",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Obtenir les conditions de stockage et la durée de vie visée.",
+        "signaux": [
+          {
+            "id": "sig-13a",
+            "opportunity_id": "opp-13a",
+            "description": "Problème de goût signalé après stockage.",
+            "source_type": "demande_client",
+            "source_date": "2026-10-18",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-13b",
+        "client_id": "13",
+        "title": "Gamme de boissons lactées festives",
+        "description": "Des saveurs festives pourraient intéresser le client.",
+        "category": "Nouvelle saveur",
+        "status": "detectee",
+        "priority": "basse",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "faible",
+        "next_action": "Présenter des idées de saveurs au prochain point.",
+        "signaux": [
+          {
+            "id": "sig-13b",
+            "opportunity_id": "opp-13b",
+            "description": "Les éditions festives sont fréquentes sur ce marché selon la veille.",
+            "source_type": "veille_marche",
+            "source_date": "2026-08-30",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Dans quelles conditions et combien de temps la boisson est-elle stockée ?",
+        "pourquoi": "Le problème du 18/10 dépend de la température et de la durée.",
+        "information_recherchee": "Contraintes techniques",
+        "lien": "opp-13a"
+      },
+      {
+        "question": "Quelle durée de conservation votre boisson doit-elle atteindre ?",
+        "pourquoi": "La durée visée n'apparaît pas dans les données.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-13a"
+      },
+      {
+        "question": "Prévoyez-vous des éditions limitées pour les fêtes ?",
+        "pourquoi": "Cette idée vient de la veille, pas du client.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-13b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Stabilité du goût de la boisson mangue »",
+      "Hypothèse à vérifier : Les éditions festives sont fréquentes sur ce marché selon la veille.",
+      "Conditions de stockage exactes inconnues"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "14",
+      "name": "Maison Orvane",
+      "sector": "Parfumerie fine",
+      "division": "Fragrance & Beauty",
+      "region": "Europe",
+      "country": "France",
+      "account_manager": "KAM H (fictif)",
+      "relationship_status": "Client stratégique",
+      "last_updated": "04/11/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client stratégique en parfumerie fine, qui prépare un lancement pour l'automne 2027.",
+      "important_projects": [
+        "Eau de parfum boisée",
+        "Bougie parfumée"
+      ],
+      "expressed_needs": [
+        "Parfum boisé ambré pour un lancement 2027",
+        "Ingrédients d'origine naturelle tracés"
+      ],
+      "recent_signals": [
+        "Brief préliminaire pour un parfum féminin"
+      ],
+      "attention_points": [
+        "Budget du brief non communiqué",
+        "Nombre de concurrents consultés inconnu"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-11-04",
+        "event": "Réception d'un brief préliminaire"
+      },
+      {
+        "date": "2026-09-15",
+        "event": "Lancement de l'eau de parfum boisée"
+      },
+      {
+        "date": "2026-05-06",
+        "event": "Lancement du projet de bougie"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-14a",
+        "client_id": "14",
+        "name": "Eau de parfum boisée",
+        "description": "Création d'une eau de parfum boisée ambrée.",
+        "status": "actif",
+        "start_date": "2026-09-15"
+      },
+      {
+        "id": "proj-14b",
+        "client_id": "14",
+        "name": "Bougie parfumée",
+        "description": "Déclinaison du parfum signature en bougie.",
+        "status": "actif",
+        "start_date": "2026-05-06"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-14a",
+        "client_id": "14",
+        "title": "Lancement d'un parfum féminin 2027",
+        "description": "Le client prépare un parfum féminin pour l'automne 2027.",
+        "category": "Création",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "elevee",
+        "complexity": "elevee",
+        "next_action": "Obtenir le budget et la date du choix final.",
+        "signaux": [
+          {
+            "id": "sig-14a",
+            "opportunity_id": "opp-14a",
+            "description": "Brief préliminaire reçu pour un parfum féminin.",
+            "source_type": "demande_client",
+            "source_date": "2026-11-04",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-14b",
+        "client_id": "14",
+        "title": "Mise à jour des étiquettes allergènes",
+        "description": "Les produits existants devront déclarer plus d'allergènes.",
+        "category": "Réglementation",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "moyenne",
+        "next_action": "Proposer un point sur les formules concernées.",
+        "signaux": [
+          {
+            "id": "sig-14b",
+            "opportunity_id": "opp-14b",
+            "description": "Règlement (UE) 2023/1545 : étiquetage de plus de 80 allergènes de parfum, obligatoire pour les nouveaux produits depuis le 31/07/2026 (source publique).",
+            "source_type": "veille_marche",
+            "source_date": "2026-07-31",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Quel budget et quelle date de décision prévoyez-vous pour ce parfum ?",
+        "pourquoi": "Le brief du 04/11 ne donne ni budget ni date de choix.",
+        "information_recherchee": "Contraintes budgétaires",
+        "lien": "opp-14a"
+      },
+      {
+        "question": "Combien de maisons de parfum consultez-vous pour ce brief ?",
+        "pourquoi": "Le nombre de concurrents change nos chances et l'effort à fournir.",
+        "information_recherchee": "Critères de décision",
+        "lien": "opp-14a"
+      },
+      {
+        "question": "Avez-vous déjà listé les produits dont l'étiquette doit changer pour les allergènes ?",
+        "pourquoi": "La règle européenne concerne aussi les produits déjà en rayon d'ici 2028.",
+        "information_recherchee": "Calendrier",
+        "lien": "opp-14b"
+      }
+    ],
+    "a_confirmer": [
+      "Budget du brief non communiqué",
+      "Nombre de concurrents consultés inconnu"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "15",
+      "name": "Lumea Skin",
+      "sector": "Soins de la peau",
+      "division": "Fragrance & Beauty",
+      "region": "Asie-Pacifique",
+      "country": "Corée du Sud",
+      "account_manager": "KAM I (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "30/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif sur les soins du visage, qui veut des parfums très légers.",
+      "important_projects": [
+        "Sérum hydratant",
+        "Crème de nuit"
+      ],
+      "expressed_needs": [
+        "Parfums légers pour peaux sensibles",
+        "Actifs cosmétiques d'origine naturelle"
+      ],
+      "recent_signals": [
+        "Demande de parfum à très faible teneur en allergènes"
+      ],
+      "attention_points": [
+        "Seuils d'allergènes visés non précisés"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-30",
+        "event": "Demande de parfum à faible teneur en allergènes"
+      },
+      {
+        "date": "2026-08-11",
+        "event": "Lancement du projet de crème de nuit"
+      },
+      {
+        "date": "2026-04-20",
+        "event": "Lancement du projet de sérum"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-15a",
+        "client_id": "15",
+        "name": "Sérum hydratant",
+        "description": "Parfum léger pour un sérum visage.",
+        "status": "actif",
+        "start_date": "2026-04-20"
+      },
+      {
+        "id": "proj-15b",
+        "client_id": "15",
+        "name": "Crème de nuit",
+        "description": "Parfum floral discret pour une crème de nuit.",
+        "status": "actif",
+        "start_date": "2026-08-11"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-15a",
+        "client_id": "15",
+        "title": "Parfums pour peaux sensibles",
+        "description": "Le client veut des parfums avec très peu d'allergènes.",
+        "category": "Réglementation",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Obtenir les seuils visés et les marchés de vente.",
+        "signaux": [
+          {
+            "id": "sig-15a",
+            "opportunity_id": "opp-15a",
+            "description": "Demande de parfum à très faible teneur en allergènes.",
+            "source_type": "demande_client",
+            "source_date": "2026-10-30",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-15b",
+        "client_id": "15",
+        "title": "Actif apaisant d'origine naturelle",
+        "description": "Un actif cosmétique pourrait compléter l'offre parfum.",
+        "category": "Actif cosmétique",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "moyenne",
+        "complexity": "moyenne",
+        "next_action": "Présenter un actif apaisant au prochain rendez-vous.",
+        "signaux": [
+          {
+            "id": "sig-15b",
+            "opportunity_id": "opp-15b",
+            "description": "Intérêt pour les actifs apaisants observé chez les marques coréennes.",
+            "source_type": "veille_marche",
+            "source_date": "2026-09-08",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Quels seuils d'allergènes visez-vous, et pour quels pays de vente ?",
+        "pourquoi": "La demande du 30/10 ne précise ni seuils ni marchés.",
+        "information_recherchee": "Contraintes techniques",
+        "lien": "opp-15a"
+      },
+      {
+        "question": "Vos produits seront-ils vendus en Europe, où l'étiquetage des allergènes a changé ?",
+        "pourquoi": "La règle européenne de 2026 change la formulation possible.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-15a"
+      },
+      {
+        "question": "Un actif apaisant d'origine naturelle vous intéresserait-il pour vos soins ?",
+        "pourquoi": "Cette piste vient de la veille, pas du client.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-15b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Parfums pour peaux sensibles »",
+      "Hypothèse à vérifier : Intérêt pour les actifs apaisants observé chez les marques coréennes.",
+      "Seuils d'allergènes visés non précisés"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "16",
+      "name": "Clarisol Haushalt",
+      "sector": "Entretien de la maison",
+      "division": "Fragrance & Beauty",
+      "region": "Europe",
+      "country": "Allemagne",
+      "account_manager": "KAM J (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "22/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif sur les nettoyants ménagers, qui revoit ses formules pour l'environnement.",
+      "important_projects": [
+        "Nettoyant multi-usages",
+        "Désodorisant d'intérieur"
+      ],
+      "expressed_needs": [
+        "Parfums longue durée sans microplastiques",
+        "Formules plus respectueuses de l'environnement"
+      ],
+      "recent_signals": [
+        "Question sur la restriction européenne des microplastiques"
+      ],
+      "attention_points": [
+        "Liste des produits concernés non communiquée"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-22",
+        "event": "Question sur la restriction des microplastiques"
+      },
+      {
+        "date": "2026-06-29",
+        "event": "Lancement du projet de désodorisant"
+      },
+      {
+        "date": "2026-03-02",
+        "event": "Lancement du projet de nettoyant"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-16a",
+        "client_id": "16",
+        "name": "Nettoyant multi-usages",
+        "description": "Parfum citron frais pour un nettoyant multi-usages.",
+        "status": "actif",
+        "start_date": "2026-03-02"
+      },
+      {
+        "id": "proj-16b",
+        "client_id": "16",
+        "name": "Désodorisant d'intérieur",
+        "description": "Parfum lavande pour un désodorisant.",
+        "status": "actif",
+        "start_date": "2026-06-29"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-16a",
+        "client_id": "16",
+        "title": "Parfums sans microplastiques",
+        "description": "Le client doit adapter ses parfums encapsulés.",
+        "category": "Réglementation",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Obtenir la liste des produits concernés.",
+        "signaux": [
+          {
+            "id": "sig-16a",
+            "opportunity_id": "opp-16a",
+            "description": "Règlement (UE) 2023/2055 : restriction des microplastiques ajoutés, avec des périodes de transition pour les détergents et les parfums encapsulés (source publique).",
+            "source_type": "veille_marche",
+            "source_date": "2023-10-17",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-16b",
+        "client_id": "16",
+        "title": "Gamme écologique",
+        "description": "Le client pourrait lancer une gamme écologique.",
+        "category": "Nouvelle gamme",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "moyenne",
+        "next_action": "Demander si une gamme écologique est prévue.",
+        "signaux": [
+          {
+            "id": "sig-16b",
+            "opportunity_id": "opp-16b",
+            "description": "Le client a évoqué un projet de gamme écologique.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-10-22",
+            "confidence": "moyenne",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Quels produits de votre gamme utilisent aujourd'hui des parfums encapsulés ?",
+        "pourquoi": "Le client n'a pas encore listé les produits concernés.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-16a"
+      },
+      {
+        "question": "À quelle date voulez-vous que les nouvelles formules soient prêtes ?",
+        "pourquoi": "Les périodes de transition européennes fixent un délai à ne pas dépasser.",
+        "information_recherchee": "Calendrier",
+        "lien": "opp-16a"
+      },
+      {
+        "question": "Prévoyez-vous une gamme écologique, et avec quels engagements ?",
+        "pourquoi": "Le projet a été évoqué le 22/10 sans détail.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-16b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Parfums sans microplastiques »",
+      "Hypothèse à vérifier : Le client a évoqué un projet de gamme écologique.",
+      "Liste des produits concernés non communiquée"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "17",
+      "name": "Brisa Cuidado Personal",
+      "sector": "Hygiène et soins capillaires",
+      "division": "Fragrance & Beauty",
+      "region": "Amérique latine",
+      "country": "Mexique",
+      "account_manager": "KAM F (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "16/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif sur les shampoings et gels douche, avec une gamme jeune à relancer.",
+      "important_projects": [
+        "Shampoing à la noix de coco",
+        "Gel douche agrumes"
+      ],
+      "expressed_needs": [
+        "Parfums fruités pour un public jeune",
+        "Prix de parfum maîtrisé"
+      ],
+      "recent_signals": [
+        "Baisse des ventes d'une gamme de gels douche"
+      ],
+      "attention_points": [
+        "Causes de la baisse des ventes non identifiées"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-16",
+        "event": "Point sur la baisse des ventes des gels douche"
+      },
+      {
+        "date": "2026-07-20",
+        "event": "Lancement du projet de gel douche"
+      },
+      {
+        "date": "2026-02-09",
+        "event": "Lancement du projet de shampoing"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-17a",
+        "client_id": "17",
+        "name": "Shampoing à la noix de coco",
+        "description": "Parfum noix de coco pour un shampoing.",
+        "status": "actif",
+        "start_date": "2026-02-09"
+      },
+      {
+        "id": "proj-17b",
+        "client_id": "17",
+        "name": "Gel douche agrumes",
+        "description": "Parfum agrumes pour un gel douche.",
+        "status": "actif",
+        "start_date": "2026-07-20"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-17a",
+        "client_id": "17",
+        "title": "Relance de la gamme de gels douche",
+        "description": "Le client veut relancer une gamme en baisse.",
+        "category": "Rénovation",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "moyenne",
+        "next_action": "Comprendre les causes de la baisse des ventes.",
+        "signaux": [
+          {
+            "id": "sig-17a",
+            "opportunity_id": "opp-17a",
+            "description": "Baisse des ventes de la gamme de gels douche signalée par le client.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-10-16",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-17b",
+        "client_id": "17",
+        "title": "Parfums pour une gamme jeune",
+        "description": "Le client cible un public plus jeune.",
+        "category": "Nouvelle gamme",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "faible",
+        "next_action": "Proposer trois pistes de parfums fruités.",
+        "signaux": [
+          {
+            "id": "sig-17b",
+            "opportunity_id": "opp-17b",
+            "description": "Les parfums gourmands et fruités plaisent aux jeunes consommateurs selon la veille.",
+            "source_type": "veille_marche",
+            "source_date": "2026-08-05",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Selon vous, pourquoi les ventes de vos gels douche baissent-elles ?",
+        "pourquoi": "La cause de la baisse signalée le 16/10 n'est pas connue.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-17a"
+      },
+      {
+        "question": "Quel coût maximal par kilo de parfum pouvez-vous accepter ?",
+        "pourquoi": "Le prix est une contrainte forte, mais il n'est pas chiffré.",
+        "information_recherchee": "Contraintes budgétaires",
+        "lien": "opp-17a"
+      },
+      {
+        "question": "Quel âge a le public que vous voulez attirer ?",
+        "pourquoi": "La cible « jeune » n'est pas définie précisément.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-17b"
+      }
+    ],
+    "a_confirmer": [
+      "Hypothèse à vérifier : Les parfums gourmands et fruités plaisent aux jeunes consommateurs selon la veille.",
+      "Causes de la baisse des ventes non identifiées"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "18",
+      "name": "Dentiva Oral Care",
+      "sector": "Hygiène bucco-dentaire",
+      "division": "Fragrance & Beauty",
+      "region": "Europe",
+      "country": "Italie",
+      "account_manager": "KAM G (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "02/11/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif sur les dentifrices, qui teste des saveurs moins mentholées.",
+      "important_projects": [
+        "Dentifrice blancheur",
+        "Bain de bouche"
+      ],
+      "expressed_needs": [
+        "Saveurs douces pour enfants",
+        "Fraîcheur sans menthe forte"
+      ],
+      "recent_signals": [
+        "Demande de saveurs pour un dentifrice enfant"
+      ],
+      "attention_points": [
+        "Âge de la cible enfant non précisé"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-11-02",
+        "event": "Demande de saveurs pour un dentifrice enfant"
+      },
+      {
+        "date": "2026-08-04",
+        "event": "Lancement du projet de bain de bouche"
+      },
+      {
+        "date": "2026-06-15",
+        "event": "Retour de consommateurs sur la menthe"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-18a",
+        "client_id": "18",
+        "name": "Dentifrice blancheur",
+        "description": "Arôme menthe douce pour un dentifrice blancheur.",
+        "status": "actif",
+        "start_date": "2026-04-27"
+      },
+      {
+        "id": "proj-18b",
+        "client_id": "18",
+        "name": "Bain de bouche",
+        "description": "Arôme menthe et eucalyptus pour un bain de bouche.",
+        "status": "actif",
+        "start_date": "2026-08-04"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-18a",
+        "client_id": "18",
+        "title": "Dentifrice pour enfants",
+        "description": "Le client veut une saveur douce pour enfants.",
+        "category": "Nouvelle gamme",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "moyenne",
+        "next_action": "Préciser l'âge de la cible et les saveurs exclues.",
+        "signaux": [
+          {
+            "id": "sig-18a",
+            "opportunity_id": "opp-18a",
+            "description": "Demande de saveurs pour un dentifrice enfant.",
+            "source_type": "demande_client",
+            "source_date": "2026-11-02",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-18b",
+        "client_id": "18",
+        "title": "Fraîcheur sans menthe",
+        "description": "Une fraîcheur sans menthe pourrait plaire aux adultes.",
+        "category": "Nouvelle saveur",
+        "status": "detectee",
+        "priority": "basse",
+        "estimated_potential": "faible",
+        "feasibility": "moyenne",
+        "complexity": "moyenne",
+        "next_action": "Faire goûter deux pistes sans menthe.",
+        "signaux": [
+          {
+            "id": "sig-18b",
+            "opportunity_id": "opp-18b",
+            "description": "Le client a évoqué des plaintes sur la menthe trop forte.",
+            "source_type": "historique",
+            "source_date": "2026-06-15",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Pour quel âge d'enfants concevez-vous ce dentifrice ?",
+        "pourquoi": "La demande du 02/11 ne précise pas la tranche d'âge.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-18a"
+      },
+      {
+        "question": "Quelles saveurs ou quels ingrédients voulez-vous exclure pour les enfants ?",
+        "pourquoi": "Les exclusions changent fortement les pistes possibles.",
+        "information_recherchee": "Contraintes techniques",
+        "lien": "opp-18a"
+      },
+      {
+        "question": "Vos consommateurs adultes trouvent-ils encore la menthe trop forte ?",
+        "pourquoi": "Ce retour date de juin et n'a pas été confirmé.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-18b"
+      }
+    ],
+    "a_confirmer": [
+      "Hypothèse à vérifier : Le client a évoqué des plaintes sur la menthe trop forte.",
+      "Âge de la cible enfant non précisé"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "19",
+      "name": "Dar Al Oud Parfums",
+      "sector": "Parfumerie fine",
+      "division": "Fragrance & Beauty",
+      "region": "Afrique et Moyen-Orient",
+      "country": "Émirats arabes unis",
+      "account_manager": "KAM H (fictif)",
+      "relationship_status": "Prospect",
+      "last_updated": "26/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 0,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Prospect en parfumerie orientale, rencontré lors d'un salon à Dubaï.",
+      "important_projects": [],
+      "expressed_needs": [
+        "Notes oud et rose de grande qualité",
+        "Collection en édition limitée"
+      ],
+      "recent_signals": [
+        "Intérêt pour une collection en édition limitée"
+      ],
+      "attention_points": [
+        "Aucun projet en cours",
+        "Volumes et budget inconnus"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-26",
+        "event": "Échange après le salon de Dubaï"
+      },
+      {
+        "date": "2026-10-12",
+        "event": "Rencontre sur un salon de parfumerie"
+      }
+    ],
+    "projets": [],
+    "opportunites": [
+      {
+        "id": "opp-19a",
+        "client_id": "19",
+        "title": "Collection oud en édition limitée",
+        "description": "Le prospect prépare une collection en édition limitée.",
+        "category": "Création",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Obtenir le nombre de parfums et la date de sortie.",
+        "signaux": [
+          {
+            "id": "sig-19a",
+            "opportunity_id": "opp-19a",
+            "description": "Intérêt exprimé pour une collection en édition limitée.",
+            "source_type": "compte_rendu",
+            "source_date": "2026-10-26",
+            "confidence": "moyenne",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-19b",
+        "client_id": "19",
+        "title": "Parfums pour la maison",
+        "description": "Le prospect pourrait se diversifier vers les parfums d'intérieur.",
+        "category": "Diversification",
+        "status": "detectee",
+        "priority": "basse",
+        "estimated_potential": "moyenne",
+        "feasibility": "elevee",
+        "complexity": "faible",
+        "next_action": "Demander si les parfums d'intérieur l'intéressent.",
+        "signaux": [
+          {
+            "id": "sig-19b",
+            "opportunity_id": "opp-19b",
+            "description": "Les parfums d'intérieur se développent dans la région selon la veille.",
+            "source_type": "veille_marche",
+            "source_date": "2026-09-10",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Combien de parfums comptera la collection, et pour quelle date de sortie ?",
+        "pourquoi": "L'échange du 26/10 ne donne ni nombre ni date.",
+        "information_recherchee": "Calendrier",
+        "lien": "opp-19a"
+      },
+      {
+        "question": "Quel budget prévoyez-vous pour la création de cette collection ?",
+        "pourquoi": "Les volumes et le budget sont inconnus.",
+        "information_recherchee": "Contraintes budgétaires",
+        "lien": "opp-19a"
+      },
+      {
+        "question": "Les parfums d'intérieur font-ils partie de vos projets ?",
+        "pourquoi": "Cette piste vient seulement de la veille de marché.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-19b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Collection oud en édition limitée »",
+      "Hypothèse à vérifier : Les parfums d'intérieur se développent dans la région selon la veille.",
+      "Aucun projet en cours",
+      "Volumes et budget inconnus"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  },
+  {
+    "identite": {
+      "id": "20",
+      "name": "FreshFold Laundry",
+      "sector": "Soin du linge",
+      "division": "Fragrance & Beauty",
+      "region": "Europe",
+      "country": "Royaume-Uni",
+      "account_manager": "KAM I (fictif)",
+      "relationship_status": "Actif",
+      "last_updated": "19/10/2026"
+    },
+    "indicateurs": {
+      "projets_actifs": 2,
+      "opportunites_detectees": 2,
+      "opportunites_a_qualifier": 1
+    },
+    "synthese": {
+      "situation": "Client actif sur les lessives et adoucissants, qui veut des parfums plus durables.",
+      "important_projects": [
+        "Adoucissant fleur de coton",
+        "Lessive concentrée"
+      ],
+      "expressed_needs": [
+        "Parfum qui dure sur le linge sec",
+        "Lessive concentrée"
+      ],
+      "recent_signals": [
+        "Plainte de consommateurs sur un parfum qui ne tient pas"
+      ],
+      "attention_points": [
+        "Méthode de mesure de la tenue non connue"
+      ]
+    },
+    "historique": [
+      {
+        "date": "2026-10-19",
+        "event": "Remontée d'une plainte sur la tenue du parfum"
+      },
+      {
+        "date": "2026-06-08",
+        "event": "Lancement du projet de lessive concentrée"
+      },
+      {
+        "date": "2026-01-26",
+        "event": "Lancement du projet d'adoucissant"
+      }
+    ],
+    "projets": [
+      {
+        "id": "proj-20a",
+        "client_id": "20",
+        "name": "Adoucissant fleur de coton",
+        "description": "Parfum fleur de coton pour un adoucissant.",
+        "status": "actif",
+        "start_date": "2026-01-26"
+      },
+      {
+        "id": "proj-20b",
+        "client_id": "20",
+        "name": "Lessive concentrée",
+        "description": "Parfum frais pour une lessive concentrée.",
+        "status": "actif",
+        "start_date": "2026-06-08"
+      }
+    ],
+    "opportunites": [
+      {
+        "id": "opp-20a",
+        "client_id": "20",
+        "title": "Meilleure tenue du parfum",
+        "description": "Les consommateurs trouvent que le parfum ne tient pas.",
+        "category": "Performance",
+        "status": "a_qualifier",
+        "priority": "haute",
+        "estimated_potential": "elevee",
+        "feasibility": "a_confirmer",
+        "complexity": "elevee",
+        "next_action": "Obtenir les résultats des tests de tenue du client.",
+        "signaux": [
+          {
+            "id": "sig-20a",
+            "opportunity_id": "opp-20a",
+            "description": "Plainte de consommateurs sur la tenue du parfum.",
+            "source_type": "demande_client",
+            "source_date": "2026-10-19",
+            "confidence": "haute",
+            "evidence_type": "fait"
+          }
+        ]
+      },
+      {
+        "id": "opp-20b",
+        "client_id": "20",
+        "title": "Alternative aux parfums encapsulés",
+        "description": "Le client devra peut-être remplacer ses capsules de parfum.",
+        "category": "Réglementation",
+        "status": "detectee",
+        "priority": "moyenne",
+        "estimated_potential": "moyenne",
+        "feasibility": "moyenne",
+        "complexity": "elevee",
+        "next_action": "Vérifier si le client vend aussi dans l'Union européenne.",
+        "signaux": [
+          {
+            "id": "sig-20b",
+            "opportunity_id": "opp-20b",
+            "description": "Le client vend une partie de sa gamme dans l'Union européenne, d'après son site.",
+            "source_type": "veille_marche",
+            "source_date": "2026-09-02",
+            "confidence": "faible",
+            "evidence_type": "hypothese"
+          }
+        ]
+      }
+    ],
+    "questions_preparatoires": [
+      {
+        "question": "Comment mesurez-vous aujourd'hui la tenue du parfum sur le linge ?",
+        "pourquoi": "Sans méthode commune, on ne pourra pas prouver une amélioration.",
+        "information_recherchee": "Critères de décision",
+        "lien": "opp-20a"
+      },
+      {
+        "question": "Combien de jours le parfum doit-il tenir sur le linge sec ?",
+        "pourquoi": "L'objectif de tenue n'est pas chiffré.",
+        "information_recherchee": "Objectifs du client",
+        "lien": "opp-20a"
+      },
+      {
+        "question": "Vendez-vous vos lessives dans l'Union européenne ?",
+        "pourquoi": "Si oui, la restriction des microplastiques touche les parfums encapsulés.",
+        "information_recherchee": "Besoin réel",
+        "lien": "opp-20b"
+      }
+    ],
+    "a_confirmer": [
+      "Faisabilité de « Meilleure tenue du parfum »",
+      "Hypothèse à vérifier : Le client vend une partie de sa gamme dans l'Union européenne, d'après son site.",
+      "Méthode de mesure de la tenue non connue"
+    ],
+    "meta": {
+      "donnees": "fictives",
+      "questions": "rédigées par IA (Claude), à relire par l'équipe Data",
+      "source": "client fictif créé par l'équipe Data ; catégories issues du rapport intégré Givaudan 2025 ; réglementations citées dans les signaux = sources publiques"
+    }
+  }
+]

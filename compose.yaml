@@ -1,37 +1,47 @@
-# La stack de développement. Versions figées : les mêmes qu'en production.
-name: hackathon
+# L'application en local, dans Docker.
+#
+#   docker compose up --build                          → développement, http://localhost:3000
+#   docker compose --profile prod up --build web-prod  → l'image de production, même port
+#
+# Nommer le service dans la seconde commande est volontaire : c'est ce qui
+# empêche les deux de démarrer ensemble et de se disputer le port 3000.
+#
+# Les données sont des JSON embarqués dans l'application ; aucun service de
+# base de données n'est nécessaire pour l'instant.
+
+name: app-hackathon
 
 services:
-  # Le poste de travail : VS Code s'y attache, on y lance l'API et le front
-  dev:
+  # Développement : le code vient de ta machine, les dépendances de l'image.
+  web:
     build:
-      context: .
-      dockerfile: .devcontainer/Dockerfile
-    command: sleep infinity
+      context: ./web
+      target: dev
+    ports:
+      - '3000:3000'
     volumes:
-      - .:/workspace:cached
-    
-    extra_hosts:
-      # Rend l'hôte joignable sous Linux (Docker Desktop le fait déjà)
-      - host.docker.internal:host-gateway
-    
-    depends_on:
-      db:
-        condition: service_healthy
-
-  db:
-    image: postgres:17
+      - ./web:/app
+      # Volumes anonymes : le montage ci-dessus masquerait sinon le
+      # `node_modules` installé dans l'image — celui de ta machine est compilé
+      # pour ton système, pas pour Alpine — et le cache de Next serait partagé
+      # entre deux environnements qui ne construisent pas pareil.
+      - /app/node_modules
+      - /app/.next
     environment:
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: app
-      POSTGRES_DB: app
-    volumes:
-      # Les données, dans un dossier du projet (ignoré par git)
-      - ./db/data:/var/lib/postgresql/data
-      # Schéma et données de test, joués au premier démarrage
-      - ./db/init:/docker-entrypoint-initdb.d:ro
-    healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U app -d app']
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      # Sans sondage, le rechargement à chaud ne voit pas les écritures d'un
+      # volume monté depuis Windows ou macOS.
+      WATCHPACK_POLLING: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    restart: unless-stopped
+
+  # Production : exactement ce qui tournerait sur un serveur.
+  web-prod:
+    profiles: ['prod']
+    build:
+      context: ./web
+      target: runner
+    ports:
+      - '3000:3000'
+    environment:
+      NEXT_TELEMETRY_DISABLED: '1'
+    restart: unless-stopped

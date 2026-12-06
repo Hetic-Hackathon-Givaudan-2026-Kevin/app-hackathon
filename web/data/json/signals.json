@@ -1,0 +1,410 @@
+[
+  {
+    "id": "sig-1a",
+    "opportunity_id": "opp-1a",
+    "description": "Le client a dit s'intéresser à une catégorie de boissons qu'il ne vend pas encore.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-11-05",
+    "confidence": "moyenne",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-1a/view#sig-1a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-1b",
+    "opportunity_id": "opp-1b",
+    "description": "Le client a un projet en cours avec nous, et sa gamme évolue.",
+    "source_type": "historique",
+    "source_date": "2026-10-10",
+    "confidence": "moyenne",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-2a",
+    "opportunity_id": "opp-2a",
+    "description": "Le client a demandé des informations sur les alternatives végétales.",
+    "source_type": "demande_client",
+    "source_date": "2026-11-04",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-2a/view#sig-2a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-2b",
+    "opportunity_id": "opp-2b",
+    "description": "Un test sur un projet précédent a montré que la texture pouvait être améliorée.",
+    "source_type": "historique",
+    "source_date": "2026-10-22",
+    "confidence": "moyenne",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-2b/view#sig-2b",
+    "url_simule": true
+  },
+  {
+    "id": "sig-2c",
+    "opportunity_id": "opp-2c",
+    "description": "Le client a indiqué que son budget était limité.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-09",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-2c/view#sig-2c",
+    "url_simule": true
+  },
+  {
+    "id": "sig-3a",
+    "opportunity_id": "opp-3a",
+    "description": "Une tendance de consommation pourrait créer une demande chez ce distributeur.",
+    "source_type": "veille_marche",
+    "source_date": "2026-11-02",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-4a",
+    "opportunity_id": "opp-4a",
+    "description": "Objectif de réduction du sucre évoqué lors du dernier échange.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-11-01",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-4a/view#sig-4a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-4b",
+    "opportunity_id": "opp-4b",
+    "description": "Demande d'étude sur la réduction du sel.",
+    "source_type": "demande_client",
+    "source_date": "2026-10-14",
+    "confidence": "moyenne",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-4b/view#sig-4b",
+    "url_simule": true
+  },
+  {
+    "id": "sig-4c",
+    "opportunity_id": "opp-4c",
+    "description": "Tendance aux saveurs saisonnières observée sur le marché.",
+    "source_type": "veille_marche",
+    "source_date": "2026-10-05",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-5a",
+    "opportunity_id": "opp-5a",
+    "description": "Question posée sur les alternatives végétales.",
+    "source_type": "demande_client",
+    "source_date": "2026-10-30",
+    "confidence": "moyenne",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-5a/view#sig-5a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-6a",
+    "opportunity_id": "opp-6a",
+    "description": "Un test technique a relevé une amertume sur la boisson.",
+    "source_type": "projet",
+    "source_date": "2026-10-28",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-6a/view#sig-6a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-6b",
+    "opportunity_id": "opp-6b",
+    "description": "De nouveaux goûts ont été évoqués pendant le suivi du projet.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-12",
+    "confidence": "moyenne",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-7a",
+    "opportunity_id": "opp-7a",
+    "description": "Demande d'étude sur un bouillon moins salé.",
+    "source_type": "demande_client",
+    "source_date": "2026-11-03",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-7a/view#sig-7a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-7b",
+    "opportunity_id": "opp-7b",
+    "description": "Intérêt possible pour la restauration évoqué en salon professionnel.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-20",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-8a",
+    "opportunity_id": "opp-8a",
+    "description": "Le client a annoncé une gamme sans sucre lors du dernier échange.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-29",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-8a/view#sig-8a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-8b",
+    "opportunity_id": "opp-8b",
+    "description": "Retour positif sur l'échantillon de thé au yuzu.",
+    "source_type": "projet",
+    "source_date": "2026-10-02",
+    "confidence": "moyenne",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-8b/view#sig-8b",
+    "url_simule": true
+  },
+  {
+    "id": "sig-9a",
+    "opportunity_id": "opp-9a",
+    "description": "Demande d'assaisonnements « clean label ».",
+    "source_type": "demande_client",
+    "source_date": "2026-10-24",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-9a/view#sig-9a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-9b",
+    "opportunity_id": "opp-9b",
+    "description": "Le client a évoqué l'export vers des pays voisins.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-09-30",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-10a",
+    "opportunity_id": "opp-10a",
+    "description": "Premier échange avec le prospect sur une poudre de protéines végétales.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-11-06",
+    "confidence": "moyenne",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-10a/view#sig-10a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-10b",
+    "opportunity_id": "opp-10b",
+    "description": "Les boissons protéinées prêtes à boire progressent au Brésil selon la veille.",
+    "source_type": "veille_marche",
+    "source_date": "2026-08-15",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-11a",
+    "opportunity_id": "opp-11a",
+    "description": "Règlement (UE) 2023/1115 (déforestation) : obligations pour le cacao à partir du 30/12/2026 pour les grandes entreprises (source publique).",
+    "source_type": "veille_marche",
+    "source_date": "2026-01-20",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj",
+    "url_simule": false
+  },
+  {
+    "id": "sig-11b",
+    "opportunity_id": "opp-11b",
+    "description": "Le client a mentionné des retours de distributeurs sur les colorants.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-09-12",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-12a",
+    "opportunity_id": "opp-12a",
+    "description": "Retour mitigé sur l'échantillon de nuggets végétaux.",
+    "source_type": "projet",
+    "source_date": "2026-10-27",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-12a/view#sig-12a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-12b",
+    "opportunity_id": "opp-12b",
+    "description": "Rumeur d'un appel d'offres d'une chaîne de restauration rapide.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-18",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-13a",
+    "opportunity_id": "opp-13a",
+    "description": "Le client a signalé que le goût change après quelques semaines de stockage.",
+    "source_type": "demande_client",
+    "source_date": "2026-10-18",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-13a/view#sig-13a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-13b",
+    "opportunity_id": "opp-13b",
+    "description": "Les éditions festives sont fréquentes sur ce marché selon la veille.",
+    "source_type": "veille_marche",
+    "source_date": "2026-08-30",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-14a",
+    "opportunity_id": "opp-14a",
+    "description": "Brief préliminaire reçu pour un parfum féminin.",
+    "source_type": "demande_client",
+    "source_date": "2026-11-04",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-14a/view#sig-14a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-14b",
+    "opportunity_id": "opp-14b",
+    "description": "Règlement (UE) 2023/1545 : étiquetage de plus de 80 allergènes de parfum, obligatoire pour les nouveaux produits depuis le 31/07/2026 (source publique).",
+    "source_type": "veille_marche",
+    "source_date": "2026-07-31",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj",
+    "url_simule": false
+  },
+  {
+    "id": "sig-15a",
+    "opportunity_id": "opp-15a",
+    "description": "Demande de parfum à très faible teneur en allergènes.",
+    "source_type": "demande_client",
+    "source_date": "2026-10-30",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-15a/view#sig-15a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-15b",
+    "opportunity_id": "opp-15b",
+    "description": "Intérêt pour les actifs apaisants observé chez les marques coréennes.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-08",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-16a",
+    "opportunity_id": "opp-16a",
+    "description": "Règlement (UE) 2023/2055 : restriction des microplastiques ajoutés, avec des périodes de transition pour les détergents et les parfums encapsulés (source publique).",
+    "source_type": "veille_marche",
+    "source_date": "2023-10-17",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/2055/oj",
+    "url_simule": false
+  },
+  {
+    "id": "sig-16b",
+    "opportunity_id": "opp-16b",
+    "description": "Le client a évoqué un projet de gamme écologique.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-22",
+    "confidence": "moyenne",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-17a",
+    "opportunity_id": "opp-17a",
+    "description": "Baisse des ventes de la gamme de gels douche signalée par le client.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-16",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-17a/view#sig-17a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-17b",
+    "opportunity_id": "opp-17b",
+    "description": "Les parfums gourmands et fruités plaisent aux jeunes consommateurs selon la veille.",
+    "source_type": "veille_marche",
+    "source_date": "2026-08-05",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-18a",
+    "opportunity_id": "opp-18a",
+    "description": "Demande de saveurs pour un dentifrice enfant.",
+    "source_type": "demande_client",
+    "source_date": "2026-11-02",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-18a/view#sig-18a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-18b",
+    "opportunity_id": "opp-18b",
+    "description": "Le client a évoqué des plaintes sur la menthe trop forte.",
+    "source_type": "historique",
+    "source_date": "2026-06-15",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-19a",
+    "opportunity_id": "opp-19a",
+    "description": "Intérêt exprimé pour une collection en édition limitée.",
+    "source_type": "compte_rendu",
+    "source_date": "2026-10-26",
+    "confidence": "moyenne",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-19a/view#sig-19a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-19b",
+    "opportunity_id": "opp-19b",
+    "description": "Les parfums d'intérieur se développent dans la région selon la veille.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-10",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  },
+  {
+    "id": "sig-20a",
+    "opportunity_id": "opp-20a",
+    "description": "Plainte de consommateurs sur la tenue du parfum.",
+    "source_type": "demande_client",
+    "source_date": "2026-10-19",
+    "confidence": "haute",
+    "evidence_type": "fait",
+    "url": "https://givaudan.lightning.force.com/lightning/r/Opportunity/opp-20a/view#sig-20a",
+    "url_simule": true
+  },
+  {
+    "id": "sig-20b",
+    "opportunity_id": "opp-20b",
+    "description": "Le client vend une partie de sa gamme dans l'Union européenne, d'après son site.",
+    "source_type": "veille_marche",
+    "source_date": "2026-09-02",
+    "confidence": "faible",
+    "evidence_type": "hypothese"
+  }
+]

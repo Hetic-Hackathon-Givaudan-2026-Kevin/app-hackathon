@@ -1,0 +1,629 @@
+{
+  "_info": {
+    "description": "20 clients fictifs. Questions préparées par l'équipe Data, au format de POST /questions-client (source = simule, plan B). À remplacer par les réponses de l'IA après le passage de evaluer.py.",
+    "donnees": "fictives",
+    "route": "POST /questions-client {\"client\": \"<nom>\"}"
+  },
+  "reponses": [
+    {
+      "client_id": "1",
+      "client": "Maison Nova Drinks",
+      "sector": "Boissons",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "France",
+      "questions": [
+        {
+          "question": "Pour cette nouvelle gamme de boissons fonctionnelles, quel bénéfice voulez-vous mettre en avant en priorité (énergie, détente, immunité…) ?",
+          "objectif": "Le dernier échange confirme l'intérêt, mais pas le bénéfice visé : c'est la base du brief pour les équipes de création.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quel budget prévisionnel avez-vous prévu pour ce lancement ?",
+          "objectif": "Le budget n'a pas été évoqué lors du rendez-vous du 05/11 ; sans lui, impossible de choisir entre une solution existante et un développement spécifique.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "prepare"
+        },
+        {
+          "question": "Souhaitez-vous que vos prochains produits reprennent les profils naturels de vos thés glacés, ou partir sur une nouvelle signature aromatique ?",
+          "objectif": "L'extension de gamme est une hypothèse tirée de l'historique : la question vérifie l'intérêt sans l'affirmer.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "2",
+      "client": "Nordic Food Industries",
+      "sector": "Agroalimentaire",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "Danemark",
+      "questions": [
+        {
+          "question": "Pour la formulation végétale, quels critères de goût et de texture sont non négociables pour vous ?",
+          "objectif": "Le besoin végétal est confirmé sur deux produits, mais la faisabilité dépend de ces critères.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "prepare"
+        },
+        {
+          "question": "Sur la sauce crémeuse, qu'est-ce qui ne vous a pas convenu dans la texture lors du dernier essai ?",
+          "objectif": "Le retour technique du 22/10 existe, mais son contenu précis n'est pas documenté.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quel coût cible devons-nous respecter pour la revue de votre formulation existante ?",
+          "objectif": "Une contrainte budgétaire a été communiquée le 09/10, sans montant : il faut un chiffre pour proposer une solution compatible.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "3",
+      "client": "Alimenta Distribution",
+      "sector": "Distribution alimentaire",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "Espagne",
+      "questions": [
+        {
+          "question": "Quelles nouvelles saveurs vos clients en magasin vous demandent-ils le plus en ce moment ?",
+          "objectif": "L'opportunité repose sur une veille de marché, pas sur une demande du client : la question vérifie si le besoin existe vraiment.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quel prix de vente visez-vous pour une nouvelle référence de votre marque distributeur ?",
+          "objectif": "Le prix cible a été demandé le 02/11, sans réponse : il conditionne le choix de l'arôme.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "prepare"
+        },
+        {
+          "question": "Qui décide du lancement d'une nouvelle référence chez vous, et selon quels critères ?",
+          "objectif": "Aucune information sur le processus de décision du distributeur.",
+          "information_recherchee": "Critères de décision",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "4",
+      "client": "Sunvale Brands",
+      "sector": "Boissons & Snacks",
+      "division": "Taste & Wellbeing",
+      "region": "Amérique du Nord",
+      "country": "États-Unis",
+      "questions": [
+        {
+          "question": "Quel taux de réduction du sucre visez-vous, et sur quelles boissons en priorité ?",
+          "objectif": "L'intention est confirmée depuis le 01/11, mais l'objectif chiffré reste à obtenir.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        },
+        {
+          "question": "Comment allez-vous valider que le goût reste acceptable après la réduction (tests consommateurs, panel interne) ?",
+          "objectif": "Le critère de réussite conditionne le niveau de complexité technique du projet.",
+          "information_recherchee": "Critères de décision",
+          "origine": "prepare"
+        },
+        {
+          "question": "Pour vos snacks, quel niveau de réduction du sel attendez-vous, et pour quelle échéance ?",
+          "objectif": "La demande d'étude du 14/10 ne précise ni l'objectif ni le calendrier.",
+          "information_recherchee": "Calendrier",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "5",
+      "client": "Laiterie Valcombe",
+      "sector": "Produits laitiers",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "France",
+      "questions": [
+        {
+          "question": "Si vous lanciez une première référence végétale, sur quel produit de votre gamme commenceriez-vous ?",
+          "objectif": "L'intérêt est exploratoire et aucun projet n'est défini : il faut un point de départ concret.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        },
+        {
+          "question": "Qu'est-ce qui vous retient aujourd'hui de lancer un projet végétal (goût, texture, coût, demande des consommateurs) ?",
+          "objectif": "Identifier le frein principal permet de savoir où Givaudan peut aider.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "prepare"
+        },
+        {
+          "question": "Votre retour sur l'échantillon d'arôme fruits rouges du yaourt à boire est-il positif, et que faudrait-il ajuster ?",
+          "objectif": "Un retour sur l'échantillon a eu lieu le 08/10, mais son contenu n'est pas documenté ; le projet en cours conditionne la relation.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "6",
+      "client": "Alpinor Nutrition",
+      "sector": "Nutrition",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "Suisse",
+      "questions": [
+        {
+          "question": "Quelles contraintes d'étiquetage devons-nous respecter pour masquer l'amertume de la boisson protéinée (arômes naturels uniquement, allergènes) ?",
+          "objectif": "Le besoin est confirmé sur une protéine de pois ; il manque les contraintes réglementaires de la formulation.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "prepare"
+        },
+        {
+          "question": "À quelle date souhaitez-vous disposer de la version reformulée de la boisson ?",
+          "objectif": "Aucun calendrier n'est connu pour cette opportunité à priorité haute.",
+          "information_recherchee": "Calendrier",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quels nouveaux profils de goût envisagez-vous pour élargir votre gamme de barres protéinées ?",
+          "objectif": "L'intérêt pour de nouveaux goûts est une hypothèse issue d'un suivi de projet : la question le vérifie.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "7",
+      "client": "Safran & Sel Maroc",
+      "sector": "Plats préparés et bouillons",
+      "division": "Taste & Wellbeing",
+      "region": "Afrique et Moyen-Orient",
+      "country": "Maroc",
+      "questions": [
+        {
+          "question": "De combien voulez-vous réduire le sel de vos bouillons, et sur quels produits d'abord ?",
+          "objectif": "La demande du 03/11 ne chiffre pas l'objectif de réduction.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        },
+        {
+          "question": "Comment jugerez-vous que le goût reste acceptable après la réduction ?",
+          "objectif": "Le critère de réussite fixe la difficulté technique du projet.",
+          "information_recherchee": "Critères de décision",
+          "origine": "prepare"
+        },
+        {
+          "question": "La restauration fait-elle partie de vos cibles pour les mélanges d'épices ?",
+          "objectif": "Cette piste vient d'un salon et n'est pas confirmée.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "8",
+      "client": "Sakura Leaf Drinks",
+      "sector": "Boissons",
+      "division": "Taste & Wellbeing",
+      "region": "Asie-Pacifique",
+      "country": "Japon",
+      "questions": [
+        {
+          "question": "Quand souhaitez-vous lancer votre gamme de thés sans sucre, et avec combien de références ?",
+          "objectif": "L'annonce du 29/10 ne donne ni date ni nombre de produits.",
+          "information_recherchee": "Calendrier",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quels édulcorants ou quelles contraintes de formulation avez-vous déjà retenus ?",
+          "objectif": "Le masquage du goût dépend de l'édulcorant choisi.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "prepare"
+        },
+        {
+          "question": "Pour quels formats envisagez-vous de décliner le thé au yuzu ?",
+          "objectif": "Le retour sur l'échantillon est positif, mais la suite n'est pas définie.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "9",
+      "client": "Pampalinda Snacks",
+      "sector": "Snacks",
+      "division": "Taste & Wellbeing",
+      "region": "Amérique latine",
+      "country": "Argentine",
+      "questions": [
+        {
+          "question": "Quels ingrédients voulez-vous exclure de vos assaisonnements ?",
+          "objectif": "La demande « clean label » du 24/10 ne précise pas la liste.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quel prix de revient maximal visez-vous pour ces assaisonnements ?",
+          "objectif": "Le prix de revient est absent des données.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "prepare"
+        },
+        {
+          "question": "Vers quels pays pensez-vous exporter, et avec quelles saveurs ?",
+          "objectif": "L'export a été évoqué, sans pays ni calendrier.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "10",
+      "client": "Verdeviva Nutrição",
+      "sector": "Compléments nutritionnels",
+      "division": "Taste & Wellbeing",
+      "region": "Amérique latine",
+      "country": "Brésil",
+      "questions": [
+        {
+          "question": "Qui décidera du choix du fournisseur d'arômes pour cette poudre ?",
+          "objectif": "Le décideur côté client n'est pas connu.",
+          "information_recherchee": "Critères de décision",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quelles protéines utilisez-vous, et à quelle dose par portion ?",
+          "objectif": "L'amertume dépend du type et de la dose de protéine.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "prepare"
+        },
+        {
+          "question": "Une boisson prête à boire fait-elle partie de vos projets ?",
+          "objectif": "Cette piste vient seulement de la veille de marché.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "11",
+      "client": "Cukiernia Mazowia",
+      "sector": "Confiserie et biscuits",
+      "division": "Taste & Wellbeing",
+      "region": "Europe",
+      "country": "Pologne",
+      "questions": [
+        {
+          "question": "Quelle part du cacao de votre biscuit fourré souhaitez-vous remplacer ?",
+          "objectif": "La question du 21/10 ne chiffre pas l'objectif.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        },
+        {
+          "question": "Comment vous préparez-vous aux nouvelles règles sur l'origine du cacao ?",
+          "objectif": "Le règlement européen s'applique fin 2026 et peut accélérer le projet.",
+          "information_recherchee": "Calendrier",
+          "origine": "prepare"
+        },
+        {
+          "question": "Les colorants de vos bonbons posent-ils un problème à vos distributeurs ?",
+          "objectif": "Ce point n'a été évoqué qu'une fois, sans détail.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "12",
+      "client": "Ganga Green Foods",
+      "sector": "Alternatives végétales",
+      "division": "Taste & Wellbeing",
+      "region": "Asie-Pacifique",
+      "country": "Inde",
+      "questions": [
+        {
+          "question": "Qu'est-ce qui vous a déplu dans le dernier échantillon de nuggets ?",
+          "objectif": "Le retour du 27/10 est mitigé, sans détail.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        },
+        {
+          "question": "Comment testez-vous le goût de vos produits avant de valider un arôme ?",
+          "objectif": "La méthode de validation conditionne les prochains essais.",
+          "information_recherchee": "Critères de décision",
+          "origine": "prepare"
+        },
+        {
+          "question": "Travaillez-vous sur un projet pour la restauration rapide ?",
+          "objectif": "Cette piste vient d'une rumeur de marché.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "13",
+      "client": "Kaveri Dairy Foods",
+      "sector": "Produits laitiers",
+      "division": "Taste & Wellbeing",
+      "region": "Asie-Pacifique",
+      "country": "Inde",
+      "questions": [
+        {
+          "question": "Dans quelles conditions et combien de temps la boisson est-elle stockée ?",
+          "objectif": "Le problème du 18/10 dépend de la température et de la durée.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quelle durée de conservation votre boisson doit-elle atteindre ?",
+          "objectif": "La durée visée n'apparaît pas dans les données.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        },
+        {
+          "question": "Prévoyez-vous des éditions limitées pour les fêtes ?",
+          "objectif": "Cette idée vient de la veille, pas du client.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "14",
+      "client": "Maison Orvane",
+      "sector": "Parfumerie fine",
+      "division": "Fragrance & Beauty",
+      "region": "Europe",
+      "country": "France",
+      "questions": [
+        {
+          "question": "Quel budget et quelle date de décision prévoyez-vous pour ce parfum ?",
+          "objectif": "Le brief du 04/11 ne donne ni budget ni date de choix.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "prepare"
+        },
+        {
+          "question": "Combien de maisons de parfum consultez-vous pour ce brief ?",
+          "objectif": "Le nombre de concurrents change nos chances et l'effort à fournir.",
+          "information_recherchee": "Critères de décision",
+          "origine": "prepare"
+        },
+        {
+          "question": "Avez-vous déjà listé les produits dont l'étiquette doit changer pour les allergènes ?",
+          "objectif": "La règle européenne concerne aussi les produits déjà en rayon d'ici 2028.",
+          "information_recherchee": "Calendrier",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "15",
+      "client": "Lumea Skin",
+      "sector": "Soins de la peau",
+      "division": "Fragrance & Beauty",
+      "region": "Asie-Pacifique",
+      "country": "Corée du Sud",
+      "questions": [
+        {
+          "question": "Quels seuils d'allergènes visez-vous, et pour quels pays de vente ?",
+          "objectif": "La demande du 30/10 ne précise ni seuils ni marchés.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "prepare"
+        },
+        {
+          "question": "Vos produits seront-ils vendus en Europe, où l'étiquetage des allergènes a changé ?",
+          "objectif": "La règle européenne de 2026 change la formulation possible.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        },
+        {
+          "question": "Un actif apaisant d'origine naturelle vous intéresserait-il pour vos soins ?",
+          "objectif": "Cette piste vient de la veille, pas du client.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "16",
+      "client": "Clarisol Haushalt",
+      "sector": "Entretien de la maison",
+      "division": "Fragrance & Beauty",
+      "region": "Europe",
+      "country": "Allemagne",
+      "questions": [
+        {
+          "question": "Quels produits de votre gamme utilisent aujourd'hui des parfums encapsulés ?",
+          "objectif": "Le client n'a pas encore listé les produits concernés.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        },
+        {
+          "question": "À quelle date voulez-vous que les nouvelles formules soient prêtes ?",
+          "objectif": "Les périodes de transition européennes fixent un délai à ne pas dépasser.",
+          "information_recherchee": "Calendrier",
+          "origine": "prepare"
+        },
+        {
+          "question": "Prévoyez-vous une gamme écologique, et avec quels engagements ?",
+          "objectif": "Le projet a été évoqué le 22/10 sans détail.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "17",
+      "client": "Brisa Cuidado Personal",
+      "sector": "Hygiène et soins capillaires",
+      "division": "Fragrance & Beauty",
+      "region": "Amérique latine",
+      "country": "Mexique",
+      "questions": [
+        {
+          "question": "Selon vous, pourquoi les ventes de vos gels douche baissent-elles ?",
+          "objectif": "La cause de la baisse signalée le 16/10 n'est pas connue.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quel coût maximal par kilo de parfum pouvez-vous accepter ?",
+          "objectif": "Le prix est une contrainte forte, mais il n'est pas chiffré.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quel âge a le public que vous voulez attirer ?",
+          "objectif": "La cible « jeune » n'est pas définie précisément.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "18",
+      "client": "Dentiva Oral Care",
+      "sector": "Hygiène bucco-dentaire",
+      "division": "Fragrance & Beauty",
+      "region": "Europe",
+      "country": "Italie",
+      "questions": [
+        {
+          "question": "Pour quel âge d'enfants concevez-vous ce dentifrice ?",
+          "objectif": "La demande du 02/11 ne précise pas la tranche d'âge.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quelles saveurs ou quels ingrédients voulez-vous exclure pour les enfants ?",
+          "objectif": "Les exclusions changent fortement les pistes possibles.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "prepare"
+        },
+        {
+          "question": "Vos consommateurs adultes trouvent-ils encore la menthe trop forte ?",
+          "objectif": "Ce retour date de juin et n'a pas été confirmé.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "19",
+      "client": "Dar Al Oud Parfums",
+      "sector": "Parfumerie fine",
+      "division": "Fragrance & Beauty",
+      "region": "Afrique et Moyen-Orient",
+      "country": "Émirats arabes unis",
+      "questions": [
+        {
+          "question": "Combien de parfums comptera la collection, et pour quelle date de sortie ?",
+          "objectif": "L'échange du 26/10 ne donne ni nombre ni date.",
+          "information_recherchee": "Calendrier",
+          "origine": "prepare"
+        },
+        {
+          "question": "Quel budget prévoyez-vous pour la création de cette collection ?",
+          "objectif": "Les volumes et le budget sont inconnus.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "prepare"
+        },
+        {
+          "question": "Les parfums d'intérieur font-ils partie de vos projets ?",
+          "objectif": "Cette piste vient seulement de la veille de marché.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    },
+    {
+      "client_id": "20",
+      "client": "FreshFold Laundry",
+      "sector": "Soin du linge",
+      "division": "Fragrance & Beauty",
+      "region": "Europe",
+      "country": "Royaume-Uni",
+      "questions": [
+        {
+          "question": "Comment mesurez-vous aujourd'hui la tenue du parfum sur le linge ?",
+          "objectif": "Sans méthode commune, on ne pourra pas prouver une amélioration.",
+          "information_recherchee": "Critères de décision",
+          "origine": "prepare"
+        },
+        {
+          "question": "Combien de jours le parfum doit-il tenir sur le linge sec ?",
+          "objectif": "L'objectif de tenue n'est pas chiffré.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "prepare"
+        },
+        {
+          "question": "Vendez-vous vos lessives dans l'Union européenne ?",
+          "objectif": "Si oui, la restriction des microplastiques touche les parfums encapsulés.",
+          "information_recherchee": "Besoin réel",
+          "origine": "prepare"
+        }
+      ],
+      "source": "simule",
+      "model": null,
+      "duree_s": 0.0
+    }
+  ]
+}

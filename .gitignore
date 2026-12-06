@@ -1,0 +1,9 @@
+node_modules/
+.next
+dist/
+.env
+api/.env.example
+db/data/
+
+.venv/
+__pycache__/

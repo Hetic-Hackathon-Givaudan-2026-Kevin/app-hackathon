@@ -1,0 +1,212 @@
+[
+  {
+    "opportunity_id": "opp-1a",
+    "reasoning": "Le client a dit s'intéresser à une nouvelle catégorie de boissons. C'est dans la continuité de ce qu'il vend déjà : il aura sans doute besoin d'arômes. On ne sait pas encore quelle gamme exactement.",
+    "to_verify": [
+      "Faisabilité de « Nouvelle gamme de boissons fonctionnelles »"
+    ]
+  },
+  {
+    "opportunity_id": "opp-1b",
+    "reasoning": "Le client a un projet en cours avec nous et sa gamme évolue : on pourrait lui proposer d'élargir sa gamme d'arômes. C'est une déduction de l'outil, le client n'a rien demandé.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-2a",
+    "reasoning": "Le client a posé une question sur les alternatives végétales. Une recette végétale demande un vrai travail sur le goût et la texture : c'est le métier de Givaudan. On ne sait pas encore ce qu'il veut exactement.",
+    "to_verify": ["Faisabilité de « Développement d'une formulation végétale »"]
+  },
+  {
+    "opportunity_id": "opp-2b",
+    "reasoning": "Sur un projet précédent, un test a montré que la texture pouvait être améliorée. En reparler peut ouvrir un nouveau projet, mais le client ne l'a pas encore demandé.",
+    "to_verify": [
+      "Potentiel de « Amélioration de la texture d'un produit » (non renseigné)"
+    ]
+  },
+  {
+    "opportunity_id": "opp-2c",
+    "reasoning": "Le client nous a dit que son budget était limité. Revoir la recette actuelle peut faire baisser le coût sans changer le produit. On ne connaît pas encore le montant à atteindre.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-3a",
+    "reasoning": "Une tendance de consommation pourrait donner envie à ce distributeur d'ajouter une référence. C'est une supposition tirée de la veille de marché : le distributeur n'a rien demandé.",
+    "to_verify": [
+      "Faisabilité de « Nouvelle référence aromatique pour une marque de distributeur »"
+    ]
+  },
+  {
+    "opportunity_id": "opp-4a",
+    "reasoning": "Le client a parlé de réduire le sucre au dernier échange. Il a déjà plusieurs projets de boissons où le goût doit rester bon avec moins de sucre. Il n'a pas dit de combien il veut le réduire.",
+    "to_verify": [
+      "Faisabilité de « Réduction du sucre sur une gamme de boissons »"
+    ]
+  },
+  {
+    "opportunity_id": "opp-4b",
+    "reasoning": "Le client a demandé une étude pour réduire le sel. Il a déjà un projet de snacks en cours avec nous, la demande est donc logique. On ne sait pas encore de combien il veut le réduire.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-4c",
+    "reasoning": "Les saveurs de saison sont à la mode sur le marché. Le client n'a rien demandé : c'est seulement une idée à lui proposer.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-5a",
+    "reasoning": "Le client a posé une question sur les alternatives végétales. Comme il fabrique des produits laitiers, le sujet a du sens pour lui. Pour l'instant c'est une réflexion, pas un projet.",
+    "to_verify": [
+      "Faisabilité de « Alternative végétale à un produit laitier »"
+    ]
+  },
+  {
+    "opportunity_id": "opp-6a",
+    "reasoning": "Un test technique récent a relevé une amertume à corriger sur une boisson. Masquer ce type de goût est un savoir-faire courant chez Givaudan. On ne sait pas encore ce qui peut être changé dans la recette.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-6b",
+    "reasoning": "De nouveaux goûts ont été évoqués pendant le suivi d'un projet, sans demande ferme du client. Cela pourrait mener à de nouvelles barres dans sa gamme.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-7a",
+    "reasoning": "Le client veut réduire le sel de sa gamme de bouillons. Signaux retenus : Demande d'étude sur un bouillon moins salé (demande_client, 2026-11-03, fait, fiabilité haute).",
+    "to_verify": ["Faisabilité de « Bouillon à teneur réduite en sel »"]
+  },
+  {
+    "opportunity_id": "opp-7b",
+    "reasoning": "La restauration pourrait être un nouveau débouché. Signaux retenus : Intérêt possible pour la restauration évoqué en salon professionnel (veille_marche, 2026-09-20, hypothese, fiabilité faible).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-8a",
+    "reasoning": "Au dernier échange, le client a annoncé une gamme de thés prêts à boire sans sucre. Retirer le sucre change le goût : Givaudan peut l'aider sur ce point. On ne connaît pas encore le calendrier ni le nombre de références.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-8b",
+    "reasoning": "Le client a fait un bon retour sur notre échantillon de thé au yuzu. Cela peut ouvrir la porte à d'autres formats. Il n'a rien demandé de plus pour l'instant.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-9a",
+    "reasoning": "Le client a demandé des assaisonnements sans exhausteur de goût artificiel. On ne sait pas encore quels ingrédients il veut exclure.",
+    "to_verify": ["Faisabilité de « Assaisonnements clean label »"]
+  },
+  {
+    "opportunity_id": "opp-9b",
+    "reasoning": "Des saveurs régionales pourraient servir à l'export. Signaux retenus : Le client a évoqué l'export vers des pays voisins (compte rendu, 2026-09-30, hypothese, fiabilité faible).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-10a",
+    "reasoning": "Le prospect veut masquer l'amertume d'une poudre de protéine de pois. Signaux retenus : Premier échange sur une poudre protéinée végétale (compte rendu, 2026-11-06, fait, fiabilité moyenne).",
+    "to_verify": ["Faisabilité de « Poudre protéinée végétale »"]
+  },
+  {
+    "opportunity_id": "opp-10b",
+    "reasoning": "Une boisson prête à boire pourrait suivre la poudre. Signaux retenus : Les boissons protéinées prêtes à boire progressent au Brésil selon la veille (veille_marche, 2026-08-15, hypothese, fiabilité faible).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-11a",
+    "reasoning": "Le client veut dépendre moins du cacao. Une règle européenne contre la déforestation s'appliquera au cacao fin 2026 (source publique). On ne sait pas encore quelle part de cacao il veut remplacer.",
+    "to_verify": ["Faisabilité de « Réduire la part de cacao »"]
+  },
+  {
+    "opportunity_id": "opp-11b",
+    "reasoning": "Le client a parlé de retours de distributeurs sur les colorants de ses bonbons. Ce n'est pas une demande ferme : à vérifier avant d'en parler.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-12a",
+    "reasoning": "Le client a fait un retour mitigé sur notre échantillon de nuggets végétaux : le goût de pois chiche reste trop présent. Il faut comprendre ce qui lui a déplu.",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-12b",
+    "reasoning": "Le client pourrait fournir des chaînes de restauration rapide. Signaux retenus : Rumeur d'un appel d'offres d'une chaîne de restauration rapide (veille_marche, 2026-09-18, hypothese, fiabilité faible).",
+    "to_verify": ["Faisabilité de « Gamme pour la restauration rapide »"]
+  },
+  {
+    "opportunity_id": "opp-13a",
+    "reasoning": "Le goût de mangue faiblit après quelques semaines. Signaux retenus : Problème de goût signalé après stockage (demande_client, 2026-10-18, fait, fiabilité haute).",
+    "to_verify": ["Faisabilité de « Stabilité du goût de la boisson mangue »"]
+  },
+  {
+    "opportunity_id": "opp-13b",
+    "reasoning": "Des saveurs festives pourraient intéresser le client. Signaux retenus : Les éditions festives sont fréquentes sur ce marché selon la veille (veille_marche, 2026-08-30, hypothese, fiabilité faible).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-14a",
+    "reasoning": "Le client prépare un parfum féminin pour l'automne 2027. Signaux retenus : Brief préliminaire reçu pour un parfum féminin (demande_client, 2026-11-04, fait, fiabilité haute).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-14b",
+    "reasoning": "Les produits existants devront déclarer plus d'allergènes. Signaux retenus : Règlement (UE) 2023/1545 : étiquetage de plus de 80 allergènes de parfum, obligatoire pour les nouveaux produits depuis le 31/07/2026 (source publique) (veille_marche, 2026-07-31, fait, fiabilité haute).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-15a",
+    "reasoning": "Le client veut des parfums avec très peu d'allergènes. Signaux retenus : Demande de parfum à très faible teneur en allergènes (demande_client, 2026-10-30, fait, fiabilité haute).",
+    "to_verify": ["Faisabilité de « Parfums pour peaux sensibles »"]
+  },
+  {
+    "opportunity_id": "opp-15b",
+    "reasoning": "Un actif cosmétique pourrait compléter l'offre parfum. Signaux retenus : Intérêt pour les actifs apaisants observé chez les marques coréennes (veille_marche, 2026-09-08, hypothese, fiabilité faible).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-16a",
+    "reasoning": "Le client doit adapter ses parfums encapsulés. Signaux retenus : Règlement (UE) 2023/2055 : restriction des microplastiques ajoutés, avec des périodes de transition pour les détergents et les parfums encapsulés (source publique) (veille_marche, 2023-10-17, fait, fiabilité haute).",
+    "to_verify": ["Faisabilité de « Parfums sans microplastiques »"]
+  },
+  {
+    "opportunity_id": "opp-16b",
+    "reasoning": "Le client pourrait lancer une gamme écologique. Signaux retenus : Le client a évoqué un projet de gamme écologique (compte rendu, 2026-10-22, hypothese, fiabilité moyenne).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-17a",
+    "reasoning": "Le client veut relancer une gamme en baisse. Signaux retenus : Baisse des ventes de la gamme de gels douche signalée par le client (compte rendu, 2026-10-16, fait, fiabilité haute).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-17b",
+    "reasoning": "Le client cible un public plus jeune. Signaux retenus : Les parfums gourmands et fruités plaisent aux jeunes consommateurs selon la veille (veille_marche, 2026-08-05, hypothese, fiabilité faible).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-18a",
+    "reasoning": "Le client veut une saveur douce pour enfants. Signaux retenus : Demande de saveurs pour un dentifrice enfant (demande_client, 2026-11-02, fait, fiabilité haute).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-18b",
+    "reasoning": "Une fraîcheur sans menthe pourrait plaire aux adultes. Signaux retenus : Le client a évoqué des plaintes sur la menthe trop forte (historique, 2026-06-15, hypothese, fiabilité faible).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-19a",
+    "reasoning": "Le prospect prépare une collection en édition limitée. Signaux retenus : Intérêt exprimé pour une collection en édition limitée (compte rendu, 2026-10-26, fait, fiabilité moyenne).",
+    "to_verify": ["Faisabilité de « Collection oud en édition limitée »"]
+  },
+  {
+    "opportunity_id": "opp-19b",
+    "reasoning": "Le prospect pourrait se diversifier vers les parfums d'intérieur. Signaux retenus : Les parfums d'intérieur se développent dans la région selon la veille (veille_marche, 2026-09-10, hypothese, fiabilité faible).",
+    "to_verify": []
+  },
+  {
+    "opportunity_id": "opp-20a",
+    "reasoning": "Les consommateurs trouvent que le parfum ne tient pas. Signaux retenus : Plainte de consommateurs sur la tenue du parfum (demande_client, 2026-10-19, fait, fiabilité haute).",
+    "to_verify": ["Faisabilité de « Meilleure tenue du parfum »"]
+  },
+  {
+    "opportunity_id": "opp-20b",
+    "reasoning": "Le client devra peut-être remplacer ses capsules de parfum. Signaux retenus : Le client vend une partie de sa gamme dans l'Union européenne, d'après son site (veille_marche, 2026-09-02, hypothese, fiabilité faible).",
+    "to_verify": []
+  }
+]

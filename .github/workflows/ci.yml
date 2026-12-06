@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+# Le jeton n'a besoin que de lire le dépôt.
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    # Même Node et même Debian que le dev container
+    container: node:24-trixie
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+
+      # Corepack lit `packageManager` dans web/package.json : la version de
+      # pnpm est donc celle du projet, pas celle de l'image.
+      - run: corepack enable
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run lint
+      - run: pnpm run format:check
+      - run: pnpm run test
+      - run: pnpm run check:data
+      - run: pnpm run build
