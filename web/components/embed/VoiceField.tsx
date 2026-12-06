@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Loader2, Mic, Square, Trash2 } from 'lucide-react';
+import { Database, Loader2, Mic, Sparkles, Square, Trash2 } from 'lucide-react';
 import { DUREE_MAX, useRecorder } from '@/lib/use-recorder';
 import { PROVENANCE_LABEL } from '@/lib/debrief-store';
 import type { Provenance } from '@/lib/debrief-store';
@@ -39,6 +39,11 @@ export default function VoiceField({
 }) {
   const [envoi, setEnvoi] = useState(false);
   const [echec, setEchec] = useState<string | null>(null);
+  // D'où vient la dernière transcription : d'un appel réel à Whisper, ou du
+  // cache du serveur. Affiché, parce qu'une couche d'IA dont on ne peut pas
+  // savoir si elle a tourné n'est pas vérifiable — ni par le commercial, ni
+  // par qui évalue l'outil.
+  const [origine, setOrigine] = useState<'cache' | 'direct' | null>(null);
   const zone = useRef<HTMLTextAreaElement>(null);
 
   const { etat, secondes, possible, demarrer, arreter, abandonner } =
@@ -60,6 +65,7 @@ export default function VoiceField({
           const donnees = (await reponse.json()) as {
             texte?: string;
             message?: string;
+            origine?: 'cache' | 'direct';
           };
 
           if (!reponse.ok || !donnees.texte) {
@@ -76,6 +82,7 @@ export default function VoiceField({
             ? `${valeur.trim()} ${donnees.texte}`
             : donnees.texte;
 
+          setOrigine(donnees.origine ?? 'direct');
           onChange(suite, 'vocal');
           zone.current?.focus();
         } catch {
@@ -187,6 +194,37 @@ export default function VoiceField({
               : etat === 'absent'
                 ? 'Aucun micro détecté sur cet ordinateur.'
                 : 'La dictée n’est pas disponible sur ce navigateur.'}
+          </span>
+        )}
+
+        {/* L'indicateur de cache. Il ne s'affiche qu'après une dictée, et il
+            dit laquelle des deux choses s'est passée : un appel réel à
+            Whisper, ou une réponse déjà connue du serveur. Dicter autre
+            chose suffit à repasser par le chemin complet. */}
+        {origine && (
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+              origine === 'cache'
+                ? 'bg-[#f4f4f4] text-[#667085]'
+                : 'bg-[#E6F03C] text-[#172033]'
+            }`}
+            title={
+              origine === 'cache'
+                ? 'Ce même enregistrement avait déjà été transcrit : aucun appel au modèle.'
+                : 'Transcrit à l’instant par Whisper, puis mis en cache.'
+            }
+          >
+            {origine === 'cache' ? (
+              <>
+                <Database size={11} />
+                Réponse en cache
+              </>
+            ) : (
+              <>
+                <Sparkles size={11} />
+                Transcrit en direct
+              </>
+            )}
           </span>
         )}
 

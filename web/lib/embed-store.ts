@@ -82,6 +82,8 @@ interface State {
   deblocage: string | null;
   /** L'écran d'explication est-il ouvert ? */
   aide: boolean;
+  /** L'écran des parcours à essayer est-il ouvert ? */
+  parcours: boolean;
   /** Dans la vue « Pistes » : clients Givaudan ou prospects. */
   segment: Segment;
 }
@@ -99,6 +101,7 @@ const EMPTY: State = {
   prospect: null,
   deblocage: null,
   aide: false,
+  parcours: false,
   segment: 'clients',
 };
 
@@ -310,11 +313,27 @@ export function openDeblocage(opportunityId: string) {
  * booléen à côté de la navigation, et pas une vue de plus.
  */
 export function ouvrirAide() {
-  write({ ...state, aide: true });
+  write({ ...state, aide: true, parcours: false });
 }
 
 export function fermerAide() {
   write({ ...state, aide: false });
+}
+
+/**
+ * L'écran « par où commencer ».
+ *
+ * Même mécanique que l'aide, et pour la même raison : un commercial qui
+ * découvre l'outil ne sait pas quoi essayer en premier, et une liste de
+ * parcours lui donne un point d'entrée sans lui faire perdre l'écran qu'il
+ * regardait. Les deux écrans s'excluent, sinon ils se superposeraient.
+ */
+export function ouvrirParcours() {
+  write({ ...state, parcours: true, aide: false });
+}
+
+export function fermerParcours() {
+  write({ ...state, parcours: false });
 }
 
 /** Basculer la vue « Pistes » entre clients Givaudan et prospects. */

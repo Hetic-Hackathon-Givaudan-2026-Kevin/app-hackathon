@@ -1,6 +1,6 @@
 'use client';
 
-import { ouvrirAide } from '@/lib/embed-store';
+import { ouvrirAide, ouvrirParcours } from '@/lib/embed-store';
 import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
@@ -8,6 +8,7 @@ import {
   Maximize2,
   Minimize2,
   Minus,
+  Route,
   X,
 } from 'lucide-react';
 import EmbedChrome from '@/components/embed/EmbedChrome';
@@ -134,6 +135,17 @@ export default function GorPanel({
             className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085] shadow-[0_0_0_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-white hover:text-[#172033]"
           >
             <CircleQuestionMark size={11} />À quoi ça sert ?
+          </button>
+          {/* Et juste après : la deuxième question, celle qu'on se pose une
+              fois la première réglée. « À quoi ça sert » explique l'outil,
+              « Parcours à tester » dit quoi essayer maintenant. */}
+          <button
+            type="button"
+            onClick={ouvrirParcours}
+            className="inline-flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[11px] text-[#667085] shadow-[0_0_0_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-white hover:text-[#172033]"
+          >
+            <Route size={11} />
+            Parcours à tester
           </button>
           <div className="ml-auto flex items-center gap-0.5">
             <button

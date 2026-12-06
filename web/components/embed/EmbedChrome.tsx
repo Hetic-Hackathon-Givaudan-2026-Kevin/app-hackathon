@@ -10,6 +10,7 @@ import PendantScreen from '@/components/embed/PendantScreen';
 import ProspectDetail from '@/components/embed/ProspectDetail';
 import DeblocageDetail from '@/components/embed/DeblocageDetail';
 import AideScreen from '@/components/embed/AideScreen';
+import ParcoursScreen from '@/components/embed/ParcoursScreen';
 import PisteDetail from '@/components/embed/PisteDetail';
 import PreparationDetail from '@/components/embed/PreparationDetail';
 import ViewList from '@/components/embed/ViewList';
@@ -185,21 +186,23 @@ export default function EmbedChrome() {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={
-                    state.aide
-                      ? 'aide'
-                      : state.deblocage
-                        ? `deblocage:${state.deblocage}`
-                        : state.prospect
-                          ? `prospect:${state.prospect}`
-                          : state.pendant
-                            ? `pendant:${state.pendant}`
-                            : state.debrief
-                              ? `debrief:${state.debrief}`
-                              : state.piste
-                                ? `piste:${state.piste}`
-                                : state.preparation
-                                  ? `preparation:${state.preparation}`
-                                  : `liste:${state.vue}`
+                    state.parcours
+                      ? 'parcours'
+                      : state.aide
+                        ? 'aide'
+                        : state.deblocage
+                          ? `deblocage:${state.deblocage}`
+                          : state.prospect
+                            ? `prospect:${state.prospect}`
+                            : state.pendant
+                              ? `pendant:${state.pendant}`
+                              : state.debrief
+                                ? `debrief:${state.debrief}`
+                                : state.piste
+                                  ? `piste:${state.piste}`
+                                  : state.preparation
+                                    ? `preparation:${state.preparation}`
+                                    : `liste:${state.vue}`
                   }
                   initial={reduced ? false : { opacity: 0, x: 8 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -207,7 +210,9 @@ export default function EmbedChrome() {
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className="flex min-h-0 min-w-0 flex-1 flex-col"
                 >
-                  {state.aide ? (
+                  {state.parcours ? (
+                    <ParcoursScreen />
+                  ) : state.aide ? (
                     <AideScreen />
                   ) : state.deblocage ? (
                     <DeblocageDetail opportunityId={state.deblocage} />

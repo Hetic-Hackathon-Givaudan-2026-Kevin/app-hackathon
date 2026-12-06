@@ -5,7 +5,18 @@ import { fileURLToPath } from 'node:url';
 // navigateur ni rendu, donc en quelques millisecondes.
 export default defineConfig({
   resolve: {
-    alias: { '@': fileURLToPath(new URL('./', import.meta.url)) },
+    alias: {
+      '@': fileURLToPath(new URL('./', import.meta.url)),
+      // `server-only` est un marqueur résolu par Next, pas un vrai module :
+      // il fait échouer la construction si un fichier serveur est importé
+      // depuis le navigateur. Vitest ne passe pas par Next, donc il ne sait
+      // pas le résoudre. On le pointe sur un fichier vide plutôt que de
+      // retirer le marqueur du code : c'est lui qui garantit que la clé Groq
+      // ne peut pas partir côté client.
+      'server-only': fileURLToPath(
+        new URL('./lib/server/server-only.stub.ts', import.meta.url),
+      ),
+    },
   },
   test: {
     environment: 'node',
