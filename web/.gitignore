@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# …sauf l'exemple : il documente le nom de la variable, sans sa valeur.
+# C'est ce qui permet à quelqu'un qui clone de savoir quoi renseigner.
+!.env.example
 
 # vercel
 .vercel

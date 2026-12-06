@@ -2,7 +2,7 @@
 
 - Statut : remplacée par [0012](./0012-pnpm-verrou-unique.md),
   [0013](./0013-image-docker-standalone.md) et
-  [0011](./0011-deploiement-vercel.md) — elle portait trois décisions, et
+  [0011](./0011-deploiement.md) — elle portait trois décisions, et
   son paragraphe sur `GOR_FRAME_ANCESTORS` et `GOR_HOST_SECRET` est caduc
   depuis l'[ADR 5](./0005-retrait-iframe.md), qui a retiré l'iframe.
 - Date : 2026-12-01
