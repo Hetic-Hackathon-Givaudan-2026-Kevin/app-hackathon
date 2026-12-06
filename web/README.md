@@ -74,7 +74,7 @@ plus du dépôt, et le navigateur ne va plus rien chercher chez un tiers.
 **En production : <https://app-hackathon-xi.vercel.app/>**
 
 Le choix de l'hébergeur, les critères pondérés et la notation des options
-sont dans l'[ADR 11](../docs/adr/0011-deploiement-vercel.md) et son
+sont dans l'[ADR 11](../docs/adr/0011-deploiement.md) et son
 [annexe](../docs/deploiement.md).
 
 Vercel ignore le `Dockerfile` : il construit avec son propre pipeline. Trois

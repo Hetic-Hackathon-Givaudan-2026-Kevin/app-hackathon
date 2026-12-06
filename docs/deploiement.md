@@ -1,9 +1,8 @@
 # Le déploiement : critères, notation et stratégie
 
-Annexe de l'[ADR 11](./adr/0011-deploiement-vercel.md), qui porte la
-décision. Ce document porte ce qui ne tient pas dans une page d'ADR : les
-critères pondérés, la notation détaillée des trois hébergeurs, et la
-stratégie d'exploitation.
+Annexe de l'[ADR 11](./adr/0011-deploiement.md), qui porte la décision, les
+critères, la notation et la stratégie — elle se lit seule. Ce document
+reprend le détail des offres et sert de référence de travail.
 
 ## Les sept contraintes
 
