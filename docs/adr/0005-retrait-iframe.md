@@ -1,8 +1,8 @@
 # 5. Le volet n'est plus une iframe
 
-Statut : acceptée
-Date : 2026-12-01
-Décideurs : l'équipe Tech
+- Statut : acceptée
+- Date : 2026-12-01
+- Décideurs : l'équipe Tech
 
 ## Contexte
 
@@ -23,6 +23,19 @@ Elle coûtait trois choses précises :
   qu'une surface sans secret, puisque les données sont dans le dépôt ;
 - **une politique de sécurité ouverte** : pour être cadrable par Salesforce, il
   fallait nommer ses domaines dans `frame-ancestors`.
+
+## Options
+
+1. **Garder l'iframe et son portier.** Prépare l'intégration dans une org
+   Salesforce réelle, où un composant Lightning chargerait le volet avec un
+   jeton minté en Apex. Mais coûte un pont de messages pour la seule touche
+   Échap, un portier et un dossier Apex/LWC qui ne protègent qu'une surface
+   sans secret, et une politique `frame-ancestors` ouverte aux domaines
+   Salesforce.
+2. **Monter le volet directement dans la page.** Supprime les trois coûts
+   ci-dessus et permet de refermer `frame-ancestors` sur `'self'`. En
+   contrepartie, le jour où l'intégration dans une org réelle revient, le
+   cadrage sera à refaire.
 
 ## Décision
 

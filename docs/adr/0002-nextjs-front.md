@@ -1,1 +1,43 @@
-2.  Utiliser Next.js pour le développement front-end (BFF & UI)Statut : acceptéeDate : 2026-11-10Décideurs : l'équipe Front & TechContextePour le Challenge Sales de Givaudan, l'interface utilisateur doit convaincre le jury à travers une expérience fluide, percutante et haut de gamme. Le délai de réalisation est extrêmement court (deux semaines). L'application doit être entièrement conteneurisée via Docker et capable de récupérer de manière centralisée les appels API (exposés notamment via ngrok pour les démos en ligne). De plus, pour valoriser le parcours de vente et l'IA, le front-end nécessite une grande liberté d'intégration pour des animations graphiques avancées (GSAP, Anime.js, etc.). OptionsNext.js : Framework React proposant une architecture Back-End for Front-End (BFF) intégrée. Il permet de centraliser et sécuriser les appels API, de simplifier le déploiement dans notre conteneur Docker, tout en conservant toute la flexibilité de React pour orchestrer des bibliothèques d'animation complexes (GSAP, Anime.js). React (Vite SPA) : Application monopage classique. Bien qu'elle gère bien les animations, elle oblige à configurer manuellement un routeur, des proxys pour les appels API et complexifie la gestion des flux asynchrones, ce qui fait perdre un temps précieux sur un sprint de deux semaines.HTML/CSS/JS Vanilla : Absence de framework. Le développement d'une interface de vente riche et interactive avec des animations poussées deviendrait rapidement non maintenable dans le délai imparti.DécisionNous choisissons Next.js parce que son architecture BFF intégrée nous fait gagner un temps critique sur les deux semaines, simplifie la gestion centralisée des appels API (vers ngrok/FastAPI), s'intègre proprement dans notre conteneur Docker, tout en nous offrant une totale liberté pour concevoir des animations fluides et engageantes (GSAP, Anime.js). ConséquencesPositives : Gain de temps majeur grâce au BFF pour router et centraliser les appels API ; conteneurisation Docker simplifiée ; flexibilité totale de l'écosystème React pour des animations de vente percutantes (GSAP, Anime.js). Négatives, à accepter : Un écosystème globalement plus lourd qu'une simple SPA statique, nécessitant un runtime Node.js dans le conteneur.À revoir si : Le projet évolue vers une application purement mobile ou hors du web.
+# 2. Utiliser Next.js pour le développement front-end (BFF et interface)
+
+- Statut : acceptée
+- Date : 2026-11-10
+- Décideurs : l'équipe Front & Tech
+
+## Contexte
+
+Pour le Challenge Sales de Givaudan, l'interface doit convaincre le jury par
+une expérience fluide et haut de gamme. Le délai est de deux semaines.
+L'application doit être conteneurisée via Docker et capable de centraliser
+les appels API, exposés notamment via ngrok pour les démonstrations en ligne.
+Pour valoriser le parcours de vente et l'IA, le front-end nécessite une
+grande liberté d'intégration pour des animations graphiques avancées.
+
+## Options
+
+1. **Next.js** — framework React proposant une architecture _Back-End for
+   Front-End_ intégrée. Il centralise et sécurise les appels API, simplifie
+   le déploiement dans le conteneur Docker, et conserve toute la flexibilité
+   de React pour orchestrer des bibliothèques d'animation.
+2. **React (Vite, SPA)** — application monopage classique. Elle gère bien les
+   animations mais oblige à configurer un routeur, des proxys pour les appels
+   API, et complexifie les flux asynchrones : du temps perdu sur un sprint de
+   deux semaines.
+3. **HTML, CSS et JS sans framework** — le développement d'une interface
+   riche et animée deviendrait non maintenable dans le délai imparti.
+
+## Décision
+
+Nous choisissons **Next.js** : son architecture BFF intégrée fait gagner un
+temps critique, simplifie la gestion centralisée des appels API, s'intègre
+proprement dans le conteneur Docker, et laisse toute liberté pour concevoir
+des animations fluides.
+
+## Conséquences
+
+- Positives : gain de temps grâce au BFF ; conteneurisation simplifiée ;
+  flexibilité de l'écosystème React.
+- Négatives, à accepter : un écosystème plus lourd qu'une SPA statique,
+  nécessitant un _runtime_ Node.js dans le conteneur.
+- À revoir si : le projet évolue vers une application purement mobile ou hors
+  du web.
