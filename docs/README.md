@@ -3,7 +3,7 @@
 | Dossier                                | Ce qu'il dit                                                                                                                                                                               |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`adr/`](./adr/README.md)              | **Pourquoi** chaque choix technique a été fait, à la date où il l'a été. Dix-sept décisions, dont trois remplacées.                                                                        |
-| [`deploiement.md`](./deploiement.md)   | Les critères pondérés, la notation des trois hébergeurs et la stratégie d'exploitation. Annexe de l'[ADR 11](./adr/0011-deploiement-vercel.md).                                            |
+| [`deploiement.md`](./deploiement.md)   | Les critères pondérés, la notation des trois hébergeurs et la stratégie d'exploitation. Annexe de l'[ADR 11](./adr/0011-deploiement.md).                                                   |
 | [`retrospectives/`](./retrospectives/) | **Ce qui s'est passé** : la [collaboration](./retrospectives/collaboration.md) avec la Data et le Product, et [l'IA](./retrospectives/ia.md) dans le produit comme dans la façon de coder. |
 
 Les ADR disent ce qui a été décidé ; les rétrospectives, ce qui s'est passé.

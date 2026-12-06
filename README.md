@@ -1,5 +1,7 @@
 # app-hackathon — Givaudan Opportunity Radar
 
+**En production : <https://app-hackathon-xi.vercel.app/>**
+
 Projet du Challenge Sales de Givaudan (HETIC). Une équipe de six : deux PM,
 trois à la Data, un au développement.
 
@@ -8,7 +10,33 @@ détecte les sujets méritant un rendez-vous sur un portefeuille de clients,
 dit sur quoi il s'appuie, prépare l'échange, accompagne pendant, et fabrique
 le compte rendu après. Il ne s'installe pas à côté du CRM, il s'ouvre dedans.
 
-**En production : <https://app-hackathon-xi.vercel.app/>**
+## Ce qui est simulé, et ce qui ne l'est pas
+
+Autant le dire avant qu'on le demande.
+
+**Simulé :**
+
+- **La console CRM.** La page qui entoure le volet — tableau de bord, pipeline,
+  liste d'opportunités — est une maquette qui sert à montrer **où** GOR
+  s'ouvre. Ce n'est pas Salesforce, et l'intégration réelle n'est pas faite.
+- **Le portefeuille client.** Vingt clients, quarante opportunités, quarante
+  preuves : des données fictives mais cohérentes, livrées par l'équipe Data du
+  projet. Aucune donnée réelle de Givaudan.
+- **Quelques liens de source internes**, signalés comme tels à l'écran.
+
+**Réel :**
+
+- **La veille marché.** Les six entreprises hors portefeuille sont de vraies
+  entreprises, leurs annonces sont de vraies annonces, les dates sont exactes
+  et les liens s'ouvrent sur la page qui les a publiées.
+- **La transcription.** La dictée du débrief appelle réellement Whisper. Une
+  étiquette dit si la réponse vient du cache du serveur ou d'un appel neuf.
+- **Tout le moteur** : détection, qualification, rapprochements, arguments.
+  Rien n'est scénarisé pour la démonstration.
+
+**Absent, et assumé :** pas de base de données, pas de back-end séparé, pas
+d'authentification, et rien n'est persisté au-delà de l'onglet. Les trois
+décisions sont documentées plus bas.
 
 ## Lancer le projet
 
