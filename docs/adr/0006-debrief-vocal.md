@@ -1,8 +1,8 @@
 # 6. Le débrief vocal, et pourquoi le clavier reste le socle
 
-Statut : acceptée
-Date : 2026-12-02
-Décideurs : l'équipe Tech
+- Statut : acceptée
+- Date : 2026-12-02
+- Décideurs : l'équipe Tech
 
 ## Contexte
 
@@ -14,6 +14,18 @@ commercial, puis se perdait.
 Le vrai risque n'est pas technique, il est humain : un commercial qui sort de
 réunion n'a pas envie de remplir un formulaire. Trente secondes de voix par
 question, c'est la réponse à cette objection.
+
+## Options
+
+1. **Un formulaire au clavier seul.** Rien à construire, rien qui tombe. Mais
+   un commercial qui sort de réunion n'a pas envie de remplir un formulaire,
+   et c'est précisément pourquoi l'information se perd aujourd'hui.
+2. **La dictée seule.** Le geste le plus court. Mais le micro peut être
+   refusé par une politique d'entreprise, le quota atteint, le réseau tombé
+   en déplacement — et le débrief n'a alors pas lieu du tout.
+3. **Le clavier comme socle, la voix comme raccourci.** La zone de texte
+   fonctionne toujours ; la dictée ne fait que la remplir. Deux chemins à
+   maintenir au lieu d'un.
 
 ## Décision
 

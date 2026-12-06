@@ -1,8 +1,10 @@
 # 9. La veille marché : chercher hors du portefeuille
 
-Statut : acceptée
-Date : 2026-12-02
-Décideurs : l'équipe Tech, après retour d'un commercial de Givaudan
+- Statut : remplacée par [0014](./0014-veille-marche.md) et
+  [0015](./0015-ponts-portefeuille-veille.md) — elle portait deux
+  décisions.
+- Date : 2026-12-02
+- Décideurs : l'équipe Tech, après retour d'un commercial de Givaudan
 
 ## Contexte
 

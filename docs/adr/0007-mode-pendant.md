@@ -1,8 +1,8 @@
 # 7. Le mode pendant : les questions sous les yeux, au téléphone comme en visio
 
-Statut : acceptée
-Date : 2026-12-02
-Décideurs : l'équipe Tech
+- Statut : acceptée
+- Date : 2026-12-02
+- Décideurs : l'équipe Tech
 
 ## Contexte
 
@@ -15,6 +15,26 @@ Deux situations couvrent la quasi-totalité des rendez-vous, et elles n'ont rien
 à voir techniquement : l'appel téléphonique, où le commercial a son mobile en
 main, et la visio, où il est devant son ordinateur avec Teams ou Zoom en plein
 écran par-dessus tout le reste.
+
+## Options
+
+**Compter les doigts sur le pavé tactile** — un doigt pour la première
+question, deux pour la deuxième. L'idée était bonne mais elle n'est pas
+réalisable : un pavé tactile n'envoie que des événements souris à une page web,
+jamais d'événements tactiles. Le navigateur ne sait pas combien de doigts sont
+posés, et deux doigts sont déjà un clic droit au niveau du système. Sur un
+écran tactile, en revanche, c'est possible ; on pourra l'ajouter au mobile si
+le besoin se confirme.
+
+**Un raccourci clavier en visio.** Une touche n'arrive à notre fenêtre que si
+elle a le focus, et pendant une visio c'est l'application de visio qui l'a. Il
+faudrait cliquer avant de taper, donc autant cliquer tout court.
+
+**Ouvrir la fenêtre flottante automatiquement.** Le navigateur exige un geste,
+et ce geste ne survit pas à un changement d'écran. Une tentative dans un effet
+serait refusée une fois sur deux sans que personne comprenne pourquoi. D'où un
+bouton franc, qui donne en prime l'endroit où dire ce qu'il faut savoir sur le
+partage d'écran.
 
 ## Décision
 
@@ -52,26 +72,6 @@ plus.
 **Terminer ouvre le débrief, déjà pré-rempli.** Les questions non marquées y
 arrivent déclarées « non posée ». C'est le seul point de contact entre le
 rendez-vous et le débrief, et il ne va que dans un sens.
-
-## Ce qu'on a écarté, et pourquoi
-
-**Compter les doigts sur le pavé tactile** — un doigt pour la première
-question, deux pour la deuxième. L'idée était bonne mais elle n'est pas
-réalisable : un pavé tactile n'envoie que des événements souris à une page web,
-jamais d'événements tactiles. Le navigateur ne sait pas combien de doigts sont
-posés, et deux doigts sont déjà un clic droit au niveau du système. Sur un
-écran tactile, en revanche, c'est possible ; on pourra l'ajouter au mobile si
-le besoin se confirme.
-
-**Un raccourci clavier en visio.** Une touche n'arrive à notre fenêtre que si
-elle a le focus, et pendant une visio c'est l'application de visio qui l'a. Il
-faudrait cliquer avant de taper, donc autant cliquer tout court.
-
-**Ouvrir la fenêtre flottante automatiquement.** Le navigateur exige un geste,
-et ce geste ne survit pas à un changement d'écran. Une tentative dans un effet
-serait refusée une fois sur deux sans que personne comprenne pourquoi. D'où un
-bouton franc, qui donne en prime l'endroit où dire ce qu'il faut savoir sur le
-partage d'écran.
 
 ## Conséquences
 
