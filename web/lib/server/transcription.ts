@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { nommerAudio, verifierAudio } from '@/lib/audio';
+import { ecrire, empreinte, lire } from '@/lib/server/cache-transcription';
 
 /**
  * La transcription d'un vocal, par Whisper.
@@ -21,8 +22,20 @@ export type EchecTranscription =
   | 'quota'
   | 'indisponible';
 
+/**
+ * D'où vient le texte rendu.
+ *
+ * L'interface l'affiche, et ce n'est pas un détail d'instrumentation : un
+ * commercial — ou un jury — qui voit « en cache » sait que la réponse n’a
+ * pas été recalculée, et peut demander à voir le chemin complet en dictant
+ * autre chose. Une couche d'IA qui ne dit pas quand elle a vraiment tourné
+ * est une couche qu'on ne peut pas vérifier.
+ */
+export type Origine = 'cache' | 'direct';
+
 export type Transcription =
-  { ok: true; texte: string } | { ok: false; raison: EchecTranscription };
+  | { ok: true; texte: string; origine: Origine }
+  | { ok: false; raison: EchecTranscription };
 
 /**
  * Le vocabulaire soufflé à Whisper.
@@ -69,8 +82,25 @@ export async function transcrire(
     return { ok: false, raison: 'non_configure' };
   }
 
+  // Les octets sont lus une fois, ici : ils servent à la fois à calculer
+  // l'empreinte et, en cas de défaut de cache, à constituer l'envoi. Relire
+  // le fichier deux fois marcherait, mais sur trente secondes d'audio
+  // autant ne pas le faire.
+  const octets = await fichier.arrayBuffer();
+  const cleCache = await empreinte(octets, indices);
+
+  const dejaVu = lire(cleCache);
+  if (dejaVu !== null) {
+    return { ok: true, texte: dejaVu, origine: 'cache' };
+  }
+
   const corps = new FormData();
-  corps.append('file', fichier, nommerAudio(fichier.type));
+  corps.append(
+    'file',
+    new File([octets], nommerAudio(fichier.type), {
+      type: fichier.type,
+    }),
+  );
   corps.append('model', 'whisper-large-v3-turbo');
   // Préciser la langue améliore à la fois la justesse et la latence.
   corps.append('language', 'fr');
@@ -117,11 +147,16 @@ export async function transcrire(
     const donnees = (await reponse.json()) as { text?: unknown };
     const texte = typeof donnees.text === 'string' ? donnees.text.trim() : '';
 
-    return texte
-      ? { ok: true, texte }
-      : // Un silence ou un bruit de poche : le fichier était valide, il n'y
-        // avait simplement rien à transcrire.
-        { ok: false, raison: 'vide' };
+    if (!texte) {
+      // Un silence ou un bruit de poche : le fichier était valide, il n'y
+      // avait simplement rien à transcrire. On ne met pas un vide en cache :
+      // un second essai sur le même enregistrement doit pouvoir réussir si
+      // c'est le service qui avait flanché.
+      return { ok: false, raison: 'vide' };
+    }
+
+    ecrire(cleCache, texte);
+    return { ok: true, texte, origine: 'direct' };
   } catch (erreur) {
     // Réseau coupé, DNS bloqué, délai dépassé : trois pannes très
     // différentes qui méritent d'apparaître telles quelles dans le journal.

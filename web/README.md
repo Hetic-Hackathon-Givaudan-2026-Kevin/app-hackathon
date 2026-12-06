@@ -71,6 +71,12 @@ plus du dépôt, et le navigateur ne va plus rien chercher chez un tiers.
 
 ## Déploiement Vercel
 
+**En production : <https://app-hackathon-xi.vercel.app/>**
+
+Le choix de l'hébergeur, les critères pondérés et la notation des options
+sont dans l'[ADR 11](../docs/adr/0011-deploiement-vercel.md) et son
+[annexe](../docs/deploiement.md).
+
 Vercel ignore le `Dockerfile` : il construit avec son propre pipeline. Trois
 réglages, une seule fois, dans Project Settings :
 
@@ -147,6 +153,27 @@ Trois règles tiennent ce pont :
   et affiche leur nombre à relire.
 - **Les compteurs sont recalculés**, jamais recopiés : `pnpm run check:data`
   les recompte depuis les listes, donc les deux ne peuvent pas diverger.
+
+### ⚠️ Ce que `data:import` écrase aujourd'hui
+
+La règle ci-dessus ne protège que **deux champs** : le `reasoning` d'une
+justification et le couple `objective` / `blocker` d'un jeu de questions.
+
+Depuis la PR #67, ce n'est plus suffisant. Les **descriptions d'opportunités
+et les textes de signaux** ont été réécrits à la main en français clair — et
+six raisonnements et quatre objectifs, rattachés au mauvais sujet, ont été
+corrigés au passage. Ces textes-là viennent de la source, donc le script les
+**réécrase** : relancer `pnpm run data:import` aujourd'hui annule ce travail
+sans rien dire.
+
+Tant que les corrections ne sont pas remontées dans
+`data/source/fiches_clients_20.json`, la commande est **à ne pas lancer**. Le
+script le rappelle au démarrage et demande une confirmation explicite :
+
+```bash
+pnpm run data:import            # s'arrête et explique
+pnpm run data:import -- --force # passe outre, en connaissance de cause
+```
 
 C'est aussi la forme qu'aura le chargement Supabase : une table par fichier,
 et ce même script en guise de semis.
@@ -290,6 +317,22 @@ Il se superpose sans rien effacer : on le referme et on retrouve exactement
 l'écran qu'on regardait. C'est pour ça que c'est un booléen à côté de la
 navigation, et pas une vue de plus.
 
+### « Parcours à tester »
+
+Un second bouton dans l'en-tête, à côté du premier. Les deux répondent à des
+questions différentes : « À quoi ça sert » dit **ce qu'est l'outil**,
+« Parcours à tester » dit **quoi essayer maintenant**. Un commercial à qui on
+ouvre GOR pour la première fois a besoin des deux, dans cet ordre.
+
+Six parcours numérotés, chacun avec sa durée, les gestes dans l'ordre, et ce
+que le parcours démontre. La durée est affichée parce que personne ne
+commence quelque chose dont il ne sait pas combien de temps ça prend. Les
+deux derniers sont ceux qu'on oublie de montrer : aller chercher dehors, et
+réveiller ce qui dort dedans.
+
+Les deux écrans s'excluent — ouvrir l'un referme l'autre — et aucun n'efface
+l'écran qu'on regardait.
+
 ### La veille marché
 
 GOR travaillait sur un portefeuille fermé : 20 clients, des signaux internes.
@@ -347,7 +390,7 @@ signal, trouve qui décide et obtient la suite.
 Le jeu de données de `data/json/prospects.json` est curé à la main, mais
 **réel** : vraies entreprises, vraies annonces, vraies dates, liens qui
 s'ouvrent. L'ingestion automatique par flux de presse et flux réglementaires se
-branche sur le même modèle. Voir `docs/adr/0009-veille-marche.md`.
+branche sur le même modèle. Voir `docs/adr/0014-veille-marche.md` et `docs/adr/0015-ponts-portefeuille-veille.md`.
 
 ### Pendant le rendez-vous
 
@@ -421,6 +464,34 @@ La transcription passe par `GROQ_API_KEY` (voir `.env.example`). **Sans cette
 clé, l'application fonctionne** : le bouton de dictée disparaît, le commercial
 écrit, et le PDF sort pareil. Aucun fichier audio n'est conservé : on
 transcrit, on garde le texte, on jette le son.
+
+#### Le cache, et pourquoi il est visible
+
+Deux fois le même enregistrement, c'est deux fois la même réponse. Le serveur
+la garde, et **l'écran dit laquelle des deux choses s'est passée** : un appel
+réel à Whisper, ou une réponse déjà connue.
+
+- **La clé est une empreinte SHA-256 des octets de l'audio et des indices de
+  vocabulaire.** Deux enregistrements différents, même sur les mêmes mots, ne
+  se confondent pas : un cache approximatif mettrait la transcription d'un
+  vocal dans le compte rendu d'un autre, et personne ne le verrait avant que
+  le document parte chez le client.
+- **Le son n'est jamais gardé**, seulement l'empreinte et le texte. On ne
+  remonte pas d'une empreinte à une voix.
+- **Le cache vit dans la mémoire du processus.** Sur un hébergement sans
+  serveur, chaque instance a le sien et une instance froide démarre vide. Il
+  accélère une session de travail, pas l'ensemble des utilisateurs, et rien
+  ne survit à un redéploiement. Un cache partagé demanderait un service de
+  stockage — la dépendance que l'[ADR 10](../docs/adr/0010-donnees-fichiers.md) a
+  choisi de ne pas prendre.
+- Cinquante entrées au plus, une heure de durée de vie, éviction de la plus
+  ancienne non relue.
+
+L'indicateur n'est pas de l'instrumentation : **une couche d'IA dont on ne
+peut pas savoir si elle a tourné n'est pas vérifiable.** La même information
+part dans l'en-tête `X-Transcription-Origine`, donc elle se contrôle dans
+l'onglet réseau sans croire l'écran sur parole. Pour voir le chemin complet,
+il suffit de dicter autre chose.
 
 ### Les points de rupture mesurent le volet, pas l'écran
 

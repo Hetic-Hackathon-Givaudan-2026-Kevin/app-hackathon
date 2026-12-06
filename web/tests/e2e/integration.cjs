@@ -189,9 +189,11 @@ const a = (condition, message) => {
   // Plus de place, donc plus d'informations et plus d'options de navigation.
   const aside = panel.locator('aside');
   a(await aside.isVisible(), 'agrandi : la colonne des pistes apparaît');
+  // Les pistes du portefeuille et celles de la prospection ne se mélangent
+  // pas : l_interrupteur est en haut de la liste, et il compte les deux côtés.
   a(
-    await aside.locator('text=Vos rendez-vous à préparer').isVisible(),
-    'agrandi : chaque vue dit ce qu_elle contient',
+    await aside.locator('button:has-text("Clients Givaudan")').isVisible(),
+    'agrandi : les pistes clients et prospects sont séparées',
   );
   a(
     await aside
@@ -200,12 +202,14 @@ const a = (condition, message) => {
     'agrandi : les filtres apparaissent',
   );
   a(
-    (await panel.locator('text=D’où viennent les signaux').count()) === 1,
+    (await panel.locator('text=Veille de marché').count()) === 1,
     'agrandi : le bilan de l_analyse occupe la place libre',
   );
+  // Chaque élément de l_accueil porte sa source : c_est ce qui permet au
+  // commercial de vérifier avant d_appeler.
   a(
-    (await panel.locator('text=déclassés').count()) >= 1,
-    'agrandi : ce que GOR n_a pas remonté est dit aussi',
+    (await panel.locator('a[target="_blank"]').count()) >= 3,
+    'agrandi : chaque élément de veille porte un lien de source',
   );
 
   // --- à quoi sert la plateforme ------------------------------------------
@@ -233,6 +237,43 @@ const a = (condition, message) => {
     (await panel.locator('text=À quoi sert Opportunity Radar').count()) === 0,
     'aide : se referme et rend l_écran qu_on regardait',
   );
+
+  // --- les parcours à tester ----------------------------------------------
+  // « À quoi ça sert » explique l_outil, « Parcours à tester » dit quoi
+  // essayer. Les deux écrans s_excluent : ouvrir l_un ferme l_autre.
+  await panel.locator('button:has-text("Parcours à tester")').click();
+  await panel.locator('h1:has-text("Parcours à tester")').waitFor();
+  a(
+    (await panel.locator('h1:has-text("Parcours à tester")').count()) === 1,
+    'parcours : l_écran s_ouvre depuis l_en-tête du volet',
+  );
+  for (const parcours of [
+    'Comprendre ce que GOR a trouvé sur vos clients',
+    'Préparer un rendez-vous client',
+    'Être accompagné pendant l’échange',
+    'Débriefer en sortant de réunion',
+    'Aller chercher une entreprise qui n’est pas cliente',
+    'Réveiller une opportunité qui dort',
+  ]) {
+    a(
+      (await panel.locator('text=' + parcours).count()) >= 1,
+      'parcours : « ' + parcours + ' »',
+    );
+  }
+  a(
+    (await panel.locator('text=Ce que ça montre').count()) === 6,
+    'parcours : chacun dit ce qu_il démontre',
+  );
+
+  await panel.locator('button:has-text("À quoi ça sert")').click();
+  await page.waitForTimeout(300);
+  a(
+    (await panel.locator('h1:has-text("Parcours à tester")').count()) === 0 &&
+      (await panel.locator('text=À quoi sert Opportunity Radar').count()) === 1,
+    'parcours : ouvrir l_aide referme les parcours',
+  );
+  await panel.locator('[aria-label="Fermer l’explication"]').click();
+  await page.waitForTimeout(300);
 
   // --- la fiche d_une piste, en quatre sections ---------------------------
   await aside.locator('ul > li button').first().click();
@@ -419,6 +460,41 @@ const a = (condition, message) => {
     (await panel.locator('textarea').nth(2).inputValue()) === '',
     'l_enregistrement annulé ne laisse rien derrière lui',
   );
+
+  // --- l_indicateur de cache ----------------------------------------------
+  // On ne peut pas appeler Whisper depuis un test : la route est donc
+  // interceptée, et elle répond comme le vrai serveur — « direct » au
+  // premier appel, « cache » au second. Ce qui est vérifié ici n_est pas le
+  // cache lui-même (il a ses tests unitaires) mais le fait que l_écran
+  // **dise** d_où vient le texte, dans les deux cas.
+  let appels = 0;
+  await page.route('**/api/transcription', async (route) => {
+    appels += 1;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: {
+        'X-Transcription-Origine': appels === 1 ? 'direct' : 'cache',
+      },
+      body: JSON.stringify({
+        texte: 'Le budget est validé.',
+        origine: appels === 1 ? 'direct' : 'cache',
+      }),
+    });
+  });
+
+  for (const attendu of ['Transcrit en direct', 'Réponse en cache']) {
+    await panel.locator('button:has-text("Dicter")').first().click();
+    await panel
+      .locator('button:has-text("Terminer")')
+      .waitFor({ timeout: 5000 });
+    await panel.locator('button:has-text("Terminer")').click();
+    await panel.locator(`text=${attendu}`).first().waitFor({ timeout: 10000 });
+    a(true, `dictée : l_écran affiche « ${attendu} »`);
+  }
+
+  a(appels === 2, 'dictée : chaque enregistrement passe bien par la route');
+  await page.unroute('**/api/transcription');
   // --- la veille marché -----------------------------------------------------
   // L_étage au-dessus : des entreprises hors portefeuille, repérées dans des
   // sources publiques. Tout l_enjeu est la vérifiabilité — un prospect qu_on
@@ -744,9 +820,16 @@ const a = (condition, message) => {
     'le défilement de l_hôte est rendu',
   );
 
+  // Le lanceur reste à sa place dans la barre d_utilitaires et se montre
+  // actif tant que le volet est ouvert : c_est le seul repère qui dit au
+  // commercial où GOR se trouve quand il l_a réduit.
+  const lanceur = page.locator(
+    'div.fixed.inset-x-0.bottom-0 button:has-text("GOR")',
+  );
+  a((await lanceur.count()) === 1, 'le lanceur GOR reste dans la barre');
   a(
-    (await page.locator('button:has-text("GOR") >> text=3').count()) === 1,
-    'le compteur reste à 3 après ouverture',
+    (await lanceur.locator('.text-lime').count()) === 1,
+    'le lanceur se montre actif tant que le volet est ouvert',
   );
 
   await page.click('[aria-label="Fermer le volet"]');

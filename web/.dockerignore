@@ -29,5 +29,4 @@ AGENTS.md
 Dockerfile
 .dockerignore
 tests
-salesforce
 .vercel

@@ -19,6 +19,14 @@
  *
  * C'est aussi la forme qu'aura le chargement Supabase : une table par
  * fichier, et ce même script en guise de semis.
+ *
+ * ⚠️ **Cette protection ne couvre que ces deux champs.** Depuis la PR #67,
+ * les descriptions d'opportunités et les textes de signaux ont été réécrits
+ * à la main en français clair, et des raisonnements rattachés au mauvais
+ * sujet ont été corrigés. Ces textes-là viennent de la source : le script
+ * les réécrase. Tant que les corrections ne sont pas remontées dans la
+ * fiche source, lancer ce script annule ce travail — d'où le garde-fou
+ * ci-dessous, qui refuse de partir sans `--force`.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -28,6 +36,28 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'data', 'source', 'fiches_clients_20.json');
 const out = join(root, 'data', 'json');
+
+// Le garde-fou. Il coûte quatre lignes et évite de perdre en silence une
+// journée de réécriture : un script destructeur qui part sans rien demander
+// finit toujours par être lancé par quelqu'un qui n'a pas lu le README.
+if (!process.argv.includes('--force')) {
+  console.error(
+    [
+      '',
+      '  Import interrompu.',
+      '',
+      '  Les descriptions d’opportunités et les textes de signaux ont été',
+      '  réécrits à la main (PR #67) et ne sont pas encore remontés dans',
+      '  data/source/fiches_clients_20.json. Cet import les écraserait.',
+      '',
+      '  Remontez d’abord les corrections dans la fiche source, ou forcez :',
+      '',
+      '    pnpm run data:import -- --force',
+      '',
+    ].join('\n'),
+  );
+  process.exit(1);
+}
 
 const read = (path, fallback = []) => {
   try {
